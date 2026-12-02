@@ -1,9 +1,51 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Input files · ANT</title><link href="docs.css?v=20261126-home" rel="stylesheet"/><script defer="" src="docs.js?v=20261202-differences"></script></head><body>
-<header class="section-header"><a class="home-link" href="../index.html">← ANT website</a><nav aria-label="ANT.Gaussian09 sections"><a href="ant_g03.html">Overview</a><a href="manual_1_g03.html">Installation instructions</a><a href="manual_3_g03.html">Keyword reference</a><a href="manual_3_g03.html#g16-differences">Gaussian09 vs 16</a><a aria-current="page" href="input_files_g03.html">Input files</a><a href="publications_g03.html">Publication and citation</a><a href="examples_g03.html">Example outputs</a></nav></header>
-<div class="layout"><main><p class="eyebrow">Atomistic NanoTransport</p><h1>Input files</h1><div class="doc-content"><p>An ANT.Gaussian09 calculation uses a Gaussian input file, an ANT control file and, for Bethe lattice electrodes, tight-binding parameter files.</p>
-<h2>Gaussian input file</h2><p>The <code>job_name.com</code> file defines the geometry, electronic-structure method and basis set, together with the setup required to connect Gaussian and ANT.</p><p><a href="manual_2_g03.html">Gaussian input setup and examples →</a></p>
-<h2>ANT control file</h2><p>The <code>job_name.ant</code> file contains the ANT options and parameters for the calculation.</p><p><a href="manual_3_g03.html">ANT file format and complete keyword reference →</a></p>
-<h2>Bethe lattice parameter files</h2><p>Files in <code>BLDAT</code> provide tight-binding parameters for Bethe lattice electrodes.</p><ul><li><a href="manual_4_g03.html">Parameter file format and conventions</a></li><li><a href="manual_4_g03_ex1.html">Gold parameters — BL079.dat</a></li><li><a href="manual_4_g03_ex2.html">Nickel parameters — BL028.dat</a></li></ul></div><nav aria-label="Documentation pages" class="pager"><a href="manual_3_g03.html">← Keyword reference</a><a href="publications_g03.html">Publication and citation →</a></nav></main></div>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Input files · ANT</title><link href="docs.css?v=20261126-home" rel="stylesheet"/><script defer="" src="docs.js?v=20261202-install"></script></head><body>
+<header class="section-header"><a class="home-link" href="../index.html">← ANT website</a><nav aria-label="ANT.Gaussian09 sections"><a href="ant_g03.html">Overview</a><a href="manual_1_g03.html">ANT.Gaussian09 installation</a><a href="g16-installation.html?v=2">ANT.Gaussian16 installation</a><a href="manual_3_g03.html">Keyword reference</a><a href="manual_3_g03.html#g16-differences">Gaussian09 vs 16</a><a aria-current="page" href="input_files_g03.html">Input files</a><a href="publications_g03.html">Publication and citation</a><a href="examples_g03.html">Example outputs</a></nav></header>
+<div class="layout"><main><p class="eyebrow">Atomistic NanoTransport</p><h1>Input files</h1><div class="doc-content"><p>ANT.Gaussian09 and ANT.Gaussian16 use the same kinds of input: a Gaussian input with the geometry, charge, multiplicity and basis; an ANT parameter file <code>job_name.ant</code> with the same keywords; and, for Bethe-lattice electrodes, the parameter files in <code>BLDAT</code>. The geometry rules for the electrodes are the same. What differs is how each code is run and which parts of the Gaussian input it reads. The differences are listed below, and summed up in the box.</p>
+<blockquote><p><strong>Differences at a glance.</strong> ANT.Gaussian09 runs inside Gaussian 09 through modified links, so the Gaussian input needs <code>%Subst</code> lines and its route line sets the method and the SCF convergence. ANT.Gaussian16 is the Python driver <code>ant-gau-open</code>, which calls Gaussian 16 through GauOpen: method, memory, cores, convergence and symmetry are command-line options, the route line is not used for them, the job name is the file name, a <code>job_name.gbs</code> beside the input supplies the basis, and restarts use the <code>.baf</code> archive instead of <code>P.job_name.dat</code>. Some keywords of the <code>.ant</code> file also behave differently; see <a href="manual_3_g03.html#g16-differences">Gaussian09 vs 16</a>.</p></blockquote>
+<h2 id="files">Files of a calculation</h2>
+<table><thead><tr><th>File</th><th>ANT.Gaussian09</th><th>ANT.Gaussian16</th></tr></thead><tbody>
+<tr><td>Gaussian input</td><td><code>job_name.com</code> or <code>.gjf</code>, run with Gaussian 09.</td><td><code>job_name.com</code> or <code>.gjf</code>, given to <code>ant-gau-open</code>.</td></tr>
+<tr><td>Job name</td><td>The title line of the Gaussian input. Output files and the <code>.ant</code> file are named after it.</td><td><strong>The input file name</strong> without its suffix; the title line is free text.</td></tr>
+<tr><td>ANT parameters</td><td><code>job_name.ant</code></td><td><code>job_name.ant</code>: same keywords, with the <a href="manual_3_g03.html#g16-differences">differences listed in the keyword reference</a>.</td></tr>
+<tr><td>Basis and ECP</td><td>In the Gaussian input (<code>gen</code>, <code>pseudo=read</code> and the basis sections).</td><td><strong>A <code>job_name.gbs</code> file beside the input</strong> is read automatically as the basis and ECP (<code>genecp</code>). Without it, the basis comes from the Gaussian input.</td></tr>
+<tr><td>Bethe-lattice parameters</td><td colspan="2"><code>$ANT/BLDAT/BLxxx.dat</code> (<code>xxx</code> = atomic number), in both codes; the environment variable <code>ANT</code> points to the installation.</td></tr>
+<tr><td>Restart</td><td><code>P.job_name.dat</code> (or <code>.bin</code> with <a href="manual_3_g03.html#pbinary">PBINARY</a>) is written during the run; a run starts from it when it is in the working directory.</td><td><strong><code>job_name.baf</code></strong> (Gaussian binary archive) is written during the run; restart by giving the <code>.baf</code> instead of the <code>.com</code> to <code>ant-gau-open</code>. <code>P.job_name.dat</code> is neither written nor read.</td></tr>
+<tr><td>Outputs</td><td colspan="2">The same files in both codes: <code>T.job_name.dat</code>, <code>DOS.job_name.dat</code>, <code>Lead1DOS.dat</code>, <code>Lead1Bands.dat</code> and so on, as requested in the <code>.ant</code> file. With SOC, SPINROTATOM or ZM the transmission is <code>T.job_name.SOC.dat</code> (ANT.Gaussian09 writes ZM alone to <code>T.job_name.dat</code>).</td></tr>
+</tbody></table>
+<h2 id="gaussian-input">What each code reads from the Gaussian input</h2>
+<table><thead><tr><th>Setting</th><th>ANT.Gaussian09</th><th>ANT.Gaussian16</th></tr></thead><tbody>
+<tr><td>Modified links</td><td><code>%Subst L101</code> and <code>%Subst L502</code> lines pointing to the ANT <code>bin</code> directory (<a href="manual_2_g03.html">Gaussian input setup</a>).</td><td><strong>Not used</strong>: ANT.Gaussian16 does not modify Gaussian.</td></tr>
+<tr><td>Memory and cores</td><td><code>%mem</code>, <code>%NProcShared</code></td><td><strong>Command-line options</strong> <code>-gm</code> (default 800MB) and <code>-gp</code> (default 1 core).</td></tr>
+<tr><td>Method or functional</td><td>The route line, for example <code>#p lsda/gen pseudo=read</code>.</td><td><strong><code>--model-xc</code></strong> (default <code>hf</code>); the method on the route line is ignored.</td></tr>
+<tr><td>SCF convergence</td><td><code>scf=(conver=N)</code> on the route line: Gaussian 09's RMSDP, the change of the mixed density between cycles.</td><td><strong><code>-t</code></strong> (default 1e-6): the RMS change between the density ANT computes and the density it was computed from. Gaussian 09's RMSDP is <code>ALPHA</code> times this, so <code>conver=5</code> with <code>ALPHA = 0.01</code> corresponds to <code>-t</code> of about 1e-3.</td></tr>
+<tr><td>Maximum SCF cycles</td><td><code>scf=(maxcycle=N)</code></td><td><code>-m</code> (default 1000).</td></tr>
+<tr><td>Symmetry and orientation</td><td><code>nosymm</code> on the route line.</td><td><code>-s 1</code>. Restarting a geometry of higher symmetry from a <code>.baf</code> needs <code>-s 1</code>.</td></tr>
+<tr><td>Charge, multiplicity, geometry</td><td colspan="2">Read from the Gaussian input in both codes. The multiplicity fixes the spin of the device; ANT.Gaussian16 keeps it for the whole run (see <a href="manual_3_g03.html#nspinlock">NSPINLOCK</a>).</td></tr>
+</tbody></table>
+<p>In both codes the axes of SPINROTATOM, ZM, POL and FULLPOL are those of the coordinates Gaussian passes to ANT: Gaussian's standard orientation unless symmetry is turned off.</p>
+<h2 id="running">Running a calculation</h2>
+<pre>
+# ANT.Gaussian09: the %Subst, %mem and %NProcShared lines are in job_name.com
+g09 &lt; job_name.com &gt; job_name.log
+
+# ANT.Gaussian16: memory, cores, method and convergence on the command line
+ant-gau-open job_name.com --model-xc=lsda -gp 8 -gm 2gb -t 1e-6 &gt; job_name.log
+
+# ANT.Gaussian16 restart from the archive of a previous run
+ant-gau-open job_name.baf --model-xc=lsda -gp 8 -gm 2gb &gt; job_name.log
+</pre>
+<p>See the <a href="g16-installation.html#command-line-options">ANT.Gaussian16 command-line options</a> for all options.</p>
+<h2 id="electrodes">Building the geometry for the electrodes</h2>
+<p>The rules for Bethe-lattice electrodes and periodic 1D leads (atom ordering, crystalline boundary regions, repeated units, NEMBED and NATPC) are the same in both codes.</p>
+<p><a href="manual_2_g03.html">Gaussian input setup and electrode geometry →</a> (its first step, the <code>%Subst</code> lines, applies to ANT.Gaussian09 only).</p>
+<h2 id="ant-file">ANT parameter file</h2>
+<p>The <code>job_name.ant</code> file holds the ANT options, one keyword per line, in both codes.</p>
+<p><a href="manual_3_g03.html">Keyword reference →</a> · <a href="manual_3_g03.html#g16-differences">Keyword differences in ANT.Gaussian16 →</a></p>
+<h2 id="bldat">Bethe lattice parameter files</h2>
+<p>Files in <code>BLDAT</code> provide tight-binding parameters for Bethe lattice electrodes, in both codes.</p><ul><li><a href="manual_4_g03.html">Parameter file format and conventions</a></li><li><a href="manual_4_g03_ex1.html">Gold parameters — BL079.dat</a></li><li><a href="manual_4_g03_ex2.html">Nickel parameters — BL028.dat</a></li></ul>
+<h2 id="examples">Example inputs</h2>
+<ul><li><a href="manual_2_g03.html">ANT.Gaussian09: Al-benzene-Al with Bethe-lattice electrodes</a>, in the Gaussian input setup.</li><li><a href="g16-input-files.html">ANT.Gaussian16: Al contact with Pulay mixing and Au contact at finite bias</a>, with their <code>.com</code>, <code>.ant</code> and <code>.gbs</code> files.</li></ul>
+</div><nav aria-label="Documentation pages" class="pager"><a href="manual_3_g03.html">← Keyword reference</a><a href="publications_g03.html">Publication and citation →</a></nav></main></div>
 <footer>ANT — Atomistic NanoTransport · <a href="../index.html">Back to ANT</a></footer></body></html>
