@@ -135,7 +135,7 @@ Mulliken population analysis.
   0.56).
 - Compared with the runs of 4 November with the swapped d energies, case 3 changes little: E_F
   -9.1009 against -9.0886 eV, T(E_F) 3.033 against 3.053, spin per half 3.02-3.07 against 3.05-3.10.
-- `SPINROTATOM` is not self-consistent; see `doc/keywords.txt`. A true spin flip is better done with
+- `SPINROTATOM` is not self-consistent; see `doc/website/doc/keywords.txt`. A true spin flip is better done with
   `SPINEDIT`.
 - The `.gjf` files substitute links from `../../../../bin` and use `%nproc=4` (cases 3-5) or
   `%nproc=8` (cases 1 and 2); change it to the number of cores available. The runs above all used 4.

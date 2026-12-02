@@ -3,7 +3,7 @@
 With DEVBRENT, the device uses safeguarded Brent iteration for collinear,
 spin-locked and SOC charge searches, both on the semicircular contour and
 imaginary axis. The default is the Muller -> secant -> bisection chain
-(DEVMULLER; see doc/keywords.txt), which used fewer charge evaluations on
+(DEVMULLER; see doc/website/doc/keywords.txt), which used fewer charge evaluations on
 the Au4 and Pt9 Bethe-lattice nanocontact comparisons of 2 November 2026.
 Periodic lead Fermi levels use band filling separately; see
 [BAND_FERMI.md](BAND_FERMI.md).

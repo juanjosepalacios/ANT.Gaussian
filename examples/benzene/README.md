@@ -1,5 +1,5 @@
 Benzene between Al and Au electrodes. The inputs of `Al-benzene-Al` and
-`input_Electrodo_Au_3_benzene` were in `examples/benzene`; the HTML manual (`doc/manual_2_g03.html`)
+`input_Electrodo_Au_3_benzene` were in `examples/benzene`; the HTML manual (`doc/website/doc/manual_2_g03.html`)
 describes `Al-benzene-Al`. The Au contact without benzene is
 [../Au-nanocontacts/Au9-Au4-Au-Au4-Au9/spd-Papacon-noant](../Au-nanocontacts/Au9-Au4-Au-Au4-Au9/spd-Papacon-noant/README.md).
 

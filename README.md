@@ -62,7 +62,7 @@ For an opt-in integration alternative, see [adaptive contour quadrature](ADAPTIV
 
 See [band filling](BAND_FERMI.md),
 [Dyson mixing benchmarks](DYSON_MIXING.md) and
-[the keyword reference](doc/keywords.txt). Historical release notes follow.
+[the keyword reference](doc/website/doc/keywords.txt). Historical release notes follow.
 
 It works both with intel (ifx) and NVIDIA (PG) compilers. No need to maintain 
 two versions.  Just set your enviroment variables.

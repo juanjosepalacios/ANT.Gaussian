@@ -8,6 +8,12 @@
   documentation shared with ANT.Gaussian16) and records the website commit in
   `doc/website/README.txt`; run it before each release.
 
+- Remove the old documentation copy directly in `doc/` (HTML pages, editor
+  backups, figures, PDFs, `keywords.txt`), superseded by `doc/website/`, whose
+  `doc/keywords.txt` is the keyword reference. Remove the GitHub Pages
+  workflow that published `doc/`, and `doc/PUBLISHING.md`; the documentation
+  is published from the ANT website repository.
+
 ## 3.3.3 - 2026-12-02
 
 - Documentation only. The manual says for `POL`, `SPINROTATOM` and `ZM`
