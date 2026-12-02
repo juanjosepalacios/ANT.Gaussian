@@ -27,6 +27,7 @@ window.addEventListener('DOMContentLoaded', () => {
   if (new URLSearchParams(window.location.search).get('code') !== 'gaussian16') return;
   const destinations = {
     'ant_g03.html': 'ant_g03.html?code=gaussian16',
+    'manual_1_g03.html': 'g16-installation.html?v=2',
     'manual_3_g03.html': 'manual_3_g03.html?code=gaussian16',
     'manual_3_g03.html#g16-differences': 'manual_3_g03.html?code=gaussian16#g16-differences',
     'input_files_g03.html': 'input_files_g03.html?code=gaussian16',
