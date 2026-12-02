@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Keyword `HTRANSM` removed. The transmission matrix is always the
+  non-Hermitian Gamma_L G^a Gamma_R G^r, and the eigenchannels come from its
+  complex diagonalization. The Hermitian form gave the same trace and
+  eigenvalues at higher cost, and in spinor runs it diagonalized the
+  non-Hermitian matrix as if it were Hermitian. An `.ant` that sets `HTRANSM` now
+  stops with "Undefined keyword".
+
 ## 3.3.0 - 2026-11-20
 
 - New keyword `FULLPOL`: the full spin polarization vector (Px, Py, Pz) of

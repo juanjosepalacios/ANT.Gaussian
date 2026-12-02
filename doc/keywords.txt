@@ -536,20 +536,14 @@ Inclusive atom range for LDOS; both bounds are required with the LDOS switch.
 Default: LDOS_BEG = 1 and LDOS_END = 0 (LDOS evaluation off).
 
 * NCHANNELS (integer)
-Number of eigenchannles to print out in T.dat. If NCHANNELS > 0 then the tranmission matrix (calculated 
-in the non-hermitian or hermitian form, see keyword HTRANSM) is diagonalized and the NCHANNELS largest 
+Number of eigenchannles to print out in T.dat. If NCHANNELS > 0 then the tranmission matrix (in the non-hermitian form
+\Gamma_L G^\dagger \Gamma_R G) is diagonalized and the NCHANNELS largest 
 eigenvalues (i.e. the eigenchannel transmissions) are printed.
 Default: NCHANNELS = 0 (eigenchannel calculation off).
 
 * LEADDOS (logical)
 Prints out the DOS of the Bethe lattice. Output files: Lead1DOS.dat, Lead2DOS.dat
 Default: .false. (off).
-
-* HTRANSM (logical)
-Compute Transmision matrix in hermitian form T = \Gamma_L^{1/2} G^\dagger \Gamma_R G \Gamma_L^{1/2}. 
-The default is the easier non-hermitian form \Gamma_L G^\dagger \Gamma_R G which is considerably faster 
-for large clusters. The diagonalization of both forms yield the same eigenvalues.
-Default: .false. (transmission matrix in non-hermitian form).
 
 * POL (logical)
 For spinor calculations (SOC, SCFSOC, SPINROTATOM or ZM), adds a third column to

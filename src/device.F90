@@ -3060,7 +3060,7 @@
   subroutine transmission
     use cluster, only : hiaorbno, loaorbno
     use constants, only: c_one, c_zero, d_zero, d_pi
-    use parameters, only: NChannels,HTransm,EW1,EW2,EStep,LDOS_Beg, LDOSOutput,LDOS_End, DOSEnergy, SOC, ROT, FermiAcc, QExcess, &
+    use parameters, only: NChannels,EW1,EW2,EStep,LDOS_Beg, LDOSOutput,LDOS_End, DOSEnergy, SOC, ROT, FermiAcc, QExcess, &
                           ChargeAcc, DMIMAG, ElType, ZM, POL, TCOMP, SCFSOC, FULLPOL
     use numeric, only: CMatPow, CHDiag, CDiag, sort, MULLER, RMatPow
     use preproc, only: MaxAtm
@@ -3219,27 +3219,12 @@
           !*********************************************************************
           call gplus(cenergy,Green,GammaR,GammaL)
 
-          if( .not. HTransm )then
-             !*************************************************************
-             !* Here we use the following non-Hermitian expression  for T *
-             !* [Gamma_L G^a Gamma_R G^r]                                 *
-             !* It works better for large clusters                        *
-             !*************************************************************
-             call zgemm('N','C',NAOrbs,NAOrbs,NAOrbs,c_one, GammaL,NAorbs, Green,  NAOrbs, c_zero, T,    NAOrbs)
-             call zgemm('N','N',NAOrbs,NAOrbs,NAOrbs,c_one, T,     NAOrbs, GammaR, NAOrbs, c_zero, temp, NAOrbs)
-             call zgemm('N','N',NAOrbs,NAOrbs,NAOrbs,c_one, temp,  NAOrbs, Green,  NAOrbs, c_zero, T,    NAOrbs)
-          else
-             !********************************************************
-             !* Here we use the following Hermitian expression for T *
-             !* [Gamma_L^1/2 G^a Gamma_R G^r Gamma_L^1/2]            *
-             !********************************************************
-             call CMatPow(GammaL,0.5d0,temp)
-             GammaL=temp
-             call zgemm('N','C',NAOrbs,NAOrbs,NAOrbs,c_one,GammaL,NAOrbs,Green, NAOrbs,c_zero,temp,NAOrbs)
-             call zgemm('N','N',NAOrbs,NAOrbs,NAOrbs,c_one,temp,  NAOrbs,GammaR,NAOrbs,c_zero,T,   NAOrbs)
-             call zgemm('N','N',NAOrbs,NAOrbs,NAOrbs,c_one,T,     NAOrbs,Green, NAOrbs,c_zero,temp,NAOrbs)
-             call zgemm('N','N',NAOrbs,NAOrbs,NAOrbs,c_one,temp,  NAOrbs,GammaL,NAOrbs,c_zero,T,   NAOrbs)
-          end if
+          !*************************************************************
+          !* Non-Hermitian expression for T: [Gamma_L G^a Gamma_R G^r] *
+          !*************************************************************
+          call zgemm('N','C',NAOrbs,NAOrbs,NAOrbs,c_one, GammaL,NAorbs, Green,  NAOrbs, c_zero, T,    NAOrbs)
+          call zgemm('N','N',NAOrbs,NAOrbs,NAOrbs,c_one, T,     NAOrbs, GammaR, NAOrbs, c_zero, temp, NAOrbs)
+          call zgemm('N','N',NAOrbs,NAOrbs,NAOrbs,c_one, temp,  NAOrbs, Green,  NAOrbs, c_zero, T,    NAOrbs)
 
 #if defined(PGI) || defined(INTEL)
 !$OMP CRITICAL
@@ -3290,16 +3275,12 @@
 
           ! Diagonalize the T matrix to get eigen channels
           if( NChannels > 0 )then
-             if( HTransm ) then 
-                call CHDiag( T, tn, info )
-             else
-                call CDiag( T, ctn, info )
-                do i=1,NAOrbs
-                  tn(i) = dble( ctn(i) )
-                end do
-                ! sort eigenvalues smallest to biggest
-                call sort(NAOrbs,tn)
-             end if
+             call CDiag( T, ctn, info )
+             do i=1,NAOrbs
+               tn(i) = dble( ctn(i) )
+             end do
+             ! sort eigenvalues smallest to biggest
+             call sort(NAOrbs,tn)
              if( n > 3 ) call SeparateSpaghettis( tchan1, tchan2, tn(NAOrbs-NChannels+1:NAOrbs), dummy, NChannels)
              tchan1=tchan2
              tchan2=tn(NAOrbs-NChannels+1:NAOrbs)
@@ -3430,16 +3411,12 @@
           ! Diagonalize the T matrix 
           ! to get eigen channels
           if( NChannels > 0 )then
-             if( HTransm ) then 
-                call CHDiag( DT, Dtn, info )
-             else
-                call CDiag( DT, Dctn, info )
-                do i=1,DNAOrbs
-                  Dtn(i) = dble( Dctn(i) )
-                end do
-                ! sort eigenvalues smallest to biggest
-                call sort(DNAOrbs,Dtn)
-             end if
+             call CDiag( DT, Dctn, info )
+             do i=1,DNAOrbs
+               Dtn(i) = dble( Dctn(i) )
+             end do
+             ! sort eigenvalues smallest to biggest
+             call sort(DNAOrbs,Dtn)
              if( n > 3 ) call SeparateSpaghettis( tchan1, tchan2, Dtn(DNAOrbs-NChannels+1:DNAOrbs), dummy, NChannels)
              tchan1=tchan2
              tchan2=Dtn(DNAOrbs-NChannels+1:DNAOrbs)

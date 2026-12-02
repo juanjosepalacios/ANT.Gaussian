@@ -387,9 +387,6 @@
   INTEGER :: LDOS_End = 0      
   CHARACTER(len=10), PARAMETER :: LDOS_End_keyw = "LDOS_END" 
   
-  ! Use hermitian expression for transmission matrix.
-  LOGICAL :: HTransm = .FALSE. 
-  CHARACTER(len=10), PARAMETER :: HTransm_keyw = "HTRANSM"
   
   ! Number of eigen channels to print out ( 0 = No diagonalization of T )
   INTEGER :: NChannels = 0     
@@ -655,8 +652,6 @@ CONTAINS
        LeadDOS = .TRUE.
     CASE ( PBinary_keyw )
        PBinary = .TRUE.
-    CASE ( HTransm_keyw )
-       HTransm = .TRUE.
     CASE ( Hamilton_keyw )
        Hamilton = .TRUE.
     CASE ( Mulliken_keyw )
@@ -1148,7 +1143,6 @@ CONTAINS
     WRITE(unit=logfile,fmt=*) "*****************"
     WRITE(unit=logfile,fmt=*) Hamilton_keyw, " = ", Hamilton
     WRITE(unit=logfile,fmt=*) Mulliken_keyw, " = ", Mulliken
-    WRITE(unit=logfile,fmt=*) HTransm_keyw, " = ", HTransm
     WRITE(unit=logfile,fmt=*) EStep_keyw, " = ", EStep
     WRITE(unit=logfile,fmt=*) DOSEnergy_keyw, " = ", DOSEnergy
     WRITE(unit=logfile,fmt=*) EW1_keyw, " = ", EW1
