@@ -419,8 +419,12 @@ In every ANT cycle the density matrix is computed from the spinor
 Hamiltonian with SOC, and its real spin-diagonal blocks (up-up and
 down-down) are returned to GAUSSIAN as the collinear density. The spin
 off-diagonal part of the density does not enter the SCF. With SCFSOC, SOC
-changes the converged density and moments; with SOC alone it is applied
-only after convergence.
+changes the converged density and moments; with SOC alone it is applied only
+after convergence. A ZM field enters every cycle as well. With one Fermi
+level for both spins, the spin-diagonal blocks need not hold the alpha and
+beta electron counts; GAUSSIAN 16 accepts only densities that do, so
+ANT.Gaussian16 scales each spin block of the copy it passes to GAUSSIAN to
+its count, while the SCF keeps the unscaled density.
 Default: .false. (off)
 
 * SOC_FAC_P, SOC_FAC_D and SOC_FAC_F (real)
@@ -481,6 +485,10 @@ H_down*(1-n.sigma)/2, and blocks between two atoms use the average of their
 two projectors. The electrode self-energies stay collinear along z, so rotate
 only atoms that are not coupled directly to the electrodes. Transmission is
 written to T.<job_name>.SOC.dat; can be combined with SOC and ZM.
+The angles theta and phi and the direction n refer to the axes of the coordinates GAUSSIAN passes to ANT:
+the standard orientation unless the route has nosymm (see FULLPOL). The basis
+must consist of pure (5D 7F) shells without SP shells, since the spin matrices
+are built shell by shell with 2l+1 functions; ANT.Gaussian16 stops otherwise.
 WARNING: the rotation is not self-consistent. It is applied once to the
 converged collinear solution, followed by a new device Fermi search, so the
 rotated moments do not relax: they can keep part of their original direction
@@ -498,6 +506,12 @@ energy is found again; the field does not feed back into the density. A
 field of 1 T splits the spin levels by 0.116 meV. Can be combined with SOC
 and SPINROTATOM. With ZM alone, transmission is written to T.<job_name>.dat as a
 single spinor block.
+ANT.Gaussian16 writes it to T.<job_name>.SOC.dat in all cases. With SCFSOC the
+field enters every SCF cycle. BX, BY and BZ refer to the axes of the
+coordinates GAUSSIAN passes to ANT: the standard orientation unless the route
+has nosymm (see FULLPOL). The basis must consist of pure (5D 7F) shells
+without SP shells, since the spin matrices are built shell by shell with 2l+1
+functions; ANT.Gaussian16 stops otherwise.
 Default: ZM off, BX = BY = BZ = 0.0
 
 * ZMATOM (integer list)
@@ -558,6 +572,11 @@ the transmission file with the spin polarization of the transmitted current
 along z: T_uu + T_du - T_dd - T_ud, where T_ab is the transmission from spin
 a in the left electrode to spin b in the right electrode. The column holds
 the difference, not the normalized ratio.
+T_ab assumes spin-diagonal electrode couplings. z and the spin labels refer to
+the axes of the coordinates GAUSSIAN passes to ANT: the standard orientation
+unless the route has nosymm (see FULLPOL). ANT.Gaussian16 before v2.1.1 built
+T_ud and T_du with the spin indices out of order whenever the spins mix; use
+v2.1.1 or later.
 Default: .false. (off)
 
 * TCOMP (logical)

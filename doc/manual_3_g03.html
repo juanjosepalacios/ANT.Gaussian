@@ -558,7 +558,7 @@ the solution converged in the absence of SOC.</p>
 <details class="keyword" id="scfsoc">
   <summary><em>SCFSOC</em> (logical)</summary>
   <p>Sets a SCF spin-orbit coupling calculation. The SCF procedure itself includes SOC.</p>
-  <p><em>SOC</em> must also be present; ANT stops while reading the input if <em>SCFSOC</em>, <em>SOC_FAC_P/D/F</em>, <em>RCUT</em>, <em>SOC_VAL_P/D/F</em>, <em>SOCFACATOM</em> or <em>SOCVALATOM</em> is given without it. In every cycle only the real spin-diagonal blocks of the spinor density are returned to GAUSSIAN.</p>
+  <p><em>SOC</em> must also be present; ANT stops while reading the input if <em>SCFSOC</em>, <em>SOC_FAC_P/D/F</em>, <em>RCUT</em>, <em>SOC_VAL_P/D/F</em>, <em>SOCFACATOM</em> or <em>SOCVALATOM</em> is given without it. In every cycle only the real spin-diagonal blocks of the spinor density are returned to GAUSSIAN. A ZM field enters every cycle as well. With one Fermi level for both spins, the spin-diagonal blocks need not hold the alpha and beta electron counts; GAUSSIAN 16 accepts only densities that do, so ANT.Gaussian16 scales each spin block of the copy it passes to GAUSSIAN to its count, while the SCF keeps the unscaled density.</p>
   <p>SOC participates in the SCF procedure rather than being added only when evaluating final spectra. This can change the converged density and magnetic state as well as transmission. Converge the SCF solution before comparing it with a post-SCF SOC calculation.</p>
   <p>Default: .false.</p>
 </details>
@@ -641,7 +641,7 @@ the spinor basis: on-site blocks become H_up*(1+n.sigma)/2 +
 H_down*(1-n.sigma)/2, and blocks between two atoms use the average of their two
 projectors. The electrode self-energies stay collinear along z, so rotate only
 atoms that are not coupled directly to the electrodes. Transmission is written
-to T.job_name.SOC.dat; can be combined with SOC and ZM.</p>
+to T.job_name.SOC.dat; can be combined with SOC and ZM. The angles theta and phi and the direction n refer to the axes of the coordinates GAUSSIAN passes to ANT: the standard orientation unless the route has nosymm (see FULLPOL). The basis must consist of pure (5D 7F) shells without SP shells, since the spin matrices are built shell by shell with 2l+1 functions; ANT.Gaussian16 stops otherwise.</p>
   <p>Warning: the rotation is not self-consistent. It is applied once to the
 converged collinear solution, followed by a new device Fermi search, so the
 rotated moments do not relax: they can keep part of their original direction
@@ -659,7 +659,7 @@ As with SOC, the Hamiltonian is rebuilt in the spinor basis and the device
 Fermi energy is found again; the field does not feed back into the density. A
 field of 1 T splits the spin levels by 0.116 meV. Can be combined with SOC and
 SPINROTATOM. With ZM alone, transmission is written to T.job_name.dat as a
-single spinor block.</p>
+single spinor block. ANT.Gaussian16 writes it to T.job_name.SOC.dat in all cases. With SCFSOC the field enters every SCF cycle. BX, BY and BZ refer to the axes of the coordinates GAUSSIAN passes to ANT: the standard orientation unless the route has nosymm (see FULLPOL). The basis must consist of pure (5D 7F) shells without SP shells, since the spin matrices are built shell by shell with 2l+1 functions; ANT.Gaussian16 stops otherwise.</p>
   <p>Default: ZM off, BX = BY = BZ = 0.0.</p>
 </details>
 <details class="keyword" id="zmatom">
@@ -738,7 +738,7 @@ lattice. Output files: Lead1DOS.dat, Lead2DOS.dat</p>
 column to the transmission file with the spin polarization of the transmitted
 current along z: T_uu + T_du - T_dd - T_ud, where T_ab is the transmission from
 spin a in the left electrode to spin b in the right electrode. The column holds
-the difference, not the normalized ratio.</p>
+the difference, not the normalized ratio. T_ab assumes spin-diagonal electrode couplings. z and the spin labels refer to the axes of the coordinates GAUSSIAN passes to ANT: the standard orientation unless the route has nosymm (see FULLPOL). ANT.Gaussian16 before v2.1.1 built T_ud and T_du with the spin indices out of order whenever the spins mix; use v2.1.1 or later.</p>
   <p>Default: .false. (off).</p>
 </details>
 <details class="keyword" id="tcomp">

@@ -1,6 +1,44 @@
 This is the complete list of keywords to be specified in the <job_name>.ini file
 for controlling the ANT.G calculation.
 
+-------------------------------------
+0) Differences in ANT.Gaussian16
+-------------------------------------
+
+ANT.Gaussian16 reads the same keywords, with these differences:
+
+- Restarts use the .baf file of ant-gau-open; P.<job_name>.dat is neither
+  written nor read. PBINARY does not exist, and PFIX, NFIX, SPINEDIT, MRSTART
+  and SPINDEL, which act on a density read from P.<job_name>.dat, have no
+  effect.
+
+- Spin locking is never released: NSPINLOCK is read, but the spin stays at the
+  multiplicity of the GAUSSIAN input for the whole run, because GAUSSIAN 16
+  accepts only densities whose spin blocks hold its alpha and beta electron
+  counts.
+
+- PACC, CHARGEACC and FERMIACC are factors, not accuracies: in each cycle the
+  accuracy is the factor times the RMS change of the density, limited to
+  PACCMIN-PACCMAX (default 1.0D-7 to 1.0D-3), CHARGEACCMIN-CHARGEACCMAX (1.0D-9
+  to 1.0D-6) and FERMIACCMIN-FERMIACCMAX (1.0D-8 to 1.0D-5). Default factors:
+  PACC = 0.1, CHARGEACC = FERMIACC = 0.01. An ANT.Gaussian input such as PACC =
+  1.0D-7 runs at the lower limits. FULLACC and FMIXING are read but have no
+  effect.
+
+- The SCF stops on the command-line option -t, the RMS change between the
+  density ANT computes and the density it was computed from. The RMSDP of
+  GAUSSIAN 09, on which ANT.Gaussian stops, is ALPHA times that change.
+
+- PRTATOM is called PRTHATOM, with default 1.
+
+- With 1D leads the copy of the density passed to GAUSSIAN has its lead-cell
+  block scaled to the electron count, and the Pulay history is limited to NPULAY
+  densities, because the leads are rebuilt every 10 cycles.
+
+- With SOC, SCFSOC, SPINROTATOM or ZM the transmission is always written to
+  T.<job_name>.SOC.dat, also with ZM alone. SPINROTATOM and ZM stop unless the
+  basis has pure shells without SP shells.
+
 ---------------------------------
 1) General calculation parameters
 ---------------------------------
@@ -22,9 +60,16 @@ DIIS convergence parameter (typically 1 < NPULAY < 10).
 Every NPULAY normal convergence steps a Pulay extrapolation kicks in.
 Default: NPULAY = 4
 
-* LEADBANDS (compatibility keyword)
-Periodic 1D leads always find their Fermi levels by band filling; no switch
-is required. LEADBANDS is accepted for compatibility and has no effect.
+* LEADBANDS (logical)
+Writes the band structure of each periodic 1D lead to Lead1Bands.dat and
+Lead2Bands.dat: 201 values of k from 0 to pi/a, each line k (in units of
+pi/a) followed by the band energies E - E_F (eV) of the primitive cell,
+sorted. A spin-polarized lead gives a spin-up block and, after two blank
+lines, a spin-down block. The files are rewritten whenever the leads are
+rebuilt, so they hold the bands of the last rebuild. Periodic 1D leads
+always find their Fermi levels by band filling, with or without LEADBANDS.
+Default: .false. (off).
+The lead Fermi level search:
 For each lead independently, solve H(k)c = epsilon S(k)c with all stored
 couplings through NPC, then fill to NPCEl electrons per chosen repeated cell.
 ETA gives occupations 1/2 + atan((EF-epsilon)/ETA)/pi, including the full
@@ -412,8 +457,12 @@ In every ANT cycle the density matrix is computed from the spinor
 Hamiltonian with SOC, and its real spin-diagonal blocks (up-up and
 down-down) are returned to GAUSSIAN as the collinear density. The spin
 off-diagonal part of the density does not enter the SCF. With SCFSOC, SOC
-changes the converged density and moments; with SOC alone it is applied
-only after convergence.
+changes the converged density and moments; with SOC alone it is applied only
+after convergence. A ZM field enters every cycle as well. With one Fermi
+level for both spins, the spin-diagonal blocks need not hold the alpha and
+beta electron counts; GAUSSIAN 16 accepts only densities that do, so
+ANT.Gaussian16 scales each spin block of the copy it passes to GAUSSIAN to
+its count, while the SCF keeps the unscaled density.
 Default: .false. (off)
 
 * SOC_FAC_P, SOC_FAC_D and SOC_FAC_F (real)
@@ -474,6 +523,10 @@ H_down*(1-n.sigma)/2, and blocks between two atoms use the average of their
 two projectors. The electrode self-energies stay collinear along z, so rotate
 only atoms that are not coupled directly to the electrodes. Transmission is
 written to T.<job_name>.SOC.dat; can be combined with SOC and ZM.
+The angles theta and phi and the direction n refer to the axes of the coordinates GAUSSIAN passes to ANT:
+the standard orientation unless the route has nosymm (see FULLPOL). The basis
+must consist of pure (5D 7F) shells without SP shells, since the spin matrices
+are built shell by shell with 2l+1 functions; ANT.Gaussian16 stops otherwise.
 WARNING: the rotation is not self-consistent. It is applied once to the
 converged collinear solution, followed by a new device Fermi search, so the
 rotated moments do not relax: they can keep part of their original direction
@@ -491,6 +544,12 @@ energy is found again; the field does not feed back into the density. A
 field of 1 T splits the spin levels by 0.116 meV. Can be combined with SOC
 and SPINROTATOM. With ZM alone, transmission is written to T.<job_name>.dat as a
 single spinor block.
+ANT.Gaussian16 writes it to T.<job_name>.SOC.dat in all cases. With SCFSOC the
+field enters every SCF cycle. BX, BY and BZ refer to the axes of the
+coordinates GAUSSIAN passes to ANT: the standard orientation unless the route
+has nosymm (see FULLPOL). The basis must consist of pure (5D 7F) shells
+without SP shells, since the spin matrices are built shell by shell with 2l+1
+functions; ANT.Gaussian16 stops otherwise.
 Default: ZM off, BX = BY = BZ = 0.0
 
 * ZMATOM (integer list)
@@ -536,8 +595,8 @@ Inclusive atom range for LDOS; both bounds are required with the LDOS switch.
 Default: LDOS_BEG = 1 and LDOS_END = 0 (LDOS evaluation off).
 
 * NCHANNELS (integer)
-Number of eigenchannles to print out in T.dat. If NCHANNELS > 0 then the tranmission matrix (calculated 
-in the non-hermitian or hermitian form, see keyword HTRANSM) is diagonalized and the NCHANNELS largest 
+Number of eigenchannles to print out in T.dat. If NCHANNELS > 0 then the tranmission matrix (in the non-hermitian form
+\Gamma_L G^\dagger \Gamma_R G) is diagonalized and the NCHANNELS largest 
 eigenvalues (i.e. the eigenchannel transmissions) are printed.
 Default: NCHANNELS = 0 (eigenchannel calculation off).
 
@@ -545,18 +604,17 @@ Default: NCHANNELS = 0 (eigenchannel calculation off).
 Prints out the DOS of the Bethe lattice. Output files: Lead1DOS.dat, Lead2DOS.dat
 Default: .false. (off).
 
-* HTRANSM (logical)
-Compute Transmision matrix in hermitian form T = \Gamma_L^{1/2} G^\dagger \Gamma_R G \Gamma_L^{1/2}. 
-The default is the easier non-hermitian form \Gamma_L G^\dagger \Gamma_R G which is considerably faster 
-for large clusters. The diagonalization of both forms yield the same eigenvalues.
-Default: .false. (transmission matrix in non-hermitian form).
-
 * POL (logical)
 For spinor calculations (SOC, SCFSOC, SPINROTATOM or ZM), adds a third column to
 the transmission file with the spin polarization of the transmitted current
 along z: T_uu + T_du - T_dd - T_ud, where T_ab is the transmission from spin
 a in the left electrode to spin b in the right electrode. The column holds
 the difference, not the normalized ratio.
+T_ab assumes spin-diagonal electrode couplings. z and the spin labels refer to
+the axes of the coordinates GAUSSIAN passes to ANT: the standard orientation
+unless the route has nosymm (see FULLPOL). ANT.Gaussian16 before v2.1.1 built
+T_ud and T_du with the spin indices out of order whenever the spins mix; use
+v2.1.1 or later.
 Default: .false. (off)
 
 * TCOMP (logical)

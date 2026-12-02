@@ -2,7 +2,7 @@
 
 <html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Keyword reference · ANT</title><link href="docs.css?v=20261126-home" rel="stylesheet"/><script defer="" src="docs.js?v=20261126-context"></script></head><body>
 <header class="section-header"><a class="home-link" href="../index.html">← ANT website</a><nav aria-label="ANT.Gaussian09 sections"><a href="ant_g03.html">Overview</a><a href="manual_1_g03.html">Installation instructions</a><a aria-current="page" href="manual_3_g03.html">Keyword reference</a><a href="input_files_g03.html">Input files</a><a href="publications_g03.html">Publication and citation</a><a href="examples_g03.html">Example outputs</a></nav></header>
-<div class="layout"><main><p class="eyebrow">Atomistic NanoTransport</p><h1>Keyword reference</h1><div class="doc-content"><p>This keyword reference is essentially valid for both <strong>ANT.Gaussian09</strong> and <strong>ANT.Gaussian16</strong>, which share the ANT transport framework and most transport parameters. Keywords are specified in the ANT parameter file; implementation-specific features and defaults may differ between versions. ANT.Gaussian16 also provides separate <a href="g16-installation.html#command-line-options">command-line options</a> for controlling its Python driver, SCF workflow and Gaussian resources.</p>
+<div class="layout"><main><p class="eyebrow">Atomistic NanoTransport</p><h1>Keyword reference</h1><div class="doc-content"><p>This keyword reference is essentially valid for both <strong>ANT.Gaussian09</strong> and <strong>ANT.Gaussian16</strong>, which share the ANT transport framework and most transport parameters. Keywords are specified in the ANT parameter file; implementation-specific features and defaults may differ between versions. ANT.Gaussian16 also provides separate <a href="g16-installation.html#command-line-options">command-line options</a> for controlling its Python driver, SCF workflow and Gaussian resources.</p><h3 id="g16-differences">Differences in ANT.Gaussian16</h3><p>ANT.Gaussian16 reads the same keywords, with these differences:</p><ul><li>Restarts use the .baf file of ant-gau-open; P.job_name.dat is neither written nor read. PBINARY does not exist, and PFIX, NFIX, SPINEDIT, MRSTART and SPINDEL, which act on a density read from P.job_name.dat, have no effect.</li><li>Spin locking is never released: NSPINLOCK is read, but the spin stays at the multiplicity of the GAUSSIAN input for the whole run, because GAUSSIAN 16 accepts only densities whose spin blocks hold its alpha and beta electron counts.</li><li>PACC, CHARGEACC and FERMIACC are factors, not accuracies: in each cycle the accuracy is the factor times the RMS change of the density, limited to PACCMIN-PACCMAX (default 1.0D-7 to 1.0D-3), CHARGEACCMIN-CHARGEACCMAX (1.0D-9 to 1.0D-6) and FERMIACCMIN-FERMIACCMAX (1.0D-8 to 1.0D-5). Default factors: PACC = 0.1, CHARGEACC = FERMIACC = 0.01. An ANT.Gaussian input such as PACC = 1.0D-7 runs at the lower limits. FULLACC and FMIXING are read but have no effect.</li><li>The SCF stops on the command-line option -t, the RMS change between the density ANT computes and the density it was computed from. The RMSDP of GAUSSIAN 09, on which ANT.Gaussian stops, is ALPHA times that change.</li><li>PRTATOM is called PRTHATOM, with default 1.</li><li>With 1D leads the copy of the density passed to GAUSSIAN has its lead-cell block scaled to the electron count, and the Pulay history is limited to NPULAY densities, because the leads are rebuilt every 10 cycles.</li><li>With SOC, SCFSOC, SPINROTATOM or ZM the transmission is always written to T.job_name.SOC.dat, also with ZM alone. SPINROTATOM and ZM stop unless the basis has pure shells without SP shells.</li></ul>
 <hr/>
 <div> Various options and parameters of
 the <span>ANT.G</span> code are
@@ -67,8 +67,10 @@ Pulay extrapolation kicks in.</p>
 <p>Default: NPULAY = 4</p>
 </details>
 <details id="leadbands">
-<summary><em>LEADBANDS</em> (compatibility keyword)</summary>
-<p>Periodic 1D leads always find their Fermi levels by band filling; no switch is required. LEADBANDS is accepted for compatibility and has no effect. For each lead independently, solve H(k)c = epsilon S(k)c with all stored couplings through NPC, then fill to NPCEl electrons per chosen repeated cell. ETA gives occupations 1/2 + atan((EF-epsilon)/ETA)/pi, including the full tail from minus infinity. No lower-bound search or Dyson charge integration is performed. The uniform midpoint k mesh doubles from 256 to at most 65536 points. Root charge residual and energy bracket width must meet CHARGEACC and FERMIACC; consecutive meshes must also agree in Fermi energy and in the charge evaluated at the previous mesh's Fermi energy. Failure to converge, or a nonpositive Bloch overlap, stops the calculation. These mesh checks are empirical error estimates. Device density, transmission and optional LEADDOS still use Green-function solvers; ADAPTQUAD affects device contour integration, not the lead band search. </p>
+<summary><em>LEADBANDS</em> (logical)</summary>
+<p>Writes the band structure of each periodic 1D lead to Lead1Bands.dat and Lead2Bands.dat: 201 values of k from 0 to pi/a, each line k (in units of pi/a) followed by the band energies E - E_F (eV) of the primitive cell, sorted. A spin-polarized lead gives a spin-up block and, after two blank lines, a spin-down block. The files are rewritten whenever the leads are rebuilt, so they hold the bands of the last rebuild. Periodic 1D leads always find their Fermi levels by band filling, with or without LEADBANDS.</p>
+  <p>Default: .false. (off).</p>
+  <p>The lead Fermi level search: For each lead independently, solve H(k)c = epsilon S(k)c with all stored couplings through NPC, then fill to NPCEl electrons per chosen repeated cell. ETA gives occupations 1/2 + atan((EF-epsilon)/ETA)/pi, including the full tail from minus infinity. No lower-bound search or Dyson charge integration is performed. The uniform midpoint k mesh doubles from 256 to at most 65536 points. Root charge residual and energy bracket width must meet CHARGEACC and FERMIACC; consecutive meshes must also agree in Fermi energy and in the charge evaluated at the previous mesh's Fermi energy. Failure to converge, or a nonpositive Bloch overlap, stops the calculation. These mesh checks are empirical error estimates. Device density, transmission and optional LEADDOS still use Green-function solvers; ADAPTQUAD affects device contour integration, not the lead band search. </p>
 </details>
 <details id="adaptquad">
 <summary><em>ADAPTQUAD</em> (logical)</summary>
@@ -494,7 +496,7 @@ the solution converged in the absence of SOC.</p>
 <details id="scfsoc">
 <summary><em>SCFSOC</em> (logical)</summary>
 <p>Sets a SCF spin-orbit coupling calculation. The SCF procedure itself includes SOC.</p>
-<p><em>SOC</em> must also be present; ANT stops while reading the input if <em>SCFSOC</em>, <em>SOC_FAC_P/D/F</em>, <em>RCUT</em>, <em>SOC_VAL_P/D/F</em>, <em>SOCFACATOM</em> or <em>SOCVALATOM</em> is given without it. In every cycle only the real spin-diagonal blocks of the spinor density are returned to GAUSSIAN.</p>
+<p><em>SOC</em> must also be present; ANT stops while reading the input if <em>SCFSOC</em>, <em>SOC_FAC_P/D/F</em>, <em>RCUT</em>, <em>SOC_VAL_P/D/F</em>, <em>SOCFACATOM</em> or <em>SOCVALATOM</em> is given without it. In every cycle only the real spin-diagonal blocks of the spinor density are returned to GAUSSIAN. A ZM field enters every cycle as well. With one Fermi level for both spins, the spin-diagonal blocks need not hold the alpha and beta electron counts; GAUSSIAN 16 accepts only densities that do, so ANT.Gaussian16 scales each spin block of the copy it passes to GAUSSIAN to its count, while the SCF keeps the unscaled density.</p>
 <p>SOC participates in the SCF procedure rather than being added only when evaluating final spectra. This can change the converged density and magnetic state as well as transmission. Converge the SCF solution before comparing it with a post-SCF SOC calculation.</p>
 <p>Default: .false.</p>
 </details>
@@ -577,7 +579,7 @@ the spinor basis: on-site blocks become H_up*(1+n.sigma)/2 +
 H_down*(1-n.sigma)/2, and blocks between two atoms use the average of their two
 projectors. The electrode self-energies stay collinear along z, so rotate only
 atoms that are not coupled directly to the electrodes. Transmission is written
-to T.job_name.SOC.dat; can be combined with SOC and ZM.</p>
+to T.job_name.SOC.dat; can be combined with SOC and ZM. The angles theta and phi and the direction n refer to the axes of the coordinates GAUSSIAN passes to ANT: the standard orientation unless the route has nosymm (see FULLPOL). The basis must consist of pure (5D 7F) shells without SP shells, since the spin matrices are built shell by shell with 2l+1 functions; ANT.Gaussian16 stops otherwise.</p>
 <p>Warning: the rotation is not self-consistent. It is applied once to the
 converged collinear solution, followed by a new device Fermi search, so the
 rotated moments do not relax: they can keep part of their original direction
@@ -595,7 +597,7 @@ As with SOC, the Hamiltonian is rebuilt in the spinor basis and the device
 Fermi energy is found again; the field does not feed back into the density. A
 field of 1 T splits the spin levels by 0.116 meV. Can be combined with SOC and
 SPINROTATOM. With ZM alone, transmission is written to T.job_name.dat as a
-single spinor block.</p>
+single spinor block. ANT.Gaussian16 writes it to T.job_name.SOC.dat in all cases. With SCFSOC the field enters every SCF cycle. BX, BY and BZ refer to the axes of the coordinates GAUSSIAN passes to ANT: the standard orientation unless the route has nosymm (see FULLPOL). The basis must consist of pure (5D 7F) shells without SP shells, since the spin matrices are built shell by shell with 2l+1 functions; ANT.Gaussian16 stops otherwise.</p>
 <p>Default: ZM off, BX = BY = BZ = 0.0.</p>
 </details>
 <details id="zmatom">
@@ -656,8 +658,8 @@ and LDOS_END = 0 (LDOS evaluation off).</p>
 <summary><em>NCHANNELS</em> (integer)</summary>
 <p>Number of eigenchannles to print
 out in T.job_name.dat. If NCHANNELS &gt; 0 then the
-tranmission matrix (calculated in the non-hermitian or hermitian form,
-see keyword HTRANSM) is diagonalized and the NCHANNELS
+tranmission matrix (in the non-hermitian form
+\Gamma_L G^\dagger \Gamma_R G) is diagonalized and the NCHANNELS
 largest eigenvalues (i.e. the eigenchannel transmissions) are printed.</p>
 <p>Default: NCHANNELS = 0 (eigenchannel calculation off).</p>
 </details>
@@ -668,22 +670,13 @@ lattice. Output files: Lead1DOS.dat, Lead2DOS.dat</p>
 <p>The output also supports periodic 1D leads. It reports bulk-lead DOS, not the local DOS of atoms in the finite device. These files are useful for identifying lead bands and spectral features before interpreting transmission. Enabling the output adds Green-function evaluations and can noticeably increase runtime.</p>
 <p>Default: .false. (off).</p>
 </details>
-<details id="htransm">
-<summary><em>HTRANSM</em> (logical)</summary>
-<p>Compute Transmision matrix in
-hermitian form T = \Gamma_L^{1/2} G^\dagger \Gamma_R G \Gamma_L^{1/2}.
-The default is the easier non-hermitian form \Gamma_L G^\dagger
-\Gamma_R G which is considerably faster for large clusters. The
-diagonalization of both forms yield the same eigenvalues.</p>
-<p>Default: .false. (transmission matrix in non-hermitian form).</p>
-</details>
 <details id="pol">
 <summary><em>POL</em> (logical)</summary>
 <p>For spinor calculations (SOC, SCFSOC, SPINROTATOM or ZM), adds a third
 column to the transmission file with the spin polarization of the transmitted
 current along z: T_uu + T_du - T_dd - T_ud, where T_ab is the transmission from
 spin a in the left electrode to spin b in the right electrode. The column holds
-the difference, not the normalized ratio.</p>
+the difference, not the normalized ratio. T_ab assumes spin-diagonal electrode couplings. z and the spin labels refer to the axes of the coordinates GAUSSIAN passes to ANT: the standard orientation unless the route has nosymm (see FULLPOL). ANT.Gaussian16 before v2.1.1 built T_ud and T_du with the spin indices out of order whenever the spins mix; use v2.1.1 or later.</p>
 <p>Default: .false. (off).</p>
 </details>
 <details id="tcomp">
