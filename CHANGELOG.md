@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.3.3 - 2026-12-02
+
+- Documentation only. The manual says for `POL`, `SPINROTATOM` and `ZM`
+  that the axes are those of Gaussian's standard orientation unless the
+  route has `nosymm`, and for `SPINROTATOM` and `ZM` that the basis needs
+  pure (5D 7F) shells without SP shells. `ZM` enters every cycle with
+  `SCFSOC`, and the `SCFSOC` entry describes the spin-block scaling that
+  ANT.Gaussian16 needs for Gaussian 16. The overview mentions `LEADBANDS`.
+  The bundled website (`doc/website/`), which still listed `HTRANSM` and the
+  old no-op `LEADBANDS`, is updated to the copy in ANT.Gaussian16, with a
+  section on the differences of ANT.Gaussian16.
+
 ## 3.3.2 - 2026-12-02
 
 - `LEADBANDS` now writes the band structure of each periodic 1D lead to
