@@ -1,7 +1,8 @@
 # Periodic 1D lead Fermi levels
 
 Periodic 1D leads always find their Fermi levels by band filling; no switch
-is required. LEADBANDS is accepted for compatibility and has no effect.
+is required. LEADBANDS writes the resulting bands to Lead1Bands.dat and
+Lead2Bands.dat.
 For each lead independently, solve H(k)c = epsilon S(k)c with all stored
 couplings through NPC, then fill to NPCEl electrons per chosen repeated cell.
 ETA gives occupations 1/2 + atan((EF-epsilon)/ETA)/pi, including the full

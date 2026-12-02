@@ -176,6 +176,10 @@ contains
        call PrintDOS( ilead )
      end if 
     !
+    ! Print out bands of bulk Lead if requested
+    !
+     if( LeadBands ) call PrintBands( ilead )
+    !
     ! Deallocate all extended supercell matrices
     !
     deallocate( HX, SX, GX, Sigma1, Sigma2 )
@@ -707,6 +711,56 @@ contains
     end do
     call fclose(iunit)
   end subroutine PrintDOS
+
+  !*************************************************************
+  !*** Band structure of a 1D lead (LEADBANDS)               ***
+  !*************************************************************
+  !
+  ! Writes E_n(k) - E_F of the lead primitive cell for k from 0 to pi/a
+  ! (the bands are symmetric in k) to Lead<n>Bands.dat: one line per k,
+  ! k in units of pi/a and then the NPCAO band energies in eV, sorted.
+  ! For a spin-polarized lead the spin-down block follows the spin-up
+  ! block after two blank lines. Called after AdjustFermi, so the stored
+  ! lead Hamiltonian already has its Fermi level at zero.
+  !
+  subroutine PrintBands( ilead )
+    implicit none
+    integer, intent(in) :: ilead
+    integer, parameter :: nk = 201
+    character(len=14), parameter :: file(2) = (/"Lead1Bands.dat","Lead2Bands.dat"/)
+    real(double), allocatable :: bands(:,:,:)
+    real(double) :: pi, k
+    integer :: ik, ispin, info, iunit, ios
+
+    print '(A,I1,A,A)', "Printing bands of Lead ", ilead, " to file ", file(ilead)
+    pi = acos(-1d0)
+    allocate( bands(Lead1D(ilead)%NPCAO, Lead1D(ilead)%NSpin, 0:nk-1) )
+    do ik = 0, nk-1
+       k = pi*dble(ik)/dble(nk-1)
+       call LeadBandPoint( Lead1D(ilead), k, bands(:,:,ik), info )
+       if( info /= 0 ) then
+          print '(A,I1,A,I4)', "WARNING: no bands written for Lead ", ilead, ", Bloch diagonalization failed: ", info
+          deallocate( bands )
+          return
+       end if
+    end do
+
+    open(newunit=iunit, file=file(ilead), status='unknown', iostat=ios)
+    write(iunit,'(A,I1,A,F12.6,A)') "# Bands of 1D lead ", ilead, ", E_F = ", Lead1D(ilead)%EFermi, " eV"
+    write(iunit,'(A,I5,A)') "# k (pi/a), then the ", Lead1D(ilead)%NPCAO, " band energies E - E_F (eV)"
+    do ispin = 1, Lead1D(ilead)%NSpin
+       if( Lead1D(ilead)%NSpin == 2 ) then
+          if( ispin == 2 ) write(iunit,'(/)')
+          if( ispin == 1 ) write(iunit,'(A)') "# spin up"
+          if( ispin == 2 ) write(iunit,'(A)') "# spin down"
+       end if
+       do ik = 0, nk-1
+          write(iunit,'(F10.5,1000F12.5)') dble(ik)/dble(nk-1), bands(:,ispin,ik)
+       end do
+    end do
+    close(iunit)
+    deallocate( bands )
+  end subroutine PrintBands
 
   !*******************************************************
   !*** Iterative Dyson solver for 1D lead with overlap ***

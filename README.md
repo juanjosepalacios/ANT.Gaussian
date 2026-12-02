@@ -36,7 +36,8 @@ Fermi levels are found exclusively by periodic band filling, independently
 for each lead. Parallel generalized Bloch diagonalizations include every
 coupling through NPC. ETA-broadened occupations and k-mesh refinement must
 satisfy both CHARGEACC and FERMIACC. No lead charge-contour or lower-bound
-search is performed; no LEADBANDS switch is required.
+search is performed. LEADBANDS writes the lead bands to Lead1Bands.dat and
+Lead2Bands.dat.
 
 For 1D leads, NATPC1 and NATPC2 specify atoms in the chosen repeated unit.
 With NPC=1, this unit must be large enough that hopping and overlap to

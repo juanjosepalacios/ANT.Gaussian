@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- `LEADBANDS` now writes the band structure of each periodic 1D lead to
+  `Lead1Bands.dat` and `Lead2Bands.dat` (it was a no-op kept for old
+  inputs): 201 k points from 0 to pi/a, each line k in units of pi/a and
+  the sorted band energies E - E_F in eV, with a spin-down block after two
+  blank lines for spin-polarized leads. The files are rewritten at every
+  lead rebuild. For the Au8 chain (spd-1DLEAD) one band crosses E_F, at
+  k_F = 0.500 pi/a.
+
 ## 3.3.1 - 2026-12-02
 
 - Keyword `HTRANSM` removed. The transmission matrix is always the

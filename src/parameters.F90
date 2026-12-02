@@ -59,8 +59,7 @@
   REAL*8 :: PA = 1.0d-7
   CHARACTER(len=10), PARAMETER ::  PAcc_keyw = "PACC"       
 
-  ! Opt-in periodic band filling and adaptive contour quadrature.
-  CHARACTER(len=10), PARAMETER :: LeadBands_keyw = "LEADBANDS"
+  ! Opt-in adaptive contour quadrature.
   LOGICAL :: AdaptiveQuad = .FALSE.
   CHARACTER(len=10), PARAMETER :: AdaptiveQuad_keyw = "ADAPTQUAD"
   ! Scan device charge around a rejected Brent root before stopping.
@@ -396,6 +395,10 @@
   LOGICAL :: LeadDOS = .FALSE. 
   CHARACTER(len=10), PARAMETER :: LeadDOS_keyw = "LEADDOS"  
 
+  ! Write the band structure of 1D leads to Lead1Bands.dat, Lead2Bands.dat
+  LOGICAL :: LeadBands = .FALSE.
+  CHARACTER(len=10), PARAMETER :: LeadBands_keyw = "LEADBANDS"
+
   ! Write the density matrix to P.<job>.bin (binary, full precision) instead of P.<job>.dat (text)
   LOGICAL :: PBinary = .FALSE.
   CHARACTER(len=10), PARAMETER :: PBinary_keyw = "PBINARY"
@@ -657,8 +660,7 @@ CONTAINS
     CASE ( Mulliken_keyw )
        Mulliken = .TRUE.
     CASE ( LeadBands_keyw )
-       ! Accepted for compatibility; band filling is always used for 1D leads.
-       WRITE(unit=logfile,fmt=*) 'LEADBANDS is now automatic for 1D leads.'
+       LeadBands = .TRUE.
     CASE ( AdaptiveQuad_keyw )
        AdaptiveQuad = .true.
     CASE ( QScan_keyw )
@@ -1154,6 +1156,7 @@ CONTAINS
     WRITE(unit=logfile,fmt=*) RedTransmE_keyw, " = ",RedTransmE
     WRITE(unit=logfile,fmt=*) NChannels_keyw, " = ", NChannels
     WRITE(unit=logfile,fmt=*) LeadDOS_keyw, " = ", LeadDOS
+    WRITE(unit=logfile,fmt=*) LeadBands_keyw, " = ", LeadBands
     WRITE(unit=logfile,fmt=*) PBinary_keyw, " = ", PBinary
     WRITE(unit=logfile,fmt=*) PrtHatom_keyw, " = ", PrtHatom
 
