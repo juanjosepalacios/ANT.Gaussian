@@ -1,4 +1,4 @@
-# ANT.Gaussian (3.3.0)
+# ANT.Gaussian (3.3.1)
 
 ANT.Gaussian09 combines Gaussian09 electronic-structure calculations with ANT’s Landauer and non-equilibrium Green’s function transport framework. This repository contains the Gaussian09 implementation; its repository name remains **ANT.Gaussian**.
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 3.3.1 - 2026-12-02
 
 - Keyword `HTRANSM` removed. The transmission matrix is always the
   non-Hermitian Gamma_L G^a Gamma_R G^r, and the eigenchannels come from its
@@ -8,6 +8,10 @@
   eigenvalues at higher cost, and in spinor runs it diagonalized the
   non-Hermitian matrix as if it were Hermitian. An `.ant` that sets `HTRANSM` now
   stops with "Undefined keyword".
+
+- Documentation: the ANT website is bundled in the repository for local
+  browsing, and the README links to the current website and to the local
+  copy.
 
 ## 3.3.0 - 2026-11-20
 
