@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 3.3.2 - 2026-12-02
 
 - `LEADBANDS` now writes the band structure of each periodic 1D lead to
   `Lead1Bands.dat` and `Lead2Bands.dat` (it was a no-op kept for old
