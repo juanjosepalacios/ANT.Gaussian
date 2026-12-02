@@ -15,7 +15,7 @@ Visit the [ANT website](https://juanjosepalacios.github.io/ANT/) for ANT.Gaussia
 | Publication and citation | [Read](https://juanjosepalacios.github.io/ANT/doc/publications_g03.html) | [Open](doc/website/doc/publications_g03.html) |
 | Example outputs | [Read](https://juanjosepalacios.github.io/ANT/doc/examples_g03.html) | [Open](doc/website/doc/examples_g03.html) |
 
-To browse locally, open **[doc/website/index.html](doc/website/index.html)** in a web browser after cloning or pulling this repository. No server is required. Bundled pages, figures and example inputs work offline; external repositories and package downloads require internet access. The local website is a snapshot and is updated separately from code changes.
+To browse locally, open **[doc/website/start.html](doc/website/start.html)** in a web browser for the ANT.Gaussian09 documentation, or [doc/website/index.html](doc/website/index.html) for the ANT home page. No server is required. Bundled pages, figures and example inputs work offline; external repositories and package downloads require internet access. The local website is a snapshot of the ANT website, whose commit `doc/website/README.txt` records. Before each release, refresh it with `tools/sync-website.sh` (latest website) or `tools/sync-website.sh <ref>` (a website branch, tag or commit), review the changes and commit them, so that the copy in the release matches the website at that point.
 
 ANT.Gaussian16 uses a separate Python/GauOpen interface and has its own installation, input-file and output-example pages. Its source repository remains private. The shared overview and keyword reference explain the relationship between both implementations.
 

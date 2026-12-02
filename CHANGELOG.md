@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- `doc/website/start.html` opens the bundled ANT website at the
+  ANT.Gaussian09 documentation. `tools/sync-website.sh [ref]` refreshes
+  `doc/website` from the ANT website repository (the single source of the
+  documentation shared with ANT.Gaussian16) and records the website commit in
+  `doc/website/README.txt`; run it before each release.
+
 ## 3.3.3 - 2026-12-02
 
 - Documentation only. The manual says for `POL`, `SPINROTATOM` and `ZM`
