@@ -10,7 +10,10 @@ README. The files keep the name of the system.
   - [sp-1DLEAD-NATPC12-NPC2/](CNT33-6cells/sp-1DLEAD-NATPC12-NPC2/README.md): the same unit coupled
     over 2 cells
 - [CNT33-10cells/](CNT33-10cells/README.md): the same tube with 10 unit cells (120 C atoms)
-  - [sp-1DLEAD-NATPC12-NPC2/](CNT33-10cells/sp-1DLEAD-NATPC12-NPC2/README.md)
+  - [sp-1DLEAD-NATPC12-NPC2/](CNT33-10cells/sp-1DLEAD-NATPC12-NPC2/README.md): 1-cell lead unit
+    coupled over 2 cells
+  - [sp-1DLEAD-NATPC24-NPC1/](CNT33-10cells/sp-1DLEAD-NATPC24-NPC1/README.md): 2-cell lead unit
+    coupled to the next unit only
 
 The `.gjf` files substitute links from `../../../../bin`; change this and `%NProcShared` to your
 installation. ANT takes the job name from the title line of the `.gjf`, which matches the file
@@ -24,20 +27,21 @@ so the bonds are 1.39 A as chords. The atoms are listed cell by cell along z, wh
 1D leads need: `NATPC1 = 12` takes the first cell, `NATPC2 = 12` the last.
 
 All runs use a minimal sp basis with a 2-electron ECP on every C (4 functions and 4 valence
-electrons per atom) and `NATPC1 = NATPC2 = 12`, one unit cell.
+electrons per atom).
 
 ## Comparison
 
 ANT.Gaussian 3.3.3, Gaussian 09 D.01 (Intel ifx build with `-fp-speculation=safe`), 8 threads,
 4 December 2026.
 
-| Run | Lead E_F (eV) | Device E_F (eV) | Device - lead | T(E_F) (e^2/h) | SCF cycles | Wall time |
+| Run (`NATPC = 12` unless noted) | Lead E_F (eV) | Device E_F (eV) | Device - lead | T(E_F) (e^2/h) | SCF cycles | Wall time |
 |---|---|---|---|---|---|---|
 | [6 cells, `NPC = 1`](CNT33-6cells/sp-1DLEAD-NATPC12-NPC1/README.md) | -9.642 / -9.625 | -9.174 | +0.47 eV | 3.18 | 32 | 11 min |
 | [6 cells, `NPC = 2`](CNT33-6cells/sp-1DLEAD-NATPC12-NPC2/README.md) | -8.712 / -8.733 | -8.840 | -0.12 eV | 3.93 | 38 | 31 min |
 | [10 cells, `NPC = 2`](CNT33-10cells/sp-1DLEAD-NATPC12-NPC2/README.md) | -9.884 / -9.884 | -9.403 | +0.48 eV | 3.35 | 32 | 44 min |
+| [10 cells, `NATPC = 24`, `NPC = 1`](CNT33-10cells/sp-1DLEAD-NATPC24-NPC1/README.md) | -9.489 / -9.491 | -9.199 | +0.29 eV | 0.74 | 37 | 38 min |
 
-All leads have the two pi bands of an armchair tube crossing at E_F near k = 0.55 pi/a, so at most
+The 12-atom leads have the two pi bands of an armchair tube crossing at E_F near k = 0.55 pi/a, so at most
 4 e^2/h at E_F. Only the 6-cell `NPC = 2` run reaches it, with a clean staircase that follows the
 band count of the lead; the 6-cell `NPC = 1` and the 10-cell `NPC = 2` runs are both ragged and
 have the device Fermi level about 0.5 eV above the leads'.
@@ -53,4 +57,9 @@ The likely cause of the mismatch is H_0: the end cells carry a Mulliken charge o
 Hydrogen-terminated or longer buffered ends, or reading the lead blocks from cells further in,
 should be tried before drawing conclusions about `NPC`.
 
-![Lead bands and transmission of the three runs](T-bands.CNT33.png)
+A 2-cell lead unit (`NATPC = 24`, `NPC = 1`) on the 10-cell tube does not help: H_0 then holds the
+end cell and its neighbour, which are not equal, so the extracted lead is not periodic with the
+one-cell period and opens a gap at the zone edge. For the armchair tube that falls at E_F, and
+T(E_F) drops to 0.74 e^2/h (see [CNT33-10cells](CNT33-10cells/README.md)).
+
+![Lead bands and transmission of the three NATPC = 12 runs](T-bands.CNT33.png)
