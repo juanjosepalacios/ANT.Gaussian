@@ -44,6 +44,10 @@
   !Public variables
   !****************
   public :: Lead1D
+  ! When true, CompSelfEnergy1D attaches each self-energy NPCSKIP repeated units inside the
+  ! cluster end (DROPSKIP), on the units the lead blocks were read from
+  public :: L1DSigmaInward
+  logical :: L1DSigmaInward = .false.
 
   !************************ 
   !Public module procedures
@@ -214,7 +218,7 @@ contains
     complex(double), dimension(:,:), intent(out) :: Sigma
     integer , intent(in) :: idir, NBasis !! AO1, 
 
-    integer :: i,j,AOrb1,AOrb2, ispin, jspin, NAO, ierr,solver_status
+    integer :: i,j,AOrb1,AOrb2, ispin, jspin, NAO, ierr,solver_status,shift
 
    !complex(double), dimension(:,:), allocatable :: Veff1, Heff, Veff2
     complex(double), dimension(L1D%NAOrbs,L1D%NAOrbs) :: Veff1, Heff, Veff2
@@ -243,14 +247,16 @@ contains
           Heff (i,j) = -L1D_H0(L1D,ispin,i,ispin,j) + (z+ui*eta)*L1D_S0(L1D,i,j) 
        end do
     end do
+    shift = 0
+    if( L1DSigmaInward ) shift = NPCSkip*L1D%NPCAO
     if( idir == 1 )then
        call SolveDyson1D(sig,Veff1,Heff,Veff2,NAO,status=solver_status)
-       AOrb1 = 1
-       AOrb2 = NAO
+       AOrb1 = 1+shift
+       AOrb2 = NAO+shift
     else
        call SolveDyson1D(sig,Veff2,Heff,Veff1,NAO,status=solver_status)
-       AOrb1=NBasis-NAO+1
-       AOrb2=NBasis
+       AOrb1=NBasis-NAO+1-shift
+       AOrb2=NBasis-shift
     end if
 
     if (solver_status/=0) then

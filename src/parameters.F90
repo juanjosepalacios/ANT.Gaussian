@@ -138,6 +138,10 @@
   ! 1D lead on-site and hopping blocks are extracted (0: use the outermost cell)
   integer :: NPCSkip = 0
   CHARACTER(len=10), PARAMETER :: NPCSkip_keyw = "NPCSKIP"
+  ! Drop the NPCSKIP skipped cells at each end from the transmission and attach the 1D
+  ! lead self-energies to the cells the leads were read from (transmission only)
+  LOGICAL :: DropSkip = .FALSE.
+  CHARACTER(len=10), PARAMETER :: DropSkip_keyw = "DROPSKIP"
    
   ! Bethe lattice glue parameter
   REAL*8 :: Glue = 1.0     
@@ -668,6 +672,8 @@ CONTAINS
        Mulliken = .TRUE.
     CASE ( LeadBands_keyw )
        LeadBands = .TRUE.
+    CASE ( DropSkip_keyw )
+       DropSkip = .TRUE.
     CASE ( AdaptiveQuad_keyw )
        AdaptiveQuad = .true.
     CASE ( QScan_keyw )
@@ -1064,6 +1070,7 @@ CONTAINS
     END DO
     WRITE(unit=logfile,fmt=*) NPC_keyw, " = ", NPC
     WRITE(unit=logfile,fmt=*) NPCSkip_keyw, " = ", NPCSkip
+    WRITE(unit=logfile,fmt=*) DropSkip_keyw, " = ", DropSkip
     if (NAtomEl(1) == 0) then
     WRITE(unit=logfile,fmt=*) NAtomEl_keyw(1), " = ? "
     else

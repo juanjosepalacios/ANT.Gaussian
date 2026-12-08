@@ -3062,10 +3062,10 @@
     use cluster, only : hiaorbno, loaorbno
     use constants, only: c_one, c_zero, d_zero, d_pi
     use parameters, only: NChannels,EW1,EW2,EStep,LDOS_Beg, LDOSOutput,LDOS_End, DOSEnergy, SOC, ROT, FermiAcc, QExcess, &
-                          ChargeAcc, DMIMAG, ElType, ZM, POL, TCOMP, SCFSOC, FULLPOL
+                          ChargeAcc, DMIMAG, ElType, ZM, POL, TCOMP, SCFSOC, FULLPOL, DropSkip, NPCSkip
     use numeric, only: CMatPow, CHDiag, CDiag, sort, MULLER, RMatPow
     use preproc, only: MaxAtm
-    use OneDlead, only: CleanUp1DLead
+    use OneDlead, only: CleanUp1DLead, Lead1D, L1DSigmaInward
     use BetheLattice, only: InitBetheLattice, LeadBL, BL_NSpin, CleanUpBL
 #ifdef PGI
     use lapack_blas, only: zgemm
@@ -3102,6 +3102,11 @@
     integer  :: ncolT
     real*8 :: transport_start
     logical :: ADDP
+    ! DROPSKIP: copies of HD and SD while the skipped end units are dropped
+    logical :: dropping, idrop, jdrop
+    integer :: ndrop1, ndrop2
+    real*8, dimension(:,:,:), allocatable :: HDKeep
+    real*8, dimension(:,:), allocatable :: SDKeep
     
     transport_start = omp_get_wtime()
     write(ifu_log,'(A,I6)') ' ANT OpenMP maximum threads: ', omp_get_max_threads()
@@ -3199,6 +3204,48 @@
     end if 
 
     nsteps = (EW2-EW1)/EStep + 1
+
+    !*************************************************************************
+    !* DROPSKIP: remove the NPCSKIP units skipped at each end when the 1D    *
+    !* leads were read, and attach the lead self-energies to the units the   *
+    !* leads were read from. Only the transmission (and the DOS written with *
+    !* it) uses these matrices; the density matrix above is unchanged. The   *
+    !* dropped orbitals keep S = 1 and H = 1.0D4 eV and no coupling, so they *
+    !* drop out of T and do not make the Green function nearly singular.    *
+    !*************************************************************************
+    dropping = DropSkip .and. NPCSkip > 0 .and. ElType(1) == "1DLEAD" .and. ElType(2) == "1DLEAD" &
+               .and. .not.(SOC .or. ROT .or. ZM .or. SCFSOC)
+    if (DropSkip .and. .not. dropping) then
+       write(ifu_log,*) 'WARNING: DROPSKIP ignored; it needs TYPE1 = TYPE2 = 1DLEAD, NPCSKIP > 0', &
+                        ' and no SOC, ROT, Zeeman or SCFSOC'
+    end if
+    if (dropping) then
+       ndrop1 = NPCSkip*Lead1D(1)%NPCAO
+       ndrop2 = NPCSkip*Lead1D(2)%NPCAO
+       allocate( HDKeep(NSpin,NAOrbs,NAOrbs), SDKeep(NAOrbs,NAOrbs), STAT=AllocErr )
+       if( AllocErr /= 0 ) call AntStop()
+       HDKeep = HD
+       SDKeep = SD
+       do j=1,NAOrbs
+          jdrop = j <= ndrop1 .or. j > NAOrbs-ndrop2
+          do i=1,NAOrbs
+             idrop = i <= ndrop1 .or. i > NAOrbs-ndrop2
+             if (idrop .or. jdrop) then
+                if (i == j) then
+                   SD(i,j) = 1.0d0
+                   HD(:,i,j) = 1.0d4
+                else
+                   SD(i,j) = 0.0d0
+                   HD(:,i,j) = 0.0d0
+                end if
+             end if
+          end do
+       end do
+       L1DSigmaInward = .true.
+       write(ifu_log,'(A,I3,A,I5,A,I5,A)') ' DROPSKIP: transmission without the ', NPCSkip, &
+            ' skipped units at each end (orbitals 1-', ndrop1, ' and the last ', ndrop2, &
+            '); lead self-energies attached to the next units'
+    end if
 
     if ((.not.SOC) .and. (.not.ROT) .and. (.not.ZM) .and. (.not.SCFSOC)) then
 
@@ -3669,6 +3716,13 @@
        deallocate( tchan1, tchan2, dummy )
     end if
     
+
+    if (dropping) then
+       HD = HDKeep
+       SD = SDKeep
+       deallocate( HDKeep, SDKeep )
+       L1DSigmaInward = .false.
+    end if
 
     write(ifu_log,'(A,F12.4)') ' ANT transport analysis wall seconds: ', omp_get_wtime()-transport_start
 
