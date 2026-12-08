@@ -21,6 +21,7 @@
 !*                                                        *
 !**********************************************************
 MODULE SpinOrbit
+  use messages, only: AntStop
   IMPLICIT NONE
 
   PRIVATE
@@ -426,7 +427,7 @@ CONTAINS
       IF ((N .LT. 10) .OR. (MOD((N-1),9) .NE. 0)) THEN
       WRITE(*,*) ' ERROR IN SUBROUTINE SIMPSON. '
       WRITE(*,*) ' N-1 MUST BE A MULTIPLE OF 9 '
-      STOP
+      call AntStop()
       END IF
       W(1) = 0.0D0
       X(1) = A

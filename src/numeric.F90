@@ -16,6 +16,7 @@
 !                                                         !
 !*********************************************************!
   MODULE numeric
+  use messages, only: AntStop
 !*********************************************************!
 !  Module containing numerical routines                   !
 !*********************************************************!
@@ -362,7 +363,7 @@
           den=ho-hp
           IF( den == 0.0d0 )THEN
              PRINT *, "POLINT/Failure in subroutine. Abort."
-             STOP
+             call AntStop()
           END IF
           den = w/den
           d(i)= hp*den
@@ -409,7 +410,7 @@
     END DO
 
     PRINT *, "QROMO/Too many quadrature steps."
-    STOP
+    call AntStop()
   END SUBROUTINE qromo
   
 
@@ -519,7 +520,7 @@
     IF( INFO /= 0 ) THEN
        WRITE(ifu_log,*)'CMatPow/Problems diagonalizing Z'
        WRITE(ifu_log,*)'INFO=',INFO
-       STOP
+       call AntStop()
     END IF
 
     ! 2. compute diagonal matrix z^a
@@ -566,7 +567,7 @@
     IF( INFO /= 0 ) THEN
        WRITE(ifu_log,*)'RMatPow/Problems diagonalizing Z'
        WRITE(ifu_log,*)'INFO=',INFO
-       STOP
+       call AntStop()
     END IF
     ! 2. compute diagonal matrix z^a
     X=d_zero
@@ -912,7 +913,7 @@
     
     IF( f*fmid >= 0 ) THEN
        PRINT *, "Bisec/Error: Root is not bracketed (x1,x2). Abort."
-       STOP
+       call AntStop()
     END IF
 
     IF( f <  0 )THEN

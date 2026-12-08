@@ -12,6 +12,7 @@
 !                                                         !
 !*********************************************************!
   MODULE Correlation
+  use messages, only: AntStop
 !*********************************************************!
   use parameters, only: NCorrBl, CorrBeg, CorrEnd, UCoul, JHund
   use util
@@ -289,7 +290,7 @@ contains
        call RSDiag( Trafo(ibeg:iend,ibeg:iend), E(ibeg:iend), info )          
        if( info /= 0 ) then
           print *, "Error: Correlation/DiagCorrBlocks: Diagonalization failure. Abort."
-          stop
+          call AntStop()
        end if
     end do
     !

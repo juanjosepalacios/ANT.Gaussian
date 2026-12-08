@@ -133,6 +133,11 @@
   ! Number of primitive cells when using 1D electrodes (keep it at this value unless you know what you are doing)                           
   integer :: NPC = 1
   CHARACTER(len=10), PARAMETER :: NPC_keyw = "NPC"       
+
+  ! Number of primitive cells at each end of the cluster that are skipped when the
+  ! 1D lead on-site and hopping blocks are extracted (0: use the outermost cell)
+  integer :: NPCSkip = 0
+  CHARACTER(len=10), PARAMETER :: NPCSkip_keyw = "NPCSKIP"
    
   ! Bethe lattice glue parameter
   REAL*8 :: Glue = 1.0     
@@ -563,7 +568,7 @@ CONTAINS
        END SELECT
        
     CASE ( LDOS_Beg_keyw, LDOS_End_keyw, NChannels_keyw, RedTransmB_keyw, RedTransmE_keyw, &
-         MRStart_keyw, NSpinLock_keyw, NEmbed_keyw(1), NEmbed_keyw(2), NatPC_keyw(1), NatPC_keyw(2), NPC_keyw, NAtomEl_keyw(1), NAtomEl_keyw(2), &
+         MRStart_keyw, NSpinLock_keyw, NEmbed_keyw(1), NEmbed_keyw(2), NatPC_keyw(1), NatPC_keyw(2), NPC_keyw, NPCSkip_keyw, NAtomEl_keyw(1), NAtomEl_keyw(2), &
          NPulay_keyw, Max_keyw, Nip_keyw, PrtHatom_keyw )
        !
        ! 2. looking for integer variables
@@ -605,6 +610,8 @@ CONTAINS
           NatPCSpecified(2) = .true.
        CASE( NPC_keyw )
           NPC = ival
+       CASE( NPCSkip_keyw )
+          NPCSkip = ival
        CASE( NAtomEl_keyw(1) )
           NAtomEl(1) = ival
        CASE( NAtomEl_keyw(2) )
@@ -985,6 +992,10 @@ CONTAINS
              WRITE(logfile,*) 'ERROR: specify positive ',trim(NatPC_keyw(lead)), ' for 1DLEAD'
              STOP 1
           END IF
+          IF (NPCSkip < 0) THEN
+             WRITE(logfile,*) 'ERROR: ',trim(NPCSkip_keyw), ' must be 0 or positive'
+             STOP 1
+          END IF
           ! Cluster analysis still uses NEmbed as its internal boundary count.
           NEmbed(lead) = NatPC(lead)
        ELSE IF (NatPCSpecified(lead)) THEN
@@ -1052,6 +1063,7 @@ CONTAINS
        END IF
     END DO
     WRITE(unit=logfile,fmt=*) NPC_keyw, " = ", NPC
+    WRITE(unit=logfile,fmt=*) NPCSkip_keyw, " = ", NPCSkip
     if (NAtomEl(1) == 0) then
     WRITE(unit=logfile,fmt=*) NAtomEl_keyw(1), " = ? "
     else

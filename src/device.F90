@@ -31,6 +31,7 @@
 !                                                         !
 !*********************************************************!
   MODULE device
+  use messages, only: AntStop
 !*********************************************************!
 !  Main module for computation of device Green's function !
 !  and transport                                          !
@@ -305,14 +306,14 @@
     allocate(PDOUT(NSpin,NAOrbs,NAOrbs), STAT=AllocErr) 
     if( AllocErr /= 0 ) then
        print *, "DEVICE/Allocation error for PDOUT"
-       stop
+       call AntStop()
     end if
 
     ! Dynamic arrays 
     allocate( SD(NAOrbs,NAOrbs), InvSD(NAOrbs,NAOrbs),  HD(NSpin,NAOrbs,NAOrbs), PD(NSpin,NAOrbs,NAOrbs),  STAT=AllocErr )
     if( AllocErr /= 0 ) then
        print *, "DEVICE/Allocation error for SD, InvSD, HD, PD"
-       stop
+       call AntStop()
     end if
 
     if ( DFTU ) then
@@ -321,17 +322,17 @@
 
     ! Dynamic SOC arrays
     if (SOC .or. ROT .or. ZM .or. SCFSOC) then 
-       allocate(S_SOC(DNAOrbs,DNAOrbs),  STAT=AllocErr );if( AllocErr /= 0 ) stop
-       allocate(InvS_SOC(DNAOrbs,DNAOrbs), STAT=AllocErr );if( AllocErr /= 0 ) stop
-       allocate(H_SOC(DNAOrbs,DNAOrbs),  STAT=AllocErr );if( AllocErr /= 0 ) stop
-       allocate(PD_SOC(DNAOrbs,DNAOrbs),  STAT=AllocErr );if( AllocErr /= 0 ) stop
-       allocate(PD_SOC_R(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-       allocate(PD_SOC_A(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-       allocate(PDOUT_SOC(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-       allocate(DGreen(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
+       allocate(S_SOC(DNAOrbs,DNAOrbs),  STAT=AllocErr );if( AllocErr /= 0 ) call AntStop()
+       allocate(InvS_SOC(DNAOrbs,DNAOrbs), STAT=AllocErr );if( AllocErr /= 0 ) call AntStop()
+       allocate(H_SOC(DNAOrbs,DNAOrbs),  STAT=AllocErr );if( AllocErr /= 0 ) call AntStop()
+       allocate(PD_SOC(DNAOrbs,DNAOrbs),  STAT=AllocErr );if( AllocErr /= 0 ) call AntStop()
+       allocate(PD_SOC_R(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+       allocate(PD_SOC_A(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+       allocate(PDOUT_SOC(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+       allocate(DGreen(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
       !allocate(DGammaR(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
       !allocate(DGammaL(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-       allocate(H_SOC_ONLY(DNAOrbs,DNAOrbs), STAT=AllocErr );if( AllocErr /= 0 ) stop
+       allocate(H_SOC_ONLY(DNAOrbs,DNAOrbs), STAT=AllocErr );if( AllocErr /= 0 ) call AntStop()
        DGreen=c_zero !just paranoia
     end if
 
@@ -343,7 +344,7 @@
     allocate( SPH(NAorbs,NAOrbs), STAT=AllocErr )
     if( AllocErr /= 0 ) then
        print *, "DEVICE/InitDevice: Allocation error for SPH(:,:)"
-       stop
+       call AntStop()
     end if
     ! Computing transformation matrix S^+1/2
     call RMatPow( SD,  0.5d0, RSPH )
@@ -368,7 +369,7 @@
       continue                           
     ELSE 
       print *, 'These electrodes are not implemented yet !!!'
-      stop
+      call AntStop()
     END IF
     
     ! Calculate SOC-only hamiltonian just once initially
@@ -708,7 +709,7 @@
     open(ifu_dm,file=fname,access='stream',form='unformatted',status='old',iostat=ios)
     if( ios /= 0 )then
        write(ifu_log,*) 'ERROR: cannot open density matrix file ', trim(fname)
-       stop 1
+       call AntStop(1)
     end if
     read(ifu_dm,iostat=ios) magic
     if( ios == 0 .and. magic == PBinMagic )then
@@ -880,14 +881,14 @@
     deallocate( SD, InvSD, HD, PD, PDOUT, SPH, STAT=AllocErr )
     if( AllocErr /= 0 ) then
        print *, "DEVICE/Deallocation error for SD, InvSD, HD, PD, PDOUT, SPH"
-       stop
+       call AntStop()
     end if
 
     if (SOC .or. ROT .or. ZM .or. SCFSOC) then 
     deallocate( S_SOC, InvS_SOC, H_SOC, PD_SOC, H_SOC_ONLY, STAT=AllocErr )
     if( AllocErr /= 0 ) then
        print *, "DEVICE/Deallocation error for S_SOC, InvS_SOC, H_SOC, PD_SOC, H_SOC_ONLY"
-       stop
+       call AntStop()
     end if   
     end if     
     
@@ -930,7 +931,7 @@
           EMax(LeadNo) =  100.0                       
        case DEFAULT
           print *, "Unknown option for ElType:", ElType(LeadNo)
-          stop
+          call AntStop()
        end select
     end do
     
@@ -1082,7 +1083,7 @@
           allocate( OD(NAorbs,NAOrbs), STAT=AllocErr )
           if( AllocErr /= 0 ) then
              print *, "DEVICE/InitDevice: Allocation error for OD(:,:)"
-             stop
+             call AntStop()
           end if
           do ispin=1,NSpin
              PD(ispin,:,:) = matmul( SD, matmul(PD(ispin,:,:), SD ) )
@@ -1189,7 +1190,7 @@
     started=omp_get_wtime()
     if(.not.ieee_is_finite(qtol).or.qtol<=0d0) then
        print *, 'ERROR: invalid device charge tolerance',qtol
-       stop 1
+       call AntStop(1)
     end if
     ! Twice the largest of the last four shifts covers the periodic jumps
     ! after Pulay extrapolation; BracketRoot still expands if it misses.
@@ -1207,13 +1208,13 @@
        print *, 'ERROR: device Fermi bracket failed, status=',status
        print *, 'Device shift bracket/residuals: ',left,right,fl,fr
        call flush(6)
-       stop 1
+       call AntStop(1)
     end if
     root=BrentRoot(charge,left,right,FermiAcc,5*MaxIterations,iterations,calls,status,residual,width,fl,fr)
     if(status/=0) then
        print *, 'ERROR: device Brent search failed, status=',status
        call flush(6)
-       stop 1
+       call AntStop(1)
     end if
     ! Brent may return a cached endpoint rather than its last callback point.
     residual=charge(root)
@@ -1229,7 +1230,7 @@
        write(ifu_log,'(A,F14.8,A)') 'Rejected device Brent root: Fermi energy= ',-root,' eV'
        if(QScan) call ScanCharge()
        print *, 'ERROR: device charge residual exceeds tolerance at Brent root'
-       stop 1
+       call AntStop(1)
     end if
   contains
     ! Charge residual at Fermi energies around the rejected root; a jump
@@ -1306,7 +1307,7 @@
           if(k>=5*MaxIterations) then
              print *, 'ERROR: device MULLER, SECANT and BISEC searches all failed'
              call flush(6)
-             stop 1
+             call AntStop(1)
           end if
        end if
     end if
@@ -2856,10 +2857,10 @@
       !allocate(PD_SOC_R(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
       !allocate(PD_SOC_A(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
       !allocate(PDOUT_SOC(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop     
-      allocate(DGreen(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
+      allocate(DGreen(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
       !allocate(DGammaR(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
       !allocate(DGammaL(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-       allocate(DSG(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
+       allocate(DSG(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
 
        call spin_orbit
       
@@ -2867,13 +2868,13 @@
 
       !allocate(GammaL(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
       !allocate(GammaR(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-       allocate(Green(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-       allocate(SG(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
+       allocate(Green(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+       allocate(SG(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
 
     end if    
 
     allocate ( AtomDOSEF(2,MaxAtm) )
-    if( AllocErr /= 0 ) stop    
+    if( AllocErr /= 0 ) call AntStop()    
 
     nsteps = (EW2-EW1)/EStep + 1
     
@@ -3127,61 +3128,61 @@
       !allocate(PD_SOC_A(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
       !allocate(PDOUT_SOC(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
       !allocate(DGreen(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-       allocate(DGammaR(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-       allocate(DGammaL(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-       allocate(DT(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-       allocate(T(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-       allocate(Dtemp(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-       allocate(temp(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-       allocate(DSG(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-       allocate(Dtn(DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-       allocate(Dctn(DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
+       allocate(DGammaR(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+       allocate(DGammaL(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+       allocate(DT(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+       allocate(T(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+       allocate(Dtemp(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+       allocate(temp(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+       allocate(DSG(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+       allocate(Dtn(DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+       allocate(Dctn(DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
       !DGammaR=c_zero !just paranoia
       !DGammaL=c_zero !just paranoia
 ! matrices for polarization computation
        if (POL) then
-          allocate(DGreenTC(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop       
-          allocate(GammaL_UU(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-          allocate(GammaL_DD(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-          allocate(GammaR_UU(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-          allocate(GammaR_DD(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-          allocate(Green_UU(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-          allocate(Green_UD(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-          allocate(Green_DU(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-          allocate(Green_DD(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-          allocate(GreenTC_UU(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-          allocate(GreenTC_UD(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-          allocate(GreenTC_DU(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-          allocate(GreenTC_DD(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
+          allocate(DGreenTC(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()       
+          allocate(GammaL_UU(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+          allocate(GammaL_DD(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+          allocate(GammaR_UU(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+          allocate(GammaR_DD(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+          allocate(Green_UU(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+          allocate(Green_UD(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+          allocate(Green_DU(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+          allocate(Green_DD(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+          allocate(GreenTC_UU(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+          allocate(GreenTC_UD(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+          allocate(GreenTC_DU(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+          allocate(GreenTC_DD(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
          !DGreenTC=c_zero      
        end if 
 ! matrix for the full polarization vector
        if (FULLPOL) then
-          allocate(DX(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
+          allocate(DX(DNAOrbs,DNAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
        end if
 
        call spin_orbit
        
     else
 
-       allocate(GammaL(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-       allocate(GammaR(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-       allocate(Green(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-       allocate(T(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-       allocate(temp(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-       allocate(SG(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-       allocate(tn(NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
-       allocate(ctn(NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) stop
+       allocate(GammaL(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+       allocate(GammaR(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+       allocate(Green(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+       allocate(T(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+       allocate(temp(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+       allocate(SG(NAOrbs,NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+       allocate(tn(NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
+       allocate(ctn(NAOrbs), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
 
     end if
 
     if( NChannels > 0 ) then
        print *, "Number of eigen-channels to print out: ", NChannels 
        allocate( tchan1(NChannels), tchan2(NChannels), dummy(NChannels,NChannels), STAT = AllocErr )
-       if( AllocErr /= 0 ) stop
+       if( AllocErr /= 0 ) call AntStop()
     end if
 
-    allocate( AtomDOSEF(2,MaxAtm), STAT=AllocErr);if( AllocErr /= 0 ) stop
+    allocate( AtomDOSEF(2,MaxAtm), STAT=AllocErr);if( AllocErr /= 0 ) call AntStop()
 
     if (SOC .or. ROT .or. ZM .or. SCFSOC) then
        if (DMIMAG) then
@@ -3265,7 +3266,7 @@
 
           if (dimag(ctrans).gt.1.0d-5) then
              write(ifu_log,*)'Transmission not real !!!'
-             stop
+             call AntStop()
           end if
 
           !Conductance in units of e^2/h
@@ -3753,7 +3754,7 @@
     open(unit=ifu_msh,file='mesh.dat',status='old',iostat=ios)
     if( ios /= 0 )then
        print *, "Device/CompHybFunc/Error: Could not open energy mesh file mesh.dat. Abort."
-       STOP
+       call AntStop()
     end if
     ios = 0; nmax=0; Ep=-1e+10
     do while( ios == 0 )
@@ -4341,7 +4342,7 @@
              integration_status=2;TotCharge=q;return
           end if
           print *, 'ERROR: nonfinite spectral-weight quadrature'
-          stop 1
+          call AntStop(1)
        end if
        if (n > 31) then
           if (abs(q-qq) < conv) exit
@@ -4351,7 +4352,7 @@
           if(present(integration_status)) then
              integration_status=1;TotCharge=q;return
           end if
-          stop 1
+          call AntStop(1)
        end if
        qq = q
        print '(A,I4,F13.5)', "TotCharge/Gaussian quadrature gives  ", n, q
@@ -4412,7 +4413,7 @@
           if( n > 1 .and. (q == d_zero .or. abs(q-qq) < 0.01 ) ) exit  
           if( n >= nmax )then
              print '(A,I4,A)' , "QTot2/Gaussian quadrature has not converged after", nmax, " steps."
-             stop 1
+             call AntStop(1)
           end if
           qq = q
           n=2*n+1
@@ -4502,7 +4503,7 @@
     print *, 'ERROR: spectral-weight check failed after widening EMin/EMax by', &
          step*max_widenings,' eV; target=',target
     call flush(6)
-    stop 1
+    call AntStop(1)
   contains
     ! Lorentzian weight outside [EMin,EMax] of states inside it, projected
     ! uniformly onto the reduced device. States outside the window are not
@@ -4864,7 +4865,7 @@ subroutine IntRealAxis_SOC(Er,El)
          evaluations,' panels: ',panels,' normalized error: ',ratio
     if(status/=0) then
        print *, 'ERROR: adaptive density integration failed, status=',status
-       stop 1
+       call AntStop(1)
     end if
     PD(spin,:,:)=reshape(result(1:ncomp-1),(/NAOrbs,NAOrbs/))
   end subroutine AdaptiveDensityContour
@@ -5292,7 +5293,7 @@ subroutine IntRealAxis_SOC(Er,El)
     enddo
     else
        print*,'Warning in gplus0_SOC'
-       stop
+       call AntStop()
     end if
 
     call zgetrf(DNAOrbs,DNAOrbs,green,DNAOrbs,ipiv,info)

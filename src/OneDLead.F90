@@ -26,6 +26,7 @@
 !                                                         !
 !*********************************************************!
   module OneDLead
+  use messages, only: AntStop
 !*********************************************************!
   use constants
   use parameters
@@ -255,7 +256,7 @@ contains
     if (solver_status/=0) then
        print *, 'ERROR: 1D Dyson failed, lead/spin/direction/status=',L1D%LeadNo,spin,idir,solver_status
        print *, 'Energy (eV)=',z,' mixing=',L1DAlpha
-       stop 1
+       call AntStop(1)
     end if
     do i=AOrb1,AOrb2
        do j=AOrb1,AOrb2
@@ -447,7 +448,7 @@ contains
   !********************************
   subroutine ReadHamiltonian(ilead,NSpin,HD,SD,NAOrbs )
 !   use device, only: DevNSpin, DevFockMat, DevOverlapMat, DevNAOrbs, LeadsOn  
-    use parameters, only: NatPC, NPC
+    use parameters, only: NatPC, NPC, NPCSkip
     use cluster, only: LoAOrbNo,  HiAOrbNo, LeadAtmNo, LeadNAOrbs, NALead,  NAOAtom
 #ifdef G03ROOT
     use g03Common, only: GetNAtoms, GetAtmChg, GetAN, GetAtmCo
@@ -476,6 +477,8 @@ contains
     integer :: NPCEl
  
     integer :: ierr, ispin, ipc, iatom, jatom, AN, i, j, k, firstao, lastao
+    ! AO offset of the reference cell from the end of the cluster (NPCSKIP cells in)
+    integer :: skipao
     character(len=10) :: ANStr
     logical :: initzero
     
@@ -495,6 +498,20 @@ contains
     NPCAO = Lead1D(ilead)%NPCAO
 
     !
+    ! The on-site block and the hoppings to NPC neighbouring cells are taken
+    ! from the cell NPCSKIP cells in from the end of the cluster, so that the
+    ! outermost cells, which feel the cluster surface, can be left out.
+    !
+    skipao = NPCSkip*NPCAO
+    if( (NPCSkip+NPC+1)*NPCAO > NAOrbs )then
+       print *, 'ERROR: 1D lead', ilead, ' needs', NPCSkip+NPC+1, &
+            ' primitive cells of', NatPC(ilead), ' atoms (NPCSKIP + NPC + 1); the cluster is too short'
+       call AntStop(1)
+    end if
+    print '(A,I2,A,I3,A,I3)', ' 1D lead', ilead, ': blocks from primitive cell', NPCSkip+1, &
+         ' from the end, NPCSKIP =', NPCSkip
+
+    !
     ! Allocate Hoppings and overlaps
     !
     if( ilead == 1 )then
@@ -508,8 +525,8 @@ contains
         do ipc=0,NPC
             do i=1,NPCAO
               do j=1,NPCAO
-               vn1(ispin,ispin,ipc,i,j)=HD(ispin,i ,j+ipc*NPCAO )
-               sn1(ipc,i,j)=SD(i ,j+ipc*NPCAO )
+               vn1(ispin,ispin,ipc,i,j)=HD(ispin,i+skipao ,j+ipc*NPCAO+skipao )
+               sn1(ipc,i,j)=SD(i+skipao ,j+ipc*NPCAO+skipao )
               end do  
           end do  
         end do
@@ -527,8 +544,8 @@ contains
         do ipc=0,NPC
             do i=1,NPCAO
               do j=1,NPCAO
-               vn2(ispin,ispin,ipc,i,j)=HD(ispin,i+(NAOrbs-NPCAO)-ipc*NPCAO ,j+(NAOrbs-NPCAO) )
-               sn2(ipc,i,j)=SD(i+(NAOrbs-NPCAO)-ipc*NPCAO ,j+(NAOrbs-NPCAO))
+               vn2(ispin,ispin,ipc,i,j)=HD(ispin,i+(NAOrbs-NPCAO)-ipc*NPCAO-skipao ,j+(NAOrbs-NPCAO)-skipao )
+               sn2(ipc,i,j)=SD(i+(NAOrbs-NPCAO)-ipc*NPCAO-skipao ,j+(NAOrbs-NPCAO)-skipao)
    !           vn2(ispin,ispin,ipc,i,j)=HD(ispin,i ,j+ipc*NPCAO )
    !           sn2(ipc,i,j)=SD(i ,j+ipc*NPCAO )
               end do  
@@ -941,7 +958,7 @@ contains
     if(info/=0) then
        if(.not.present(point_status)) then
           print *, 'ERROR: lead Green-function inversion failed',info
-          stop 1
+          call AntStop(1)
        end if
        qj=0d0;return
     end if
@@ -1032,7 +1049,7 @@ contains
        if(present(status)) then
           status=1;return
        end if
-       stop 1
+       call AntStop(1)
     end if
     EMin = Lead1D(WhichLead)%EMin
     !
@@ -1053,7 +1070,7 @@ contains
              status=2;return
           end if
           print *, 'ERROR: adaptive lead quadrature failed, status/evaluations=',adaptive_status,evaluations
-          stop 1
+          call AntStop(1)
        end if
        TotCharge=q-ChargeOffset
        print '(A,I6,A,ES12.4)', 'Adaptive lead quadrature evaluations: ',evaluations, &
@@ -1094,7 +1111,7 @@ contains
              status=3;return
           end if
           print *, 'ERROR: nonfinite lead charge integral'
-          stop 1
+          call AntStop(1)
        end if
        if(present(error_estimate)) error_estimate=quadrature_error
        if( n > 1 .and. quadrature_error < tolerance ) exit
@@ -1106,7 +1123,7 @@ contains
           if(present(status)) then
              status=2;return
           end if
-          stop 1
+          call AntStop(1)
        end if
        qq = q
     end do
@@ -1165,17 +1182,60 @@ contains
   real(double) function BandPopulation(energies,mu,width,degeneracy) result(q)
     implicit none
     real(double),intent(in) :: energies(:,:,:),mu,width,degeneracy
-    real(double) :: pi
-    pi=acos(-1d0)
-    ! Exact integral of each ETA-broadened pole from minus infinity to mu.
-    q=degeneracy*sum(0.5d0+atan((mu-energies)/width)/pi)/size(energies,2)
+    real(double) :: pi,e1,e2,de,x1,x2,step,s
+    integer :: n,j,jn,is,nk
+    ! Each band is interpolated linearly between neighbouring k points of the periodic
+    ! midpoint mesh (1D linear tetrahedron method), and the ETA-broadened occupation
+    ! 1/2 + atan((mu-e)/ETA)/pi is averaged exactly over every segment. Sampling the
+    ! occupation at the k points instead makes the count a staircase in mu with steps of
+    ! 1/nk when ETA is small, so the Fermi level would only be fixed to within a step.
+    pi=acos(-1d0);nk=size(energies,2);s=0d0
+    do is=1,size(energies,3)
+!$omp parallel do default(shared) private(j,jn,n,e1,e2,de,x1,x2,step) reduction(+:s)
+       do j=1,nk
+          jn=mod(j,nk)+1
+          do n=1,size(energies,1)
+             e1=energies(n,j,is);e2=energies(n,jn,is);de=e2-e1
+             if(abs(de)<=1d-2*width) then
+                s=s+0.5d0+atan((mu-0.5d0*(e1+e2))/width)/pi
+                cycle
+             end if
+             ! Zero-width part: the fraction of the segment below mu.
+             if(e1<=mu.and.e2<=mu) then
+                step=1d0
+             else if(e1>=mu.and.e2>=mu) then
+                step=0d0
+             else if(e1<e2) then
+                step=(mu-e1)/de
+             else
+                step=(mu-e2)/(-de)
+             end if
+             x1=(mu-e1)/width;x2=(mu-e2)/width
+             s=s+step+width*(AtanTail(x1)-AtanTail(x2))/(pi*de)
+          end do
+       end do
+!$omp end parallel do
+    end do
+    q=degeneracy*s/nk
   end function BandPopulation
+
+  ! Antiderivative of atan(x) without its |x|*pi/2 part, -x*atan(1/x) - log(1+x**2)/2,
+  ! which keeps the segment averages in BandPopulation free of cancellation.
+  real(double) function AtanTail(x)
+    implicit none
+    real(double),intent(in) :: x
+    if(x==0d0) then
+       AtanTail=0d0
+    else
+       AtanTail=-x*atan(1d0/x)-0.5d0*log(1d0+x*x)
+    end if
+  end function AtanTail
 
   subroutine BandSearchFailure(message)
     character(*),intent(in) :: message
     print *, 'ERROR: ',message
     call flush(6)
-    stop 1
+    call AntStop(1)
   end subroutine BandSearchFailure
 
   subroutine FindBandFermi(L1D)
@@ -1211,7 +1271,7 @@ contains
           print '(A,F16.9,A,ES16.8)', 'Worst overlap k (radians): ', &
                2d0*pi*(dble(worst)-0.5d0)/nk,' minimum eigenvalue: ',overlap_min(worst)
           call flush(6)
-          stop 1
+          call AntStop(1)
        end if
        lo=minval(bands);hi=maxval(bands);step=hi-lo+eta
        do it=1,64

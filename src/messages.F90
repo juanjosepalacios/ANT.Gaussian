@@ -28,8 +28,43 @@ contains
   !
   subroutine AbortProg
     implicit none
-    stop
-  end subroutine AbortProg   
+    call AntStop()
+  end subroutine AbortProg
+
+  ! Replacement for STOP in code that can run inside an OpenMP parallel region. A STOP
+  ! executed by one thread there never returns: the other threads wait at the end of the
+  ! region and the program hangs. Inside a parallel region this routine flushes every open
+  ! Fortran unit and ends the process at once with exit status 1. Outside one it does a
+  ! plain STOP (STOP 1 when a code is given), as before.
+  subroutine AntStop( code )
+    use, intrinsic :: iso_c_binding, only: c_int
+!$  use omp_lib, only: omp_in_parallel
+    implicit none
+    integer, intent(in), optional :: code
+    interface
+       subroutine c_exit( status ) bind(C, name='_exit')
+         import :: c_int
+         integer(c_int), value :: status
+       end subroutine c_exit
+    end interface
+    integer :: unit
+    logical :: isopen
+!$  if( omp_in_parallel() )then
+!$omp critical (ant_stop)
+!$     do unit = 0, 999
+!$        if( unit == 5 ) cycle
+!$        inquire( unit=unit, opened=isopen )
+!$        if( isopen ) flush( unit )
+!$     end do
+!$     call c_exit( 1_c_int )
+!$omp end critical (ant_stop)
+!$  end if
+    if( present(code) )then
+       stop 1
+    else
+       stop
+    end if
+  end subroutine AntStop
   !
   ! Generic error message
   !

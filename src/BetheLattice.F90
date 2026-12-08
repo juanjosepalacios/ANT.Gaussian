@@ -31,6 +31,7 @@
 !*                                                        *
 !**********************************************************
 MODULE BetheLattice
+  use messages, only: AntStop
 !**********************************************************
 !* Module for description of the metal                    *
 !* leads by means of a Bethe lattice model                *
@@ -216,7 +217,7 @@ contains
     allocate( temp(n,n), TR(n,n), STAT = AllocErr )
     if( AllocErr /= 0 ) then
        print *, "InitBetheLattice/Program could not allocate memory for temp, TR, AOT"
-       stop
+       call AntStop()
     end if
 
     if( BL%Matrix )then
@@ -454,7 +455,7 @@ contains
        allocate( H0X(2,nx,nx), S0X(nx,nx) , Stat=AllocErr )
        if( AllocErr /= 0 ) then
           print *, "InitBetheLattice/Program could not allocate memory for H0X and S0X matrices"
-          stop
+          call AntStop()
        end if
 
        H0X = c_zero
@@ -536,7 +537,7 @@ contains
     if( BL%Matrix )then
        print *, "Not fully implmented yet: "
        print *, "Calculation of Self-energies for Bethe Lattice with more than minimal basis set."
-       stop
+       call AntStop()
     endif
 
   end subroutine InitBetheLattice
@@ -835,7 +836,7 @@ contains
     ELSE 
 
     WRITE(ifu_log,*)' Number of directions incorrect in Bethelattice'
-    STOP
+    call AntStop()
   
     END IF
 
@@ -904,7 +905,7 @@ contains
     ispin = spin
     if( ispin < 1 .or. ispin > 2 ) then
        print *, "Undefined value for Spin: ", ispin
-       stop
+       call AntStop()
     end if
 
     if (BL%LeadNo == 1 .and. spin == 1 .and. (DU.or.DD)) ispin = 2
@@ -924,7 +925,7 @@ contains
         nj=1
     else
         print *,"Incorrect number of directions: Error n. 1"
-        stop
+        call AntStop()
     end if
 
     do i=1,n
@@ -967,7 +968,7 @@ contains
     ispin = spin
     if( ispin < 1 .or. ispin > 2 ) then
        print *, "Undefined value for Spin: ", ispin
-       stop
+       call AntStop()
     end if
 
     if (BL%LeadNo == 1 .and. spin == 1 .and. (DU.or.DD)) ispin = 2
@@ -1022,7 +1023,7 @@ contains
     ELSE 
 
     PRINT *, "Incorrect number of directions in Bethe lattice: Error n.2"
-    STOP
+    call AntStop()
 
     END IF
     
@@ -1152,7 +1153,7 @@ contains
      if( status /= 0 )then
         print *, 'ERROR: Bethe lattice Brent search failed, status=',status
         call flush(6)
-        stop 1
+        call AntStop(1)
      end if
      elapsed=omp_get_wtime()-started
      ! Brent may return a cached endpoint rather than its last callback point.
@@ -1163,7 +1164,7 @@ contains
      if( .not.ieee_is_finite(Q) .or. abs(Q) > Epsilon )then
         print *, 'ERROR: Bethe lattice charge residual exceeds tolerance at Brent root'
         call flush(6)
-        stop 1
+        call AntStop(1)
      end if
     else
     ! First use bisection method to loacalize
@@ -1337,7 +1338,7 @@ contains
     call cgetenv( bl_dir_name, dname_len, "ANT\0" )
     if( dname_len == 0 )then
        print *, "ERROR: Environment variable ANT is undefined. Abort."
-       stop
+       call AntStop()
     end if
     write (UNIT=FName,FMT='(A,A,I3.3,A)'), bl_dir_name(1:dname_len), "/BLDAT/BL", BL%AtmNo, ".dat"
 #endif
@@ -1352,7 +1353,7 @@ contains
      open( UNIT=ifu_bl, FILE=FName, IOSTAT=ios, STATUS='OLD')
      if( ios /= 0 ) then
         print *, "Error: Cannot open file ", fname
-        stop
+        call AntStop()
      end if
      
      do
@@ -1361,18 +1362,18 @@ contains
            read (UNIT=ifu_bl,FMT=*,IOSTAT=ios) SetName
            if( ios /= 0 )then
               print *, "Format ERROR: in line ", nline
-              stop
+              call AntStop()
            end if
            if( SetName == BLPar(BL%LeadNo) )then
               print *, "Reading ", SetName, " parameters."
              read (UNIT=ifu_bl,FMT=*,IOSTAT=ios) NAOrbs, NSpin, NElectrons, NCore
              if( ios /= 0 )then
                 print *, "Format ERROR: in line ", nline
-                stop
+                call AntStop()
              end if
              if( BL%NAOrbs /= NAOrbs ) then
                 print *, "ERROR: NAOrbs read from BL data base not equal to NAOrbs of electrode plane in cluster."
-                stop
+                call AntStop()
              end if
              BL%NSpin = NSpin
              BL%NElectrons = NElectrons
@@ -1385,7 +1386,7 @@ contains
              do
                 if( aocount > BL%NAOrbs ) then
                    print *, "ERROR: NAOrbs not compatible with given shell structure."
-                   stop 
+                   call AntStop() 
                 end if
                 if( aocount == BL%NAOrbs ) exit
                 read (UNIT=ifu_bl,FMT='(A1)',IOSTAT=ios), ChAOT
@@ -1413,14 +1414,14 @@ contains
                    end do
                 else
                    print *, "ERROR: Illegal atomic orbital type identifier found: ", ChAOT
-                   stop
+                   call AntStop()
                 end if
              end do
              exit
           end if
        else 
           print *, "Parameter set not found. Abort."
-          stop
+          call AntStop()
        end if
     end do
 
@@ -1433,7 +1434,7 @@ contains
        nline = nline+1
        if( ios > 0 ) then 
           print*, "  in line No. " , nline
-          stop
+          call AntStop()
        end if
        if( ios /= 0 ) exit
     end do

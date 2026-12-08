@@ -6,11 +6,19 @@ Lead2Bands.dat.
 For each lead independently, solve H(k)c = epsilon S(k)c with all stored
 couplings through NPC, then fill to NPCEl electrons per chosen repeated cell.
 ETA gives occupations 1/2 + atan((EF-epsilon)/ETA)/pi, including the full
-tail from minus infinity. No lower-bound search or Dyson charge integration
-is performed. The uniform midpoint k mesh doubles from 256 to at most 65536
-points. Root charge residual and energy bracket width must meet CHARGEACC
-and FERMIACC; consecutive meshes must also agree in Fermi energy and in the
-charge evaluated at the previous mesh's Fermi energy. Failure to converge,
+tail from minus infinity. Each band is interpolated linearly between
+neighbouring points of the k mesh (the 1D linear tetrahedron method) and
+the occupation is averaged exactly over every segment, so the electron
+count is a smooth function of EF and the k-mesh error falls as 1/nk^2.
+(Sampling the occupation only at the k points, as earlier versions did,
+makes the count a staircase with steps of 1/nk for the default ETA = 1d-10,
+which fixes EF only to within a step, about 1d-4 eV at 65536 points, and
+made the mesh check below fail at random.) No lower-bound search or Dyson
+charge integration is performed. The uniform midpoint k mesh doubles from
+256 to at most 65536 points. Root charge residual and energy bracket width
+must meet CHARGEACC and FERMIACC; consecutive meshes must also agree in
+Fermi energy and in the charge evaluated at the previous mesh's Fermi
+energy. Failure to converge,
 or a nonpositive Bloch overlap, stops the calculation. These mesh checks
 are empirical error estimates. Device density, transmission and optional
 LEADDOS still use Green-function solvers; ADAPTQUAD affects device contour
