@@ -142,6 +142,10 @@
   ! lead self-energies to the cells the leads were read from (transmission only)
   LOGICAL :: DropSkip = .FALSE.
   CHARACTER(len=10), PARAMETER :: DropSkip_keyw = "DROPSKIP"
+  ! Shift the 1D leads by the device Fermi level instead of their own (bulk) Fermi level,
+  ! so that lead and device on-site energies line up in absolute energy
+  LOGICAL :: Align1D = .FALSE.
+  CHARACTER(len=10), PARAMETER :: Align1D_keyw = "ALIGN1D"
    
   ! Bethe lattice glue parameter
   REAL*8 :: Glue = 1.0     
@@ -674,6 +678,8 @@ CONTAINS
        LeadBands = .TRUE.
     CASE ( DropSkip_keyw )
        DropSkip = .TRUE.
+    CASE ( Align1D_keyw )
+       Align1D = .TRUE.
     CASE ( AdaptiveQuad_keyw )
        AdaptiveQuad = .true.
     CASE ( QScan_keyw )
@@ -1014,9 +1020,13 @@ CONTAINS
        WRITE(logfile,'(3A)') ' WARNING: ',trim(NPCSkip_keyw), &
             ' only works with 1DLEAD electrodes (TYPE1 or TYPE2 = 1DLEAD); it is ignored'
     END IF
-    IF (DropSkip .and. (ElType(1) /= '1DLEAD' .or. ElType(2) /= '1DLEAD')) THEN
+    IF (DropSkip .and. ElType(1) /= '1DLEAD' .and. ElType(2) /= '1DLEAD') THEN
        WRITE(logfile,'(3A)') ' WARNING: ',trim(DropSkip_keyw), &
-            ' only works with 1DLEAD electrodes on both sides (TYPE1 = TYPE2 = 1DLEAD); it is ignored'
+            ' only works with 1DLEAD electrodes (TYPE1 or TYPE2 = 1DLEAD); it is ignored'
+    END IF
+    IF (Align1D .and. ElType(1) /= '1DLEAD' .and. ElType(2) /= '1DLEAD') THEN
+       WRITE(logfile,'(3A)') ' WARNING: ',trim(Align1D_keyw), &
+            ' only works with 1DLEAD electrodes (TYPE1 or TYPE2 = 1DLEAD); it is ignored'
     END IF
   END SUBROUTINE resolve_lead_cells
 
@@ -1080,6 +1090,7 @@ CONTAINS
     WRITE(unit=logfile,fmt=*) NPC_keyw, " = ", NPC
     WRITE(unit=logfile,fmt=*) NPCSkip_keyw, " = ", NPCSkip
     WRITE(unit=logfile,fmt=*) DropSkip_keyw, " = ", DropSkip
+    WRITE(unit=logfile,fmt=*) Align1D_keyw, " = ", Align1D
     if (NAtomEl(1) == 0) then
     WRITE(unit=logfile,fmt=*) NAtomEl_keyw(1), " = ? "
     else
@@ -1188,10 +1199,10 @@ CONTAINS
     WRITE(unit=logfile,fmt=*) PBinary_keyw, " = ", PBinary
     WRITE(unit=logfile,fmt=*) PrtHatom_keyw, " = ", PrtHatom
 
-    IF (NAtomEl(1)/=0 .and. (NAtomEl(2)==0.and.ElType(2)/='GHOST')) THEN
+    IF (NAtomEl(1)/=0 .and. (NAtomEl(2)==0.and.ElType(2)/='GHOST'.and.ElType(2)/='1DLEAD')) THEN
        print *, 'Bad specification of number of electrode atoms'
        stop
-    ELSE IF (NAtomEl(2)/=0 .and. (NAtomEl(1)==0.and.ElType(1)/='GHOST')) THEN
+    ELSE IF (NAtomEl(2)/=0 .and. (NAtomEl(1)==0.and.ElType(1)/='GHOST'.and.ElType(1)/='1DLEAD')) THEN
        print *, 'Bad specification of number of electrode atoms'
        stop
     ELSE IF ((NAtomEl(1)/=0 .and. NEmbed(1)/=0 .and. NAtomEl(1) < NEmbed(1)) .or. (NAtomEl(2)/=0 .and. NEmbed(2)/=0 .and. NAtomEl(2) < NEmbed(2))) THEN

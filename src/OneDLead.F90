@@ -46,7 +46,11 @@
   public :: Lead1D
   ! When true, CompSelfEnergy1D attaches each self-energy NPCSKIP repeated units inside the
   ! cluster end (DROPSKIP), on the units the lead blocks were read from
-  public :: L1DSigmaInward
+  public :: L1DSigmaInward, L1DAlignOn, L1DAlignEF
+  ! ALIGN1D: when L1DAlignOn, AdjustFermi shifts the lead by L1DAlignEF (the device
+  ! Fermi level, eV) instead of the lead's own band Fermi level
+  logical :: L1DAlignOn = .false.
+  real(double) :: L1DAlignEF = 0.0d0
   logical :: L1DSigmaInward = .false.
 
   !************************ 
@@ -1342,6 +1346,14 @@ contains
     NSpin = Lead1D(ilead)%NSpin
     NPC = Lead1D(ilead)%NPC
     NPCAO = Lead1D(ilead)%NPCAO
+    !
+    ! ALIGN1D: use the device Fermi level as the reference of the lead
+    !
+    if( L1DAlignOn )then
+       print '(A,I2,A,F12.6,A,F12.6,A,F9.4,A)', ' ALIGN1D: lead', ilead, ' shifted by the device E_F', L1DAlignEF, &
+            ' eV instead of its own', Lead1D(ilead)%EFermi, ' eV (difference', L1DAlignEF-Lead1D(ilead)%EFermi, ' eV)'
+       Lead1D(ilead)%EFermi = L1DAlignEF
+    end if
     !
     ! Shift Lead Hamiltonian so that EFermi becomes = 0
     !

@@ -1385,7 +1385,7 @@ CONTAINS
     !
     !    Warning message  if there are less than two planes
     !
-    IF (nplane .LT. 2) THEN
+    IF (nplane .LT. 2 .and. ElType(2) /= "1DLEAD") THEN
        WRITE(ifu_log,*) 'WARNING!!: There is a missing plane. The transmission cannot be calculated !!!'
     ENDIF
     !
@@ -1896,7 +1896,7 @@ CONTAINS
     !
     !    Warning message  if there are less than two planes
     !
-    IF (nplane .LT. 2) THEN
+    IF (nplane .LT. 2 .and. ElType(1) /= "1DLEAD") THEN
        WRITE(ifu_log,*) 'WARNING!!: There is a missing plane. The transmission cannot be calculated !!!'
     ENDIF
     !

@@ -359,6 +359,14 @@
       call InitElectrodes
     ELSE IF (ElType(1) == "1DLEAD" .and. ElType(2) == "1DLEAD") THEN 
       call AnalyseCluster
+    ELSE IF (ElType(1) == "BETHE" .and. ElType(2) == "1DLEAD") THEN
+      ! Bethe lattice on side 1, 1D lead on side 2. The 1D lead is read from HD,
+      ! so it is built when the charge is first controlled, not here.
+      call AnalyseClusterElectrodeOne
+      call InitElectrodes( oned=.false. )
+    ELSE IF (ElType(1) == "1DLEAD" .and. ElType(2) == "BETHE") THEN
+      call AnalyseClusterElectrodeTwo
+      call InitElectrodes( oned=.false. )
     ELSE IF (ElType(1) == "BETHE" .and. ElType(2) == "GHOST" ) THEN
       call AnalyseClusterElectrodeOne
       call InitElectrodes
@@ -388,6 +396,19 @@
        ! Exclude the full 1D lead supercell from reduced-device charge counting.
        NEmbed1=NPC*NatPC(1)
        NEmbed2=NPC*NatPC(2)
+    ELSE IF ((ElType(1) == "BETHE" .and. ElType(2) == "1DLEAD") .or. &
+             (ElType(1) == "1DLEAD" .and. ElType(2) == "BETHE")) THEN
+       ! Mixed electrodes: each side follows its own rule above
+       IF (ElType(1) == "1DLEAD") THEN
+          NEmbed1=NPC*NatPC(1)
+       ELSE IF (Overlap >= 0.0) THEN
+          NEmbed1=NEmbedBL(1)
+       END IF
+       IF (ElType(2) == "1DLEAD") THEN
+          NEmbed2=NPC*NatPC(2)
+       ELSE IF (Overlap >= 0.0) THEN
+          NEmbed2=NEmbedBL(2)
+       END IF
     END IF
 
     print *, "---------------------------------------------------"
@@ -906,21 +927,33 @@
   !*************************
   !* Initialize electrodes *
   !*************************
-  subroutine InitElectrodes
+  ! bethe = .false.: keep the Bethe lattices built earlier (their energy range is reused)
+  ! oned = .false.: do not build the 1D leads yet (they need HD); their range is left out
+  subroutine InitElectrodes( bethe, oned )
     use BetheLattice, only: InitBetheLattice, LeadBL, BL_EMin, BL_EMax
     use OneDLead, only: Init1DLead, Lead1D, L1D_EMin, L1D_EMax, L1D_H0, L1D_V1
     use parameters, only: ElType
     implicit none 
+    logical, intent(in), optional :: bethe, oned
     integer :: LeadNo
     real*8, dimension(2) :: EMin, EMax
+    logical :: dobethe, dooned
+
+    dobethe = .true.
+    if (present(bethe)) dobethe = bethe
+    dooned = .true.
+    if (present(oned)) dooned = oned
+    EMin = huge(1.0d0)
+    EMax = -huge(1.0d0)
 
     do LeadNo=1,2
        select case( ElType(LeadNo) )
        case( "BETHE" )
-          call InitBetheLattice( LeadBL(LeadNo), LeadNo )
+          if (dobethe) call InitBetheLattice( LeadBL(LeadNo), LeadNo )
           EMin(LeadNo) = BL_EMin( LeadBL(LeadNo) )
           EMax(LeadNo) = BL_EMax( LeadBL(LeadNo) )
        case( "1DLEAD" )
+          if (.not. dooned) cycle
           call Init1DLead ( LeadNo,NSpin,HD,SD,NAOrbs )
          !EMin(LeadNo) = L1D_EMin( Lead1D(LeadNo) )
          !EMax(LeadNo) = L1D_EMax( Lead1D(LeadNo) )
@@ -943,7 +976,7 @@
   !* Solve transport problem *
   !***************************
   subroutine Transport(F,ADDP) 
-    use parameters, only: RedTransmB, RedTransmE, ElType, HybFunc, POrtho, DFTU, DiagCorrBl, DMImag, LDOS_Beg, LDOSOutput, LDOS_End, &
+    use parameters, only: Align1D, RedTransmB, RedTransmE, ElType, HybFunc, POrtho, DFTU, DiagCorrBl, DMImag, LDOS_Beg, LDOSOutput, LDOS_End, &
                           NSpinEdit, SpinEdit, SOC, ROT, ZM, PrtHatom, UPlus, SCFSOC, NCorrBlM
     use numeric, only: RMatPow, RSDiag
     use cluster, only: LoAOrbNo, HiAOrbNo
@@ -951,7 +984,7 @@
     use correlation
     use orthogonalization
     use molmod, only: Mol_Sub
-    use OneDLead, only: PrintMatrices, PrintDOS, Lead1D, CleanUp1DLead
+    use OneDLead, only: PrintMatrices, PrintDOS, Lead1D, CleanUp1DLead, L1DAlignOn, L1DAlignEF
 #ifdef G03ROOT
     use g03Common, only: GetNAtoms
 #endif
@@ -1010,10 +1043,16 @@
     
    
     !Initializing 1D electrodes everytime we pass Charge Control
-    IF (ElType(1) == "1DLEAD" .and. ELType(2) == "1DLEAD" .and. ChargeCntr)  then
-        if (Electrodes) call CleanUp1DLead(1) 
-        if (Electrodes) call CleanUp1DLead(2) 
-        call InitElectrodes
+    !(a Bethe lattice on the other side is kept as built at start-up)
+    IF ((ElType(1) == "1DLEAD" .or. ELType(2) == "1DLEAD") .and. ChargeCntr)  then
+        if (Electrodes .and. ElType(1) == "1DLEAD") call CleanUp1DLead(1) 
+        if (Electrodes .and. ElType(2) == "1DLEAD") call CleanUp1DLead(2) 
+        ! ALIGN1D: from the second pass on, line the leads up with the device Fermi level
+        ! of the previous cycle (-shift); the first pass has none and uses their own
+        L1DAlignOn = Align1D .and. Electrodes
+        L1DAlignEF = -shift
+        call InitElectrodes( bethe=.false. )
+        L1DAlignOn = .false.
         Electrodes = .true.
     end if 
 
@@ -3062,10 +3101,10 @@
     use cluster, only : hiaorbno, loaorbno
     use constants, only: c_one, c_zero, d_zero, d_pi
     use parameters, only: NChannels,EW1,EW2,EStep,LDOS_Beg, LDOSOutput,LDOS_End, DOSEnergy, SOC, ROT, FermiAcc, QExcess, &
-                          ChargeAcc, DMIMAG, ElType, ZM, POL, TCOMP, SCFSOC, FULLPOL, DropSkip, NPCSkip
+                          ChargeAcc, DMIMAG, ElType, ZM, POL, TCOMP, SCFSOC, FULLPOL, DropSkip, NPCSkip, Align1D
     use numeric, only: CMatPow, CHDiag, CDiag, sort, MULLER, RMatPow
     use preproc, only: MaxAtm
-    use OneDlead, only: CleanUp1DLead, Lead1D, L1DSigmaInward
+    use OneDlead, only: CleanUp1DLead, Lead1D, L1DSigmaInward, L1DAlignOn, L1DAlignEF
     use BetheLattice, only: InitBetheLattice, LeadBL, BL_NSpin, CleanUpBL
 #ifdef PGI
     use lapack_blas, only: zgemm
@@ -3119,10 +3158,14 @@
     print *
     
 
-    if (ElType(1) == "1DLEAD" .and. ELType(2) == "1DLEAD")  then
-        call CleanUp1DLead(1) 
-        call CleanUp1DLead(2) 
-        call InitElectrodes
+    if (ElType(1) == "1DLEAD" .or. ELType(2) == "1DLEAD")  then
+        if (ElType(1) == "1DLEAD") call CleanUp1DLead(1) 
+        if (ElType(2) == "1DLEAD") call CleanUp1DLead(2) 
+        ! ALIGN1D: line the leads up with the converged device Fermi level
+        L1DAlignOn = Align1D
+        L1DAlignEF = -shift
+        call InitElectrodes( bethe=.false. )
+        L1DAlignOn = .false.
     end if 
 
     if (SOC .or. ROT .or. ZM .or. SCFSOC) then
@@ -3213,15 +3256,18 @@
     !* dropped orbitals keep S = 1 and H = 1.0D4 eV and no coupling, so they *
     !* drop out of T and do not make the Green function nearly singular.    *
     !*************************************************************************
-    dropping = DropSkip .and. NPCSkip > 0 .and. ElType(1) == "1DLEAD" .and. ElType(2) == "1DLEAD" &
+    dropping = DropSkip .and. NPCSkip > 0 .and. (ElType(1) == "1DLEAD" .or. ElType(2) == "1DLEAD") &
                .and. .not.(SOC .or. ROT .or. ZM .or. SCFSOC)
-    ! (DROPSKIP without 1D leads on both sides is already reported by the parameter checks)
-    if (DropSkip .and. .not. dropping .and. ElType(1) == "1DLEAD" .and. ElType(2) == "1DLEAD") then
+    ! (DROPSKIP without any 1D lead is already reported by the parameter checks)
+    if (DropSkip .and. .not. dropping .and. (ElType(1) == "1DLEAD" .or. ElType(2) == "1DLEAD")) then
        write(ifu_log,'(A)') ' WARNING: DROPSKIP ignored; it needs NPCSKIP > 0 and no SOC, ROT, Zeeman or SCFSOC'
     end if
     if (dropping) then
-       ndrop1 = NPCSkip*Lead1D(1)%NPCAO
-       ndrop2 = NPCSkip*Lead1D(2)%NPCAO
+       ! only the ends with a 1D lead are dropped (a Bethe lattice side is left as it is)
+       ndrop1 = 0
+       ndrop2 = 0
+       if (ElType(1) == "1DLEAD") ndrop1 = NPCSkip*Lead1D(1)%NPCAO
+       if (ElType(2) == "1DLEAD") ndrop2 = NPCSkip*Lead1D(2)%NPCAO
        allocate( HDKeep(NSpin,NAOrbs,NAOrbs), SDKeep(NAOrbs,NAOrbs), STAT=AllocErr )
        if( AllocErr /= 0 ) call AntStop()
        HDKeep = HD
@@ -3243,8 +3289,8 @@
        end do
        L1DSigmaInward = .true.
        write(ifu_log,'(A,I3,A,I5,A,I5,A)') ' DROPSKIP: transmission without the ', NPCSkip, &
-            ' skipped units at each end (orbitals 1-', ndrop1, ' and the last ', ndrop2, &
-            '); lead self-energies attached to the next units'
+            ' skipped units at each 1D-lead end (the first ', ndrop1, ' and the last ', ndrop2, &
+            ' orbitals); 1D-lead self-energies attached to the next units'
     end if
 
     if ((.not.SOC) .and. (.not.ROT) .and. (.not.ZM) .and. (.not.SCFSOC)) then
