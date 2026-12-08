@@ -71,17 +71,23 @@ always find their Fermi levels by band filling, with or without LEADBANDS.
 Default: .false. (off).
 The lead Fermi level search:
 For each lead independently, solve H(k)c = epsilon S(k)c with all stored
-couplings through NPC, then fill to NPCEl electrons per chosen repeated cell.
-ETA gives occupations 1/2 + atan((EF-epsilon)/ETA)/pi, including the full
-tail from minus infinity. No lower-bound search or Dyson charge integration
-is performed. The uniform midpoint k mesh doubles from 256 to at most 65536
-points. Root charge residual and energy bracket width must meet CHARGEACC
-and FERMIACC; consecutive meshes must also agree in Fermi energy and in the
-charge evaluated at the previous mesh's Fermi energy. Failure to converge,
-or a nonpositive Bloch overlap, stops the calculation. These mesh checks
-are empirical error estimates. Device density, transmission and optional
-LEADDOS still use Green-function solvers; ADAPTQUAD affects device contour
-integration, not the lead band search.
+couplings through NPC, then fill to NPCEl electrons per chosen repeated
+cell. ETA gives occupations 1/2 + atan((EF-epsilon)/ETA)/pi, including the
+full tail from minus infinity. Each band is interpolated linearly between
+neighboring points of the k mesh (the 1D linear tetrahedron method) and
+the occupation is averaged exactly over every segment, so the electron
+count is a smooth function of EF and the k-mesh error falls as 1/nk^2. The
+search therefore works with the default ETA; in tests on Ag chains it
+converged at 512-1024 k points. No lower-bound search or Dyson charge
+integration is performed. The uniform midpoint k mesh doubles from 256 to
+at most 65536 points. Root charge residual and energy bracket width must
+meet CHARGEACC and FERMIACC; consecutive meshes must also agree in Fermi
+energy and in the charge evaluated at the previous mesh's Fermi energy.
+Failure to converge, or a nonpositive Bloch overlap, stops the
+calculation. These mesh checks are empirical error estimates. Device
+density, transmission and optional LEADDOS still use Green-function
+solvers; ADAPTQUAD affects device contour integration, not the lead band
+search.
 
 * ADAPTQUAD (logical)
 Experimental adaptive Gauss-Kronrod integration of collinear device density
@@ -175,6 +181,12 @@ Fermi search instead of producing a jump in the device charge. ETA does
 not enter Gamma_L/R. A value larger than the default may be needed when
 both electrodes are set to GHOST or when using periodic 1D leads
 (TYPE1 or TYPE2 = 1DLEAD).
+For periodic 1D leads, the band-filling search for the lead Fermi level
+does not need a larger ETA. The iterative Dyson solution of the lead
+self-energy, however, can fail on the real energy axis at a band edge of
+the lead, for example while the transmission is computed; the run then
+stops with "1D Dyson failed". ETA = 1.0D-3 removed these failures in tests
+on Ag chains.
 Default: ETA = 1.0D-10
 
 * SL (real)
@@ -242,6 +254,7 @@ unit at each end so that its Hamiltonian, overlap and coupling to the
 neighboring unit can be extracted. The outermost NATPC1 and NATPC2 atoms
 form the lead buffers excluded from reduced-device charge counting. Leave
 a central device region between these buffers.
+Set NPCSKIP to read the lead blocks from units further inside the cluster.
 
 For example, NATPC1 = 3, NATPC2 = 3 and NPC = 1 can be used with
 TYPE1 = 1DLEAD and TYPE2 = 1DLEAD only if a three-atom repeated unit is
@@ -292,6 +305,24 @@ Specify a positive value for each 1D lead. NPC defaults to 1.
 For compatibility, NEMBED1/2 are accepted for 1D leads with a warning.
 If both names are supplied for a lead, their values must agree.
 Use NEMBED1/2 for Bethe-lattice embedding.
+
+* NPCSKIP (integer)
+Number of repeated units at each end of the input cluster that are skipped
+when the periodic 1DLEAD electrodes are extracted. With NPCSKIP = 0 the
+on-site and coupling blocks of each lead are read from the outermost
+repeated units; with NPCSKIP = 1 they are read from the next units inward,
+which are less affected by the end of the cluster and usually give a lead
+closer to the bulk wire. The same value applies to both leads.
+Include at least NPCSKIP + NPC + 1 identical translated repeated units at
+each end; check that the skipped units and the units read do not reach the
+device region or a defect. NPCSKIP changes only where the lead blocks are
+read: the self-energy is still attached to the outermost NPC repeated
+units, and the buffers excluded from reduced-device charge counting are
+unchanged.
+Example: in an 18-atom Ag chain with NATPC1 = NATPC2 = 3 and NPC = 1,
+NPCSKIP = 1 brought the lead Fermi level to within 5 meV of the device
+Fermi level, against 70 meV with NPCSKIP = 0.
+Default: NPCSKIP = 0
 
 * NEMBED1 and NEMBED2 (integer)
 Number of atoms of the electrodes to be connected to a Bethe lattice branch. (These atoms are not taken into account 

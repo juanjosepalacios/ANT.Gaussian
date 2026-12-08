@@ -70,7 +70,7 @@ Pulay extrapolation kicks in.</p>
 <summary><em>LEADBANDS</em> (logical)</summary>
 <p>Writes the band structure of each periodic 1D lead to Lead1Bands.dat and Lead2Bands.dat: 201 values of k from 0 to pi/a, each line k (in units of pi/a) followed by the band energies E - E_F (eV) of the primitive cell, sorted. A spin-polarized lead gives a spin-up block and, after two blank lines, a spin-down block. The files are rewritten whenever the leads are rebuilt, so they hold the bands of the last rebuild. Periodic 1D leads always find their Fermi levels by band filling, with or without LEADBANDS.</p>
   <p>Default: .false. (off).</p>
-  <p>The lead Fermi level search: For each lead independently, solve H(k)c = epsilon S(k)c with all stored couplings through NPC, then fill to NPCEl electrons per chosen repeated cell. ETA gives occupations 1/2 + atan((EF-epsilon)/ETA)/pi, including the full tail from minus infinity. No lower-bound search or Dyson charge integration is performed. The uniform midpoint k mesh doubles from 256 to at most 65536 points. Root charge residual and energy bracket width must meet CHARGEACC and FERMIACC; consecutive meshes must also agree in Fermi energy and in the charge evaluated at the previous mesh's Fermi energy. Failure to converge, or a nonpositive Bloch overlap, stops the calculation. These mesh checks are empirical error estimates. Device density, transmission and optional LEADDOS still use Green-function solvers; ADAPTQUAD affects device contour integration, not the lead band search. </p>
+  <p>The lead Fermi level search: For each lead independently, solve H(k)c = epsilon S(k)c with all stored couplings through NPC, then fill to NPCEl electrons per chosen repeated cell. ETA gives occupations 1/2 + atan((EF-epsilon)/ETA)/pi, including the full tail from minus infinity. Each band is interpolated linearly between neighboring points of the k mesh (the 1D linear tetrahedron method) and the occupation is averaged exactly over every segment, so the electron count is a smooth function of EF and the k-mesh error falls as 1/nk^2. The search therefore works with the default ETA; in tests on Ag chains it converged at 512-1024 k points. No lower-bound search or Dyson charge integration is performed. The uniform midpoint k mesh doubles from 256 to at most 65536 points. Root charge residual and energy bracket width must meet CHARGEACC and FERMIACC; consecutive meshes must also agree in Fermi energy and in the charge evaluated at the previous mesh's Fermi energy. Failure to converge, or a nonpositive Bloch overlap, stops the calculation. These mesh checks are empirical error estimates. Device density, transmission and optional LEADDOS still use Green-function solvers; ADAPTQUAD affects device contour integration, not the lead band search. </p>
 </details>
 <details id="adaptquad">
 <summary><em>ADAPTQUAD</em> (logical)</summary>
@@ -161,6 +161,7 @@ both electrodes are set to GHOST or when using periodic 1D leads
 (TYPE1 or TYPE2 = 1DLEAD).</p>
 <p>ETA enters the electrode Green's functions (Bethe lattice and 1D leads) and, once, the device Green's function [(z+i*ETA)S-H-Sigma_L-Sigma_R]^-1 (-i*ETA for the advanced function). Every device state is therefore broadened by at least ETA, including states that do not couple to the electrodes. Such a state can then be partially occupied in the device Fermi search instead of producing a jump in the device charge that no Fermi energy can resolve (see <a href="#qscan">QSCAN</a>). ETA does not enter Gamma_L/R, so it does not create spurious transmission channels; GHOST electrodes contribute a zero self-energy.</p>
 <p>Increasing ETA smooths narrow spectral structure and can regularize nearly singular inversions, but also changes peak widths and slightly lowers transmission where the electrode coupling is not much larger than ETA. Its Lorentzian tails also move a small amount of spectral weight outside [EMin,EMax]; the spectral-weight check adds this analytic tail back (see <a href="#chargeacc">CHARGEACC</a>). Check results as ETA is reduced rather than treating smoother curves as proof of convergence. With the default value these effects are negligible.</p>
+<p>For periodic 1D leads, the band-filling search for the lead Fermi level does not need a larger ETA. The iterative Dyson solution of the lead self-energy, however, can fail on the real energy axis at a band edge of the lead, for example while the transmission is computed; the run then stops with "1D Dyson failed". ETA = 1.0D-3 removed these failures in tests on Ag chains.</p>
 <p>Default: ETA = 1.0D-10</p>
 </details>
 <details id="sl">
@@ -209,6 +210,14 @@ P.job_name;.dat.</p>
 <pre><code>NPC = 1</code></pre>
 <p>Default: NPC = 1</p>
 </details>
+<details id="npcskip">
+<summary><em>NPCSKIP</em> (integer)</summary>
+<p>Number of repeated units at each end of the input cluster that are skipped when the periodic <a href="#type1-and-type2">1DLEAD</a> electrodes are extracted. With NPCSKIP = 0 the on-site and coupling blocks of each lead are read from the outermost repeated units; with NPCSKIP = 1 they are read from the next units inward, which are less affected by the end of the cluster and usually give a lead closer to the bulk wire. The same value applies to both leads.</p>
+<p>Include at least NPCSKIP + <a href="#npc">NPC</a> + 1 identical translated repeated units at each end; check that the skipped units and the units read do not reach the device region or a defect. NPCSKIP changes only where the lead blocks are read: the self-energy is still attached to the outermost NPC repeated units, and the buffers excluded from reduced-device charge counting are unchanged.</p>
+<p>Example: in an 18-atom Ag chain with NATPC1 = NATPC2 = 3 and NPC = 1, NPCSKIP = 1 brought the lead Fermi level to within 5 meV of the device Fermi level, against 70 meV with NPCSKIP = 0.</p>
+<pre><code>NPCSKIP = 1</code></pre>
+<p>Default: NPCSKIP = 0</p>
+</details>
 <details id="natpc1-and-natpc2">
 <summary><em>NATPC1 and NATPC2</em> (integer)</summary>
 <p>Number of atoms in the chosen repeated unit of each 1DLEAD electrode.
@@ -247,7 +256,8 @@ longer change significantly with further enlargement.</p>
 unit at each end so that its Hamiltonian, overlap and coupling to the
 neighboring unit can be extracted. The outermost NATPC1 and NATPC2 atoms
 form the lead buffers excluded from reduced-device charge counting. Leave
-a central device region between these buffers.</p>
+a central device region between these buffers.
+Set <a href="#npcskip">NPCSKIP</a> to read the lead blocks from units further inside the cluster.</p>
 <p>For example, NATPC1 = 3, NATPC2 = 3 and NPC = 1 can be used with
 TYPE1 = 1DLEAD and TYPE2 = 1DLEAD only if a three-atom repeated unit is
 large enough to make second-neighbor-unit couplings negligible. Otherwise,
