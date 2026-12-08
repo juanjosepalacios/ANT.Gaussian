@@ -1,0 +1,2472 @@
+ Entering Gaussian System, Link 0=g09
+ Initial command:
+ /home/palacios/Gaussian/Gaussian09/Rev.D01/intel/g09/l1.exe "/home/palacios/scratch/Gau-524738.inp" -scrdir="/home/palacios/scratch/"
+ Entering Link 1 = /home/palacios/Gaussian/Gaussian09/Rev.D01/intel/g09/l1.exe PID=    524739.
+  
+ Copyright (c) 1988,1990,1992,1993,1995,1998,2003,2009,2013,
+            Gaussian, Inc.  All Rights Reserved.
+  
+ This is part of the Gaussian(R) 09 program.  It is based on
+ the Gaussian(R) 03 system (copyright 2003, Gaussian, Inc.),
+ the Gaussian(R) 98 system (copyright 1998, Gaussian, Inc.),
+ the Gaussian(R) 94 system (copyright 1995, Gaussian, Inc.),
+ the Gaussian 92(TM) system (copyright 1992, Gaussian, Inc.),
+ the Gaussian 90(TM) system (copyright 1990, Gaussian, Inc.),
+ the Gaussian 88(TM) system (copyright 1988, Gaussian, Inc.),
+ the Gaussian 86(TM) system (copyright 1986, Carnegie Mellon
+ University), and the Gaussian 82(TM) system (copyright 1983,
+ Carnegie Mellon University). Gaussian is a federally registered
+ trademark of Gaussian, Inc.
+  
+ This software contains proprietary and confidential information,
+ including trade secrets, belonging to Gaussian, Inc.
+  
+ This software is provided under written license and may be
+ used, copied, transmitted, or stored only in accord with that
+ written license.
+  
+ The following legend is applicable only to US Government
+ contracts under FAR:
+  
+                    RESTRICTED RIGHTS LEGEND
+  
+ Use, reproduction and disclosure by the US Government is
+ subject to restrictions as set forth in subparagraphs (a)
+ and (c) of the Commercial Computer Software - Restricted
+ Rights clause in FAR 52.227-19.
+  
+ Gaussian, Inc.
+ 340 Quinnipiac St., Bldg. 40, Wallingford CT 06492
+  
+  
+ ---------------------------------------------------------------
+ Warning -- This program may not be used in any manner that
+ competes with the business of Gaussian, Inc. or will provide
+ assistance to any competitor of Gaussian, Inc.  The licensee
+ of this program is prohibited from giving any competitor of
+ Gaussian, Inc. access to this program.  By using this program,
+ the user acknowledges that Gaussian, Inc. is engaged in the
+ business of creating and licensing software in the field of
+ computational chemistry and represents and warrants to the
+ licensee that it is not a competitor of Gaussian, Inc. and that
+ it will not use this program in any manner prohibited above.
+ ---------------------------------------------------------------
+  
+
+ Cite this work as:
+ Gaussian 09, Revision D.01,
+ M. J. Frisch, G. W. Trucks, H. B. Schlegel, G. E. Scuseria, 
+ M. A. Robb, J. R. Cheeseman, G. Scalmani, V. Barone, B. Mennucci, 
+ G. A. Petersson, H. Nakatsuji, M. Caricato, X. Li, H. P. Hratchian, 
+ A. F. Izmaylov, J. Bloino, G. Zheng, J. L. Sonnenberg, M. Hada, 
+ M. Ehara, K. Toyota, R. Fukuda, J. Hasegawa, M. Ishida, T. Nakajima, 
+ Y. Honda, O. Kitao, H. Nakai, T. Vreven, J. A. Montgomery, Jr., 
+ J. E. Peralta, F. Ogliaro, M. Bearpark, J. J. Heyd, E. Brothers, 
+ K. N. Kudin, V. N. Staroverov, T. Keith, R. Kobayashi, J. Normand, 
+ K. Raghavachari, A. Rendell, J. C. Burant, S. S. Iyengar, J. Tomasi, 
+ M. Cossi, N. Rega, J. M. Millam, M. Klene, J. E. Knox, J. B. Cross, 
+ V. Bakken, C. Adamo, J. Jaramillo, R. Gomperts, R. E. Stratmann, 
+ O. Yazyev, A. J. Austin, R. Cammi, C. Pomelli, J. W. Ochterski, 
+ R. L. Martin, K. Morokuma, V. G. Zakrzewski, G. A. Voth, 
+ P. Salvador, J. J. Dannenberg, S. Dapprich, A. D. Daniels, 
+ O. Farkas, J. B. Foresman, J. V. Ortiz, J. Cioslowski, 
+ and D. J. Fox, Gaussian, Inc., Wallingford CT, 2013.
+ 
+ ******************************************
+ Gaussian 09:  ES64L-G09RevD.01 24-Apr-2013
+                 8-Dec-2026 
+ ******************************************
+ %mem=2gb
+ %NProcShared=8
+ Will use up to    8 processors via shared memory.
+ %chk=Au12-chain.chk
+ %Subst L101 /home/palacios/ANT-runs/au12-lanl2dz-20261208/build-intel/bin
+ %Subst L502 /home/palacios/ANT-runs/au12-lanl2dz-20261208/build-intel/bin
+ ----------------------------------------------------------------------
+ #p lsda/lanl2dz nosymm guess=read pop=min scf=(conver=5,maxcycle=200,n
+ odamp)
+ ----------------------------------------------------------------------
+ 1/38=1/1;
+ 2/12=2,15=1,17=6,18=5,40=1/2;
+ 3/5=6,6=3,11=2,16=1,25=1,30=1,74=205,116=-2/1,2,3;
+ 4/5=1/1;
+ 5/5=2,6=5,7=200,18=-2,38=6/2;
+ 6/7=2,8=2,9=2,10=2,28=1/1;
+ 99/5=1,9=1/99;
+ Leave Link    1 at Tue Dec  8 19:04:03 2026, MaxMem=   268435456 cpu:         0.0
+ (Enter /home/palacios/ANT-runs/au12-lanl2dz-20261208/build-intel/bin/l101.exe)
+ ----------
+ Au12-chain
+ ----------
+ Symbolic Z-matrix:
+ Charge =  0 Multiplicity = 1
+ Au                    0.        0.        0. 
+ Au                    0.        0.        3. 
+ Au                    0.        0.        6. 
+ Au                    0.        0.        9. 
+ Au                    0.        0.        12. 
+ Au                    0.        0.        15. 
+ Au                    0.        0.        18. 
+ Au                    0.        0.        21. 
+ Au                    0.        0.        24. 
+ Au                    0.        0.        27. 
+ Au                    0.        0.        30. 
+ Au                    0.        0.        33. 
+ 
+ NAtoms=     12 NQM=       12 NQMF=       0 NMMI=      0 NMMIF=      0
+                NMic=       0 NMicF=      0.
+                    Isotopes and Nuclear Properties:
+ (Nuclear quadrupole moments (NQMom) in fm**2, nuclear magnetic moments (NMagM)
+  in nuclear magnetons)
+
+  Atom         1           2           3           4           5           6           7           8           9          10
+ IAtWgt=         197         197         197         197         197         197         197         197         197         197
+ AtmWgt= 196.9666000 196.9666000 196.9666000 196.9666000 196.9666000 196.9666000 196.9666000 196.9666000 196.9666000 196.9666000
+ NucSpn=           3           3           3           3           3           3           3           3           3           3
+ AtZEff=   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000
+ NQMom=   54.7000000  54.7000000  54.7000000  54.7000000  54.7000000  54.7000000  54.7000000  54.7000000  54.7000000  54.7000000
+ NMagM=    0.1481590   0.1481590   0.1481590   0.1481590   0.1481590   0.1481590   0.1481590   0.1481590   0.1481590   0.1481590
+ AtZNuc=  79.0000000  79.0000000  79.0000000  79.0000000  79.0000000  79.0000000  79.0000000  79.0000000  79.0000000  79.0000000
+
+  Atom        11          12
+ IAtWgt=         197         197
+ AtmWgt= 196.9666000 196.9666000
+ NucSpn=           3           3
+ AtZEff=   0.0000000   0.0000000
+ NQMom=   54.7000000  54.7000000
+ NMagM=    0.1481590   0.1481590
+ AtZNuc=  79.0000000  79.0000000
+ Leave Link  101 at Tue Dec  8 19:04:03 2026, MaxMem=   268435456 cpu:         0.0
+ (Enter /home/palacios/Gaussian/Gaussian09/Rev.D01/intel/g09/l202.exe)
+                          Input orientation:                          
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1         79           0        0.000000    0.000000    0.000000
+      2         79           0        0.000000    0.000000    3.000000
+      3         79           0        0.000000    0.000000    6.000000
+      4         79           0        0.000000    0.000000    9.000000
+      5         79           0        0.000000    0.000000   12.000000
+      6         79           0        0.000000    0.000000   15.000000
+      7         79           0        0.000000    0.000000   18.000000
+      8         79           0        0.000000    0.000000   21.000000
+      9         79           0        0.000000    0.000000   24.000000
+     10         79           0        0.000000    0.000000   27.000000
+     11         79           0        0.000000    0.000000   30.000000
+     12         79           0        0.000000    0.000000   33.000000
+ ---------------------------------------------------------------------
+                    Distance matrix (angstroms):
+                    1          2          3          4          5
+     1  Au   0.000000
+     2  Au   3.000000   0.000000
+     3  Au   6.000000   3.000000   0.000000
+     4  Au   9.000000   6.000000   3.000000   0.000000
+     5  Au  12.000000   9.000000   6.000000   3.000000   0.000000
+     6  Au  15.000000  12.000000   9.000000   6.000000   3.000000
+     7  Au  18.000000  15.000000  12.000000   9.000000   6.000000
+     8  Au  21.000000  18.000000  15.000000  12.000000   9.000000
+     9  Au  24.000000  21.000000  18.000000  15.000000  12.000000
+    10  Au  27.000000  24.000000  21.000000  18.000000  15.000000
+    11  Au  30.000000  27.000000  24.000000  21.000000  18.000000
+    12  Au  33.000000  30.000000  27.000000  24.000000  21.000000
+                    6          7          8          9         10
+     6  Au   0.000000
+     7  Au   3.000000   0.000000
+     8  Au   6.000000   3.000000   0.000000
+     9  Au   9.000000   6.000000   3.000000   0.000000
+    10  Au  12.000000   9.000000   6.000000   3.000000   0.000000
+    11  Au  15.000000  12.000000   9.000000   6.000000   3.000000
+    12  Au  18.000000  15.000000  12.000000   9.000000   6.000000
+                   11         12
+    11  Au   0.000000
+    12  Au   3.000000   0.000000
+ Symmetry turned off by external request.
+ Stoichiometry    Au12
+ Framework group  D*H[C*(AuAuAuAuAuAu.AuAuAuAuAuAu)]
+ Deg. of freedom     6
+ Full point group                 D*H     NOp   8
+ Rotational constants (GHZ):      0.0000000      0.0019936      0.0019936
+ Leave Link  202 at Tue Dec  8 19:04:03 2026, MaxMem=   268435456 cpu:         0.0
+ (Enter /home/palacios/Gaussian/Gaussian09/Rev.D01/intel/g09/l301.exe)
+ Standard basis: LANL2DZ (5D, 7F)
+ Ernie: Thresh=  0.10000D-02 Tol=  0.10000D-05 Strict=F.
+ Ernie:  12 primitive shells out of 204 were deleted.
+   264 basis functions,   516 primitive gaussians,   288 cartesian basis functions
+   114 alpha electrons      114 beta electrons
+       nuclear repulsion energy      1607.1303489351 Hartrees.
+ IExCor=  205 DFT=T Ex=S Corr=VWN ExCW=0 ScaHFX=  0.000000
+ ScaDFX=  1.000000  1.000000  1.000000  1.000000 ScalE2=  1.000000  1.000000
+ IRadAn=      0 IRanWt=     -1 IRanGd=            0 ICorTp=0 IEmpDi=  4
+ NAtoms=   12 NActive=   12 NUniq=   12 SFac= 1.00D+00 NAtFMM=   60 NAOKFM=F Big=F
+ Integral buffers will be    131072 words long.
+ Raffenetti 2 integral format.
+ Two-electron integral symmetry is turned off.
+ Leave Link  301 at Tue Dec  8 19:04:03 2026, MaxMem=   268435456 cpu:         0.0
+ (Enter /home/palacios/Gaussian/Gaussian09/Rev.D01/intel/g09/l302.exe)
+ NPDir=0 NMtPBC=     1 NCelOv=     1 NCel=       1 NClECP=     1 NCelD=      1
+         NCelK=      1 NCelE2=     1 NClLst=     1 CellRange=     0.0.
+ One-electron integrals computed using PRISM.
+   1 Symmetry operations used in ECPInt.
+ ECPInt:  NShTT=    4656 NPrTT=   18660 LenC2=    3072 LenP2D=    9182.
+ LDataN:  DoStor=T MaxTD1= 6 Len=  172
+ NBasis=   264 RedAO= T EigKep=  7.18D-03  NBF=   264
+ NBsUse=   264 1.00D-06 EigRej= -1.00D+00 NBFU=   264
+ Precomputing XC quadrature grid using
+ IXCGrd= 4 IRadAn=           0 IRanWt=          -1 IRanGd=           0 AccXCQ= 0.00D+00.
+ Defaulting to unpruned grid for atomic number  79.
+ Defaulting to unpruned grid for atomic number  79.
+ Defaulting to unpruned grid for atomic number  79.
+ Defaulting to unpruned grid for atomic number  79.
+ Defaulting to unpruned grid for atomic number  79.
+ Defaulting to unpruned grid for atomic number  79.
+ Generated NRdTot=       0 NPtTot=           0 NUsed=           0 NTot=          32
+ NSgBfM=   210   219   219   221   221 MxSgAt=    12 MxSgA2=    12.
+ Leave Link  302 at Tue Dec  8 19:04:03 2026, MaxMem=   268435456 cpu:         1.0
+ (Enter /home/palacios/Gaussian/Gaussian09/Rev.D01/intel/g09/l303.exe)
+ DipDrv:  MaxL=1.
+ Leave Link  303 at Tue Dec  8 19:04:03 2026, MaxMem=   268435456 cpu:         0.0
+ (Enter /home/palacios/Gaussian/Gaussian09/Rev.D01/intel/g09/l401.exe)
+ Initial guess from the checkpoint file:  "Au12-chain.chk"
+ B after Tr=     0.000000    0.000000    0.000000
+         Rot=    1.000000    0.000000    0.000000    0.000000 Ang=   0.00 deg.
+ Guess basis will be translated and rotated to current coordinates.
+ JPrj=2 DoOrth=T DoCkMO=T.
+ Leave Link  401 at Tue Dec  8 19:04:03 2026, MaxMem=   268435456 cpu:         0.0
+ (Enter /home/palacios/ANT-runs/au12-lanl2dz-20261208/build-intel/bin/l502.exe)
+ Closed shell SCF:
+ Using DIIS extrapolation, IDIIS=  1040.
+ Two-electron integral symmetry not used.
+ IVT=      295414 IEndB=      295414 NGot=   268435456 MDV=   268263675
+ LenX=   268263675 LenY=   268180290
+ Requested convergence on RMS density matrix=1.00D-05 within 200 cycles.
+ Requested convergence on MAX density matrix=1.00D-03.
+ Requested convergence on             energy=1.00D-03.
+ No special actions if energy rises.
+ Fock matrices will be formed incrementally for  20 cycles.
+
+ Cycle   1  Pass 1  IDiag  1:
+ 
+  ****************************************************************** 
+  ***                                                            *** 
+  ***                      A t o m i s t i c                     *** 
+  ***                      N a n o                               *** 
+  ***                      T r a n s p o r t                     *** 
+  ***                      G 0 9                                 *** 
+  ***                                                            *** 
+  ****************************************************************** 
+  ***                     Version: 3.0.0                         *** 
+  ****************************************************************** 
+  *  Copyright (c) by                                              * 
+  *                                                                * 
+  *  Juan Jose Palacios (1)                                        * 
+  *  David Jacob (2)                                               * 
+  *  Wynand Dednam (5)                                             * 
+  *  Maria Soriano (1,5)                                           * 
+  *  Angel J. Perez-Jimenez (3)                                    * 
+  *  Emilio SanFabian (3)                                          * 
+  *  Jose Antonio Antonio Verges (4)                               * 
+  *  Enrique Louis (5)                                             * 
+  *                                                                * 
+  * (1) Departamento de Fisica de la Materia Condensada            * 
+  *     Universidad Autonoma de Madrid                             * 
+  *     28049 Madrid (SPAIN)                                       * 
+  * (2) Theory Department                                          * 
+  *     Max-Planck-Institute for Microstructure Physics            * 
+  *     Halle, 06120 (GERMANY)                                     * 
+  * (3) Departamento de Quimica Fisica                             * 
+  *     Universidad de Alicante                                    * 
+  *     03690 Alicante (SPAIN)                                     * 
+  * (4) Insto. de Ciencias de Materiales de Madrid (ICMM)          * 
+  *     Consejo Superior de Investigacion y Ciencia (CSIC)         * 
+  *     28049 Madrid (SPAIN)                                       * 
+  * (5) Departamento de Fisica Aplicada                            * 
+  *     Universidad de Alicante                                    * 
+  *     03690 Alicante (SPAIN)                                     * 
+  *                                                                * 
+  ****************************************************************** 
+ 
+  ****************************************************************** 
+  *                                                                * 
+  *              Initializing ANT.G09 modules                      * 
+  *                                                                * 
+  ****************************************************************** 
+ 
+ Scanning Au12-chain.ant file for parameter specifications...
+ Done.
+ ****************************
+ Basic calculation parameters
+ ****************************
+ ALPHA      =   1.000000000000000E-002
+ NPULAY     =                      5
+ CHARGEACC  =   1.000000000000000E-005  %
+ FERMIACC   =   1.000000000000000E-005  %
+ PACC       =   1.000000000000000E-007  %
+ SL         =   1.000000000000000E-002
+ FULLACC    =  F
+ MAX        =                     15
+ NIP        =                      7
+ 1D lead Fermi search: periodic band filling
+ ADAPTQUAD  =  F
+ QSCAN      =  F
+ BLBRENT    =  T
+ DEVMULLER  =  T
+ SELFACC    =   1.000000000000000E-006
+ L1DALPHA   =   0.750000000000000     
+ SMALL      =   0.100000000000000     
+ SMALLD     =   0.100000000000000       A
+ BIASVOLT   =   0.000000000000000E+000  V
+ QEXCESS    =   0.000000000000000E+000 electrons
+ ETA        =   1.000000000000000E-004
+ GAMMA      =   3.000000000000000E-002
+ GLUE       =    1.00000000000000     
+ FERMISTART =   -5.00000000000000       eV
+ FIXEFERMI  =  F
+ DMIMAG     =  F
+ FMIXING    =  F
+ ************************
+ Bethe lattice parameters
+ ************************
+ TYPE1      = 1DLEAD    
+ TYPE2      = 1DLEAD    
+ BLPAR1     = Papacon             
+ BLPAR2     = Papacon             
+ NATPC1     =                      1
+ NATPC2     =                      1
+ NPC        =                      3
+ NPCSKIP    =                      0
+ DROPSKIP   =  F
+ ALIGN1D    =  T
+ NATOMEL1   = ? 
+ NATOMEL2   = ? 
+ OVERLAP    = System Overlap
+ **********************************
+ Spin-resolved transport parameters
+ **********************************
+ SWOFFSPL   =   1.000000000000000E-003  (SL/10)
+ NSPINLOCK  =                     -1
+ DU         =  F
+ UD         =  F
+ DD         =  F
+ MRSTART    =                      0
+ SPINDEL    =  F
+ SPINEDIT   =                      0
+ SOC        =  F
+ SCFSOC     =  F
+ RCUT                 =    2.00000000000000       Bohr
+ SOC_FAC_P            =    1.00000000000000     
+ SOC_FAC_D            =    1.00000000000000     
+ SOC_FAC_F            =    1.00000000000000     
+ SOCFACATOM =                      0
+ SOC_VAL_P            =   0.000000000000000E+000  eV
+ SOC_VAL_D            =   0.000000000000000E+000  eV
+ SOC_VAL_F            =   0.000000000000000E+000  eV
+ SOCVALATOM           =                      0
+ POL        =  F
+ TCOMP      =  F
+ FULLPOL    =  F
+ ZM         =  F
+ BX         =   0.000000000000000E+000  Tesla
+ BY         =   0.000000000000000E+000  Tesla
+ BZ         =   0.000000000000000E+000  Tesla
+ SPINROTATO =                      0
+ ZMATOM     =                      0
+ ***********************
+ Correlations parameters
+ ***********************
+ CORRBLOCKS =                      0
+ PORTHO     =  F
+ HYBFUNC    =  F
+ DFT+U      =  F
+ DIAGCORRBL =  F
+ MOLBLOCKS =                      0
+ UPLUS =   0.000000000000000E+000
+ *****************
+ Output parameters
+ *****************
+ HAMILTON   =  F
+ MULLIKEN   =  F
+ ESTEP      =   1.000000000000000E-002
+ DOSENERGY  =   0.000000000000000E+000
+ EW1        =   -5.00000000000000     
+ EW2        =    5.00000000000000     
+ LDOS       =  F
+ LDOS_BEG   =                      1
+ LDOS_END   =                      0
+ RTM_BEG    =                      1
+ RTM_END    =                      0
+ NCHANNELS  =                      0
+ LEADDOS    =  F
+ LEADBANDS  =  T
+ PBINARY    =  F
+ PRTATOM    =                      0
+ -------------------
+ Initializing device
+ -------------------
+ ----------------------------------------------------------
+ Analyzing cluster for the connection of the  Bethe Lattice
+ ----------------------------------------------------------
+ 
+ Atom type of lead 1: Au
+ Atom type of lead 2: Au
+ 
+    1   79  19.   22    1   22
+    2   79  19.   22   23   44
+    3   79  19.   22   45   66
+    4   79  19.   22   67   88
+    5   79  19.   22   89  110
+    6   79  19.   22  111  132
+    7   79  19.   22  133  154
+    8   79  19.   22  155  176
+    9   79  19.   22  177  198
+   10   79  19.   22  199  220
+   11   79  19.   22  221  242
+   12   79  19.   22  243  264
+ 
+  Center of charge:
+   0.000000   0.000000  31.180481
+ 
+  Atoms in left electrode:                     6
+   1  Au   0.000000   0.000000   0.000000
+   2  Au   0.000000   0.000000   5.669178
+   3  Au   0.000000   0.000000  11.338357
+   4  Au   0.000000   0.000000  17.007535
+   5  Au   0.000000   0.000000  22.676714
+   6  Au   0.000000   0.000000  28.345892
+ 
+  Atoms in molecule:                     0
+ 
+  Atoms in right electrode:                     6
+   7  Au   0.000000   0.000000  62.360962
+   8  Au   0.000000   0.000000  56.691784
+   9  Au   0.000000   0.000000  51.022606
+  10  Au   0.000000   0.000000  45.353427
+  11  Au   0.000000   0.000000  39.684249
+  12  Au   0.000000   0.000000  34.015070
+ 
+ ---------------------------------------------------
+ ----- Details on device and contacting atoms ------
+ ---------------------------------------------------
+ NEmbed(1) =                     3
+ NEmbed(2) =                     3
+ Number of electrons in neutral reduced device (NCDEl) =                    114
+ First and last orbital in reduced device
+ NCDAO1 =                     67
+ NCDAO2 =                    198
+ ---------------------------------------------------
+ FoFJK:  IHMeth= 1 ICntrl=     500 DoSepK=F KAlg= 0 I1Cent=   0 FoldK=F
+ IRaf= 560000000 NMat=   1 IRICut=       1 DoRegI=T DoRafI=F ISym2E= 0.
+ FoFCou: FMM=F IPFlag=           0 FMFlag=      100000 FMFlg1=           0
+         NFxFlg=           0 DoJE=T BraDBF=F KetDBF=F FulRan=T
+         wScrn=  0.000000 ICntrl=     500 IOpCl=  0 I1Cent=           0 NGrid=           0
+         NMat0=    1 NMatS0=      1 NMatT0=    0 NMatD0=    1 NMtDS0=    0 NMtDT0=    0
+ Symmetry not used in FoFCou.
+ Defaulting to unpruned grid for atomic number  79.
+ Defaulting to unpruned grid for atomic number  79.
+ Defaulting to unpruned grid for atomic number  79.
+ Defaulting to unpruned grid for atomic number  79.
+ Defaulting to unpruned grid for atomic number  79.
+ Defaulting to unpruned grid for atomic number  79.
+ Defaulting to unpruned grid for atomic number  79.
+ Defaulting to unpruned grid for atomic number  79.
+ E= -1627.29650709736    
+ DIIS: error= 8.13D-03 at cycle   1 NSaved=   1.
+ NSaved= 1 IEnMin= 1 EnMin= -1627.29650709736     IErMin= 1 ErrMin= 8.13D-03
+ ErrMax= 8.13D-03  0.00D+00 EMaxC= 1.00D-01 BMatC= 1.12D-02 BMatP= 1.12D-02
+ IDIUse=3 WtCom= 9.19D-01 WtEn= 8.13D-02
+ Coeff-Com:  0.100D+01
+ Coeff-En:   0.100D+01
+ Coeff:      0.100D+01
+ Gap=    -0.085 Goal=   None    Shift=    0.000
+ RMSDP=1.11D-02 MaxDP=6.47D-01              OVMax= 5.85D-01
+
+ Cycle   2  Pass 1  IDiag  1:
+ RMSU=  1.08D-02    CP:  9.37D-01
+ E= -1626.94118738403     Delta-E=        0.355319713332 Rises=F Damp=F
+ DIIS: error= 4.08D-02 at cycle   2 NSaved=   2.
+ NSaved= 2 IEnMin= 1 EnMin= -1627.29650709736     IErMin= 1 ErrMin= 8.13D-03
+ ErrMax= 4.08D-02  0.00D+00 EMaxC= 1.00D-01 BMatC= 1.67D-01 BMatP= 1.12D-02
+ IDIUse=2 WtCom= 0.00D+00 WtEn= 1.00D+00
+ Coeff-En:   0.724D+00 0.276D+00
+ Coeff:      0.724D+00 0.276D+00
+ Gap=    -0.003 Goal=   None    Shift=    0.000
+ RMSDP=1.24D-02 MaxDP=9.36D-01 DE= 3.55D-01 OVMax= 6.71D-01
+
+ Cycle   3  Pass 1  IDiag  1:
+ RMSU=  1.10D-02    CP:  9.28D-01  4.75D-01
+ E= -1626.05913299098     Delta-E=        0.882054393048 Rises=F Damp=F
+ DIIS: error= 3.95D-02 at cycle   3 NSaved=   3.
+ NSaved= 3 IEnMin= 1 EnMin= -1627.29650709736     IErMin= 1 ErrMin= 8.13D-03
+ ErrMax= 3.95D-02  0.00D+00 EMaxC= 1.00D-01 BMatC= 3.98D-01 BMatP= 1.12D-02
+ IDIUse=2 WtCom= 0.00D+00 WtEn= 1.00D+00
+ EnCoef did     5 forward-backward iterations
+ Coeff-En:   0.262D+00 0.482D+00 0.256D+00
+ Coeff:      0.262D+00 0.482D+00 0.256D+00
+ Gap=    -0.008 Goal=   None    Shift=    0.000
+ RMSDP=9.92D-03 MaxDP=7.39D-01 DE= 8.82D-01 OVMax= 7.53D-01
+
+ Cycle   4  Pass 1  IDiag  1:
+ RMSU=  7.63D-03    CP:  9.29D-01  5.77D-01  4.33D-01
+ E= -1626.32970019513     Delta-E=       -0.270567204150 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                     4
+ -------------------------------------------------------------------------
+ *******************************
+ *    Initializing Lead No.                      1
+ *******************************
+ 1D lead 1: blocks from primitive cell  1 from the end, NPCSKIP =  0
+Band Fermi lead  1 k points      256 EF (eV)      -0.90606993 charge residual  -6.9149E-04 previous-EF charge residual   1.7977+308
+Band Fermi lead  1 k points      512 EF (eV)      -0.90569895 charge residual   4.9439E-05 previous-EF charge residual   6.5104E-04
+EFermi in bulk electrode   1 =    -0.905699
+Band Fermi wall seconds:     0.007598
+ Lead Hamiltonian shifted by -EFermi =   0.905698950731226     
+Printing bands of Lead 1 to file Lead1Bands.dat
+ *******************************
+ *    Initializing Lead No.                      2
+ *******************************
+ 1D lead 2: blocks from primitive cell  1 from the end, NPCSKIP =  0
+Band Fermi lead  2 k points      256 EF (eV)      -0.90606993 charge residual  -6.9149E-04 previous-EF charge residual   1.7977+308
+Band Fermi lead  2 k points      512 EF (eV)      -0.90569895 charge residual   4.9438E-05 previous-EF charge residual   6.5104E-04
+EFermi in bulk electrode   2 =    -0.905699
+Band Fermi wall seconds:     0.007505
+ Lead Hamiltonian shifted by -EFermi =   0.905698951503821     
+Printing bands of Lead 2 to file Lead2Bands.dat
+ -----------------------
+ Estimated Energy Bounds
+ -----------------------
+ EMin=  -138.609962834726     
+ EMax=   602.171059239483     
+ -----------------------
+  Total DOS Point Check 
+ -----------------------
+ Total Integrated Spectral Weight target:    264.00000
+ Spectral-weight tolerance:   1.1400E-03
+ Spectral-weight window: [   -138.6100,     602.1711] eV
+TotCharge/Gaussian quadrature gives    31    263.99541
+TotCharge/Gaussian quadrature gives    63    263.99522
+TotCharge/Gaussian quadrature has converged after 127 steps. Error:      0.00000
+TotCharge/Gaussian quadrature gives      263.99522
+ TotCharge wall seconds:     1.861740
+ Spectral weight:   2.63995221E+02 ETA tail estimate:   8.9766E-05 quadrature status:   0
+  Widening EMin and EMax by   10.0 eV.
+ Spectral-weight window: [   -148.6100,     612.1711] eV
+TotCharge/Gaussian quadrature gives    31    263.99630
+TotCharge/Gaussian quadrature gives    63    263.99531
+TotCharge/Gaussian quadrature has converged after 127 steps. Error:      0.00009
+TotCharge/Gaussian quadrature gives      263.99523
+ TotCharge wall seconds:     1.845664
+ Spectral weight:   2.63995227E+02 ETA tail estimate:   8.0623E-05 quadrature status:   0
+  Widening EMin and EMax by   10.0 eV.
+ Spectral-weight window: [   -158.6100,     622.1711] eV
+TotCharge/Gaussian quadrature gives    31    263.99993
+TotCharge/Gaussian quadrature has converged after  63 steps. Error:      0.00000
+TotCharge/Gaussian quadrature gives      263.99992
+ TotCharge wall seconds:     0.785209
+ Spectral weight:   2.63999924E+02 ETA tail estimate:   7.4200E-05 quadrature status:   0
+  Spectral-weight check OK
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+Device MULLER iterations:    14 charge evaluations:    18
+Device MULLER charge residual:   -3.0116770E-02 charge tolerance:    1.1400000E-01 last step (eV):    4.1089257E-05
+Device MULLER wall seconds:     3.898988
+ Fermi energy=    -2.997431 bracket width (eV)=   4.1089E-05
+ Number of alpha electrons:     56.9849416
+ Number of beta electrons:     56.9849416
+ Total number of electrons:    113.9698832
+ DIIS: error= 4.49D-02 at cycle   4 NSaved=   4.
+ NSaved= 4 IEnMin= 1 EnMin= -1627.29650709736     IErMin= 1 ErrMin= 8.13D-03
+ ErrMax= 4.49D-02  0.00D+00 EMaxC= 1.00D-01 BMatC= 5.26D-01 BMatP= 1.12D-02
+ IDIUse=2 WtCom= 0.00D+00 WtEn= 1.00D+00
+ EnCoef did   100 forward-backward iterations
+ Coeff-En:   0.486D-01 0.526D+00 0.295D+00 0.130D+00
+ Coeff:      0.486D-01 0.526D+00 0.295D+00 0.130D+00
+ RMSDP=7.49D-04 MaxDP=3.57D-02 DE=-2.71D-01 OVMax= 7.53D-01
+
+ Cycle   5  Pass 1  IDiag  1:
+ E= -1626.40442204404     Delta-E=       -0.074721848909 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                     5
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Warning: MULLER method failed to find root. Using SECANT.
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+Device SECANT iterations:    12 charge evaluations:    33
+Device SECANT charge residual:    6.2944796E-04 charge tolerance:    1.1400000E-02 last step (eV):    3.0043359E-04
+Device SECANT wall seconds:     4.722638
+ Fermi energy=    -3.608957 bracket width (eV)=   3.0043E-04
+ Number of alpha electrons:     57.0003147
+ Number of beta electrons:     57.0003147
+ Total number of electrons:    114.0006294
+ RMSDP=3.80D-04 MaxDP=2.36D-02 DE=-7.47D-02 OVMax= 7.53D-01
+
+ Cycle   6  Pass 1  IDiag  1:
+ E= -1626.45575865510     Delta-E=       -0.051336611067 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                     6
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+Device MULLER iterations:     4 charge evaluations:     8
+Device MULLER charge residual:    1.2156619E-08 charge tolerance:    1.1400000E-02 last step (eV):    1.0931141E-05
+Device MULLER wall seconds:     1.180116
+ Fermi energy=    -4.628148 bracket width (eV)=   1.0931E-05
+ Number of alpha electrons:     57.0000000
+ Number of beta electrons:     57.0000000
+ Total number of electrons:    114.0000000
+ RMSDP=3.34D-04 MaxDP=2.18D-02 DE=-5.13D-02 OVMax= 7.53D-01
+
+ Cycle   7  Pass 1  IDiag  1:
+ E= -1626.48723271777     Delta-E=       -0.031474062668 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                     7
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Warning: MULLER method failed to find root. Using SECANT.
+ Integration of the density matrix has needed   127 points
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Warning: SECANT method failed to find root. Using BISEC.
+ Integration of the density matrix has needed    31 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    31 points
+ Integration of the density matrix has needed    31 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+Device BISEC iterations:    22 charge evaluations:    61
+Device BISEC charge residual:   -5.5603654E-01 charge tolerance:    1.1400000E-02 last step (eV):    1.0000000E-04
+Device BISEC wall seconds:    11.554644
+ Fermi energy=    -5.747143 bracket width (eV)=   1.0000E-04
+ Number of alpha electrons:     56.7219817
+ Number of beta electrons:     56.7219817
+ Total number of electrons:    113.4439635
+ RMSDP=2.83D-04 MaxDP=2.02D-02 DE=-3.15D-02 OVMax= 7.53D-01
+
+ Cycle   8  Pass 1  IDiag  1:
+ E= -1626.48795320067     Delta-E=       -0.000720482900 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                     8
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Integration of the density matrix has needed   255 points
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Integration of the density matrix has needed   255 points
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Integration of the density matrix has needed   255 points
+ Warning: MULLER method failed to find root. Using SECANT.
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Warning: SECANT method failed to find root. Using BISEC.
+ Integration of the density matrix has needed    31 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    31 points
+ Integration of the density matrix has needed    31 points
+ Integration of the density matrix has needed    31 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+Device BISEC iterations:    22 charge evaluations:    61
+Device BISEC charge residual:   -1.8385650E-03 charge tolerance:    1.1400000E-02 last step (eV):    1.0000000E-04
+Device BISEC wall seconds:    12.789882
+ Fermi energy=    -6.733008 bracket width (eV)=   1.0000E-04
+ Number of alpha electrons:     56.9990807
+ Number of beta electrons:     56.9990807
+ Total number of electrons:    113.9981614
+ Pulay kick .............
+ RMSDP=6.37D-04 MaxDP=4.65D-02 DE=-7.20D-04 OVMax= 7.53D-01
+
+ Cycle   9  Pass 1  IDiag  1:
+ E= -1626.46012314926     Delta-E=        0.027830051407 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                     9
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Warning: MULLER method failed to find root. Using SECANT.
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    63 points
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Warning: SECANT method failed to find root. Using BISEC.
+ Integration of the density matrix has needed    31 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    31 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+Device BISEC iterations:    22 charge evaluations:    61
+Device BISEC charge residual:   -7.9341687E-04 charge tolerance:    1.1400000E-02 last step (eV):    1.0000000E-04
+Device BISEC wall seconds:     9.574822
+ Fermi energy=    -8.950924 bracket width (eV)=   1.0000E-04
+ Number of alpha electrons:     56.9996033
+ Number of beta electrons:     56.9996033
+ Total number of electrons:    113.9992066
+ RMSDP=1.88D-04 MaxDP=1.50D-02 DE= 2.78D-02 OVMax= 7.53D-01
+
+ Cycle  10  Pass 1  IDiag  1:
+ E= -1626.46206520154     Delta-E=       -0.001942052280 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    10
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+Device MULLER iterations:     6 charge evaluations:    10
+Device MULLER charge residual:    3.6840377E-04 charge tolerance:    1.1400000E-02 last step (eV):    7.7823184E-04
+Device MULLER wall seconds:     1.567928
+ Fermi energy=    -9.102706 bracket width (eV)=   7.7823E-04
+ Number of alpha electrons:     57.0001842
+ Number of beta electrons:     57.0001842
+ Total number of electrons:    114.0003684
+ RMSDP=1.78D-04 MaxDP=1.42D-02 DE=-1.94D-03 OVMax= 7.53D-01
+
+ Cycle  11  Pass 1  IDiag  1:
+ E= -1626.46727605263     Delta-E=       -0.005210851082 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    11
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Warning: MULLER method failed to find root. Using SECANT.
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Warning: SECANT method failed to find root. Using BISEC.
+ Integration of the density matrix has needed    31 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    31 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+Device BISEC iterations:    22 charge evaluations:    61
+Device BISEC charge residual:   -2.0839625E-03 charge tolerance:    1.1400000E-02 last step (eV):    1.0000000E-04
+Device BISEC wall seconds:    10.043102
+ Fermi energy=    -9.185383 bracket width (eV)=   1.0000E-04
+ Number of alpha electrons:     56.9989580
+ Number of beta electrons:     56.9989580
+ Total number of electrons:    113.9979160
+ RMSDP=1.69D-04 MaxDP=1.34D-02 DE=-5.21D-03 OVMax= 7.53D-01
+
+ Cycle  12  Pass 1  IDiag  1:
+ E= -1626.47416908065     Delta-E=       -0.006893028023 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    12
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+Device MULLER iterations:     9 charge evaluations:    13
+Device MULLER charge residual:    4.3592308E-03 charge tolerance:    1.1400000E-02 last step (eV):    4.5966103E-04
+Device MULLER wall seconds:     2.863420
+ Fermi energy=    -9.237566 bracket width (eV)=   4.5966E-04
+ Number of alpha electrons:     57.0021796
+ Number of beta electrons:     57.0021796
+ Total number of electrons:    114.0043592
+ RMSDP=1.62D-04 MaxDP=1.27D-02 DE=-6.89D-03 OVMax= 7.53D-01
+
+ Cycle  13  Pass 1  IDiag  1:
+ E= -1626.48205538183     Delta-E=       -0.007886301179 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    13
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+Device MULLER iterations:     5 charge evaluations:     9
+Device MULLER charge residual:    1.0170716E-04 charge tolerance:    1.1400000E-02 last step (eV):    1.6066390E-04
+Device MULLER wall seconds:     1.737931
+ Fermi energy=    -9.277232 bracket width (eV)=   1.6066E-04
+ Number of alpha electrons:     57.0000509
+ Number of beta electrons:     57.0000509
+ Total number of electrons:    114.0001017
+ RMSDP=1.55D-04 MaxDP=1.21D-02 DE=-7.89D-03 OVMax= 7.53D-01
+
+ Cycle  14  Pass 1  IDiag  1:
+ E= -1626.49013297208     Delta-E=       -0.008077590255 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    14
+ -------------------------------------------------------------------------
+ *******************************
+ *    Initializing Lead No.                      1
+ *******************************
+ 1D lead 1: blocks from primitive cell  1 from the end, NPCSKIP =  0
+Band Fermi lead  1 k points      256 EF (eV)      -8.17930276 charge residual   2.8466E-05 previous-EF charge residual   1.7977+308
+Band Fermi lead  1 k points      512 EF (eV)      -8.17938659 charge residual   2.7023E-05 previous-EF charge residual   6.5234E-05
+EFermi in bulk electrode   1 =    -8.179387
+Band Fermi wall seconds:     0.008765
+ ALIGN1D: lead 1 shifted by the device E_F   -9.277232 eV instead of its own   -8.179387 eV (difference  -1.0978 eV)
+ Lead Hamiltonian shifted by -EFermi =    9.27723235964724     
+Printing bands of Lead 1 to file Lead1Bands.dat
+ *******************************
+ *    Initializing Lead No.                      2
+ *******************************
+ 1D lead 2: blocks from primitive cell  1 from the end, NPCSKIP =  0
+Band Fermi lead  2 k points      256 EF (eV)      -8.17930276 charge residual   2.8466E-05 previous-EF charge residual   1.7977+308
+Band Fermi lead  2 k points      512 EF (eV)      -8.17938660 charge residual   2.7023E-05 previous-EF charge residual   6.5234E-05
+EFermi in bulk electrode   2 =    -8.179387
+Band Fermi wall seconds:     0.008205
+ ALIGN1D: lead 2 shifted by the device E_F   -9.277232 eV instead of its own   -8.179387 eV (difference  -1.0978 eV)
+ Lead Hamiltonian shifted by -EFermi =    9.27723235964724     
+Printing bands of Lead 2 to file Lead2Bands.dat
+ -----------------------
+ Estimated Energy Bounds
+ -----------------------
+ EMin=  -158.609962834726     
+ EMax=   622.171059239483     
+ -----------------------
+  Total DOS Point Check 
+ -----------------------
+ Total Integrated Spectral Weight target:    264.00000
+ Spectral-weight tolerance:   1.1400E-03
+ Spectral-weight window: [   -158.6100,     622.1711] eV
+TotCharge/Gaussian quadrature gives    31    263.99993
+TotCharge/Gaussian quadrature has converged after  63 steps. Error:      0.00000
+TotCharge/Gaussian quadrature gives      263.99993
+ TotCharge wall seconds:     0.767215
+ Spectral weight:   2.63999927E+02 ETA tail estimate:   7.2488E-05 quadrature status:   0
+  Spectral-weight check OK
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Warning: MULLER method failed to find root. Using SECANT.
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Warning: SECANT method failed to find root. Using BISEC.
+ Integration of the density matrix has needed    31 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    31 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+Device BISEC iterations:    22 charge evaluations:    61
+Device BISEC charge residual:   -7.5030017E-02 charge tolerance:    1.1400000E-02 last step (eV):    1.0000000E-04
+Device BISEC wall seconds:    11.314525
+ Fermi energy=    -9.325836 bracket width (eV)=   1.0000E-04
+ Number of alpha electrons:     56.9624850
+ Number of beta electrons:     56.9624850
+ Total number of electrons:    113.9249700
+ Pulay kick .............
+ RMSDP=1.17D-03 MaxDP=8.97D-02 DE=-8.08D-03 OVMax= 7.53D-01
+
+ Cycle  15  Pass 1  IDiag  1:
+ E= -1626.53932508086     Delta-E=       -0.049192108774 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    15
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed    31 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Warning: MULLER method failed to find root. Using SECANT.
+ Integration of the density matrix has needed    31 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Warning: SECANT method failed to find root. Using BISEC.
+ Integration of the density matrix has needed    31 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    31 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+Device BISEC iterations:    19 charge evaluations:    58
+Device BISEC charge residual:   -1.8695809E-01 charge tolerance:    1.1400000E-01 last step (eV):    1.0000000E-03
+Device BISEC wall seconds:     9.028648
+ Fermi energy=    -9.731649 bracket width (eV)=   1.0000E-03
+ Number of alpha electrons:     56.9065210
+ Number of beta electrons:     56.9065210
+ Total number of electrons:    113.8130419
+ RMSDP=1.23D-04 MaxDP=7.80D-03 DE=-4.92D-02 OVMax= 7.53D-01
+
+ Cycle  16  Pass 1  IDiag  1:
+ E= -1626.54662119053     Delta-E=       -0.007296109678 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    16
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+Device MULLER iterations:    10 charge evaluations:    14
+Device MULLER charge residual:    3.1758184E-03 charge tolerance:    1.1400000E-02 last step (eV):    3.0277263E-05
+Device MULLER wall seconds:     2.921526
+ Fermi energy=    -9.778962 bracket width (eV)=   3.0277E-05
+ Number of alpha electrons:     57.0015879
+ Number of beta electrons:     57.0015879
+ Total number of electrons:    114.0031758
+ RMSDP=1.20D-04 MaxDP=7.49D-03 DE=-7.30D-03 OVMax= 7.53D-01
+
+ Cycle  17  Pass 1  IDiag  1:
+ E= -1626.55439286319     Delta-E=       -0.007771672655 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    17
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+Device MULLER iterations:    14 charge evaluations:    18
+Device MULLER charge residual:    8.1820379E-04 charge tolerance:    1.1400000E-02 last step (eV):    1.0039866E-05
+Device MULLER wall seconds:     4.147750
+ Fermi energy=    -9.812912 bracket width (eV)=   1.0040E-05
+ Number of alpha electrons:     57.0004091
+ Number of beta electrons:     57.0004091
+ Total number of electrons:    114.0008182
+ RMSDP=1.17D-04 MaxDP=7.15D-03 DE=-7.77D-03 OVMax= 7.53D-01
+
+ Cycle  18  Pass 1  IDiag  1:
+ E= -1626.56199388030     Delta-E=       -0.007601017111 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    18
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Warning: MULLER method failed to find root. Using SECANT.
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Warning: SECANT method failed to find root. Using BISEC.
+ Integration of the density matrix has needed    31 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    31 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Integration of the density matrix has needed   255 points
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+Device BISEC iterations:    22 charge evaluations:    61
+Device BISEC charge residual:   -1.0060088E-02 charge tolerance:    1.1400000E-02 last step (eV):    1.0000000E-04
+Device BISEC wall seconds:    11.833157
+ Fermi energy=    -9.844457 bracket width (eV)=   1.0000E-04
+ Number of alpha electrons:     56.9949700
+ Number of beta electrons:     56.9949700
+ Total number of electrons:    113.9899399
+ RMSDP=1.14D-04 MaxDP=6.80D-03 DE=-7.60D-03 OVMax= 7.53D-01
+
+ Cycle  19  Pass 1  IDiag  1:
+ E= -1626.56945113948     Delta-E=       -0.007457259183 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    19
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed    31 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Warning: MULLER method failed to find root. Using SECANT.
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Warning: SECANT method failed to find root. Using BISEC.
+ Integration of the density matrix has needed    31 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    31 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Integration of the density matrix has needed   255 points
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+Device BISEC iterations:    22 charge evaluations:    61
+Device BISEC charge residual:   -3.2475872E-02 charge tolerance:    1.1400000E-02 last step (eV):    1.0000000E-04
+Device BISEC wall seconds:    11.475477
+ Fermi energy=    -9.874241 bracket width (eV)=   1.0000E-04
+ Number of alpha electrons:     56.9837621
+ Number of beta electrons:     56.9837621
+ Total number of electrons:    113.9675241
+ RMSDP=1.12D-04 MaxDP=6.67D-03 DE=-7.46D-03 OVMax= 7.53D-01
+
+ Cycle  20  Pass 1  IDiag  1:
+ E= -1626.57681332206     Delta-E=       -0.007362182577 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    20
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Integration of the density matrix has needed   255 points
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+Device MULLER iterations:    11 charge evaluations:    15
+Device MULLER charge residual:    7.7269401E-03 charge tolerance:    1.1400000E-02 last step (eV):    4.3455240E-05
+Device MULLER wall seconds:     3.531411
+ Fermi energy=    -9.903279 bracket width (eV)=   4.3455E-05
+ Number of alpha electrons:     57.0038635
+ Number of beta electrons:     57.0038635
+ Total number of electrons:    114.0077269
+ Pulay kick .............
+ RMSDP=1.48D-03 MaxDP=1.01D-01 DE=-7.36D-03 OVMax= 7.53D-01
+
+ Cycle  21  Pass 1  IDiag  1:
+ Spurious integrated density or basis function:
+ NE=  228 NElCor=    0 El error=1.08D+00 rel=1.14D-03 Tolerance=1.00D-03
+ Shell    15     absolute error=1.68D-06              Tolerance=1.20D-02
+ Shell    15       signed error=1.68D-06              Tolerance=1.00D-01
+ E= -1626.60588173108     Delta-E=       -0.029068409016 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    21
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+Device MULLER iterations:     3 charge evaluations:     7
+Device MULLER charge residual:    2.4222406E-02 charge tolerance:    1.1400000E-01 last step (eV):    4.9678599E-03
+Device MULLER wall seconds:     0.922460
+ Fermi energy=   -10.101202 bracket width (eV)=   4.9679E-03
+ Number of alpha electrons:     57.0121112
+ Number of beta electrons:     57.0121112
+ Total number of electrons:    114.0242224
+ RMSDP=8.02D-05 MaxDP=3.10D-03 DE=-2.91D-02 OVMax= 7.53D-01
+
+ Cycle  22  Pass 1  IDiag  1:
+ Spurious integrated density or basis function:
+ NE=  228 NElCor=    0 El error=1.07D+00 rel=1.13D-03 Tolerance=1.00D-03
+ Shell    87     absolute error=1.68D-06              Tolerance=1.20D-02
+ Shell    87       signed error=1.68D-06              Tolerance=1.00D-01
+ E= -1626.61813942422     Delta-E=       -0.012257693148 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    22
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+Device MULLER iterations:     5 charge evaluations:     9
+Device MULLER charge residual:    4.6040292E-06 charge tolerance:    1.1400000E-03 last step (eV):    4.5434799E-05
+Device MULLER wall seconds:     2.167586
+ Fermi energy=   -10.109684 bracket width (eV)=   4.5435E-05
+ Number of alpha electrons:     57.0000023
+ Number of beta electrons:     57.0000023
+ Total number of electrons:    114.0000046
+ RMSDP=7.92D-05 MaxDP=3.14D-03 DE=-1.23D-02 OVMax= 7.53D-01
+
+ Cycle  23  Pass 1  IDiag  1:
+ Spurious integrated density or basis function:
+ NE=  228 NElCor=    0 El error=1.06D+00 rel=1.12D-03 Tolerance=1.00D-03
+ Shell    87     absolute error=1.68D-06              Tolerance=1.20D-02
+ Shell    87       signed error=1.68D-06              Tolerance=1.00D-01
+ E= -1626.62964977227     Delta-E=       -0.011510348045 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    23
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Warning: MULLER method failed to find root. Using SECANT.
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Warning: SECANT method failed to find root. Using BISEC.
+ Integration of the density matrix has needed    31 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    31 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   255 points
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+ Unsuccessful integration of the density matrix using up to  255 points. Continue at your own risk ...
+Device BISEC iterations:    26 charge evaluations:    65
+Device BISEC charge residual:   -1.5496150E-04 charge tolerance:    1.1400000E-03 last step (eV):    1.0000000E-05
+Device BISEC wall seconds:    12.953946
+ Fermi energy=   -10.098398 bracket width (eV)=   1.0000E-05
+ Number of alpha electrons:     56.9999225
+ Number of beta electrons:     56.9999225
+ Total number of electrons:    113.9998450
+ RMSDP=7.82D-05 MaxDP=3.16D-03 DE=-1.15D-02 OVMax= 7.53D-01
+
+ Cycle  24  Pass 1  IDiag  1:
+ Spurious integrated density or basis function:
+ NE=  228 NElCor=    0 El error=1.06D+00 rel=1.12D-03 Tolerance=1.00D-03
+ Shell    87     absolute error=1.68D-06              Tolerance=1.20D-02
+ Shell    87       signed error=1.68D-06              Tolerance=1.00D-01
+ E= -1626.64067221757     Delta-E=       -0.011022445298 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    24
+ -------------------------------------------------------------------------
+ *******************************
+ *    Initializing Lead No.                      1
+ *******************************
+ 1D lead 1: blocks from primitive cell  1 from the end, NPCSKIP =  0
+Band Fermi lead  1 k points      256 EF (eV)     -10.21943225 charge residual   9.9936E-07 previous-EF charge residual   1.7977+308
+Band Fermi lead  1 k points      512 EF (eV)     -10.21952554 charge residual   2.1102E-06 previous-EF charge residual   4.8680E-05
+Band Fermi lead  1 k points     1024 EF (eV)     -10.21955662 charge residual  -1.5313E-06 previous-EF charge residual   1.3985E-05
+Band Fermi lead  1 k points     2048 EF (eV)     -10.21955570 charge residual   1.8739E-06 previous-EF charge residual   1.4142E-06
+EFermi in bulk electrode   1 =   -10.219556
+Band Fermi wall seconds:     0.039790
+ ALIGN1D: lead 1 shifted by the device E_F  -10.098398 eV instead of its own  -10.219556 eV (difference   0.1212 eV)
+ Lead Hamiltonian shifted by -EFermi =    10.0983984315700     
+Printing bands of Lead 1 to file Lead1Bands.dat
+ *******************************
+ *    Initializing Lead No.                      2
+ *******************************
+ 1D lead 2: blocks from primitive cell  1 from the end, NPCSKIP =  0
+Band Fermi lead  2 k points      256 EF (eV)     -10.21943226 charge residual   9.9584E-07 previous-EF charge residual   1.7977+308
+Band Fermi lead  2 k points      512 EF (eV)     -10.21952555 charge residual   2.1067E-06 previous-EF charge residual   4.8677E-05
+Band Fermi lead  2 k points     1024 EF (eV)     -10.21955663 charge residual  -1.5348E-06 previous-EF charge residual   1.3982E-05
+Band Fermi lead  2 k points     2048 EF (eV)     -10.21955571 charge residual   1.8704E-06 previous-EF charge residual   1.4107E-06
+EFermi in bulk electrode   2 =   -10.219556
+Band Fermi wall seconds:     0.038111
+ ALIGN1D: lead 2 shifted by the device E_F  -10.098398 eV instead of its own  -10.219556 eV (difference   0.1212 eV)
+ Lead Hamiltonian shifted by -EFermi =    10.0983984315700     
+Printing bands of Lead 2 to file Lead2Bands.dat
+ -----------------------
+ Estimated Energy Bounds
+ -----------------------
+ EMin=  -158.609962834726     
+ EMax=   622.171059239483     
+ -----------------------
+  Total DOS Point Check 
+ -----------------------
+ Total Integrated Spectral Weight target:    264.00000
+ Spectral-weight tolerance:   1.1400E-03
+ Spectral-weight window: [   -158.6100,     622.1711] eV
+TotCharge/Gaussian quadrature gives    31    263.99993
+TotCharge/Gaussian quadrature has converged after  63 steps. Error:      0.00000
+TotCharge/Gaussian quadrature gives      263.99993
+ TotCharge wall seconds:     0.769083
+ Spectral weight:   2.63999928E+02 ETA tail estimate:   7.1818E-05 quadrature status:   0
+  Spectral-weight check OK
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+Device MULLER iterations:     5 charge evaluations:     9
+Device MULLER charge residual:   -1.0901302E-06 charge tolerance:    1.1400000E-03 last step (eV):    8.0321396E-05
+Device MULLER wall seconds:     0.872119
+ Fermi energy=   -10.003743 bracket width (eV)=   8.0321E-05
+ Number of alpha electrons:     56.9999995
+ Number of beta electrons:     56.9999995
+ Total number of electrons:    113.9999989
+ RMSDP=6.85D-05 MaxDP=2.78D-03 DE=-1.10D-02 OVMax= 7.53D-01
+
+ Cycle  25  Pass 1  IDiag  1:
+ Spurious integrated density or basis function:
+ NE=  228 NElCor=    0 El error=1.05D+00 rel=1.11D-03 Tolerance=1.00D-03
+ Shell    87     absolute error=1.68D-06              Tolerance=1.20D-02
+ Shell    87       signed error=1.68D-06              Tolerance=1.00D-01
+ E= -1626.65089743796     Delta-E=       -0.010225220390 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    25
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+Device MULLER iterations:     4 charge evaluations:     8
+Device MULLER charge residual:   -5.5962346E-11 charge tolerance:    1.1400000E-03 last step (eV):    2.9307717E-07
+Device MULLER wall seconds:     0.750177
+ Fermi energy=    -9.991834 bracket width (eV)=   2.9308E-07
+ Number of alpha electrons:     57.0000000
+ Number of beta electrons:     57.0000000
+ Total number of electrons:    114.0000000
+ RMSDP=6.78D-05 MaxDP=2.81D-03 DE=-1.02D-02 OVMax= 7.53D-01
+
+ Cycle  26  Pass 1  IDiag  1:
+ Spurious integrated density or basis function:
+ NE=  228 NElCor=    0 El error=1.05D+00 rel=1.10D-03 Tolerance=1.00D-03
+ Shell    87     absolute error=1.68D-06              Tolerance=1.20D-02
+ Shell    87       signed error=1.68D-06              Tolerance=1.00D-01
+ E= -1626.66065215530     Delta-E=       -0.009754717340 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    26
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+Device MULLER iterations:     4 charge evaluations:     8
+Device MULLER charge residual:   -6.7842620E-11 charge tolerance:    1.1400000E-03 last step (eV):    3.2236390E-07
+Device MULLER wall seconds:     0.754900
+ Fermi energy=    -9.979978 bracket width (eV)=   3.2236E-07
+ Number of alpha electrons:     57.0000000
+ Number of beta electrons:     57.0000000
+ Total number of electrons:    114.0000000
+ Pulay kick .............
+ RMSDP=1.85D-03 MaxDP=8.71D-02 DE=-9.75D-03 OVMax= 7.53D-01
+
+ Cycle  27  Pass 1  IDiag  1:
+ Spurious integrated density or basis function:
+ NE=  228 NElCor=    0 El error=1.06D+00 rel=1.12D-03 Tolerance=1.00D-03
+ Shell    87     absolute error=1.68D-06              Tolerance=1.20D-02
+ Shell    87       signed error=1.68D-06              Tolerance=1.00D-01
+ E= -1626.81807157154     Delta-E=       -0.157419416243 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    27
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed    31 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+Device MULLER iterations:     3 charge evaluations:     7
+Device MULLER charge residual:   -6.6403855E-06 charge tolerance:    1.1400000E-01 last step (eV):    1.4424243E-05
+Device MULLER wall seconds:     0.655505
+ Fermi energy=    -9.647157 bracket width (eV)=   1.4424E-05
+ Number of alpha electrons:     56.9999967
+ Number of beta electrons:     56.9999967
+ Total number of electrons:    113.9999934
+ RMSDP=4.46D-05 MaxDP=1.50D-03 DE=-1.57D-01 OVMax= 7.53D-01
+
+ Cycle  28  Pass 1  IDiag  1:
+ Spurious integrated density or basis function:
+ NE=  228 NElCor=    0 El error=1.04D+00 rel=1.10D-03 Tolerance=1.00D-03
+ Shell    87     absolute error=1.68D-06              Tolerance=1.20D-02
+ Shell    87       signed error=1.68D-06              Tolerance=1.00D-01
+ E= -1626.82789038371     Delta-E=       -0.009818812171 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    28
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+Device MULLER iterations:     4 charge evaluations:     8
+Device MULLER charge residual:   -9.7642783E-11 charge tolerance:    1.1400000E-03 last step (eV):    9.4770837E-07
+Device MULLER wall seconds:     1.011863
+ Fermi energy=    -9.612284 bracket width (eV)=   9.4771E-07
+ Number of alpha electrons:     57.0000000
+ Number of beta electrons:     57.0000000
+ Total number of electrons:    114.0000000
+ RMSDP=4.41D-05 MaxDP=1.48D-03 DE=-9.82D-03 OVMax= 7.53D-01
+
+ Cycle  29  Pass 1  IDiag  1:
+ Spurious integrated density or basis function:
+ NE=  228 NElCor=    0 El error=1.03D+00 rel=1.09D-03 Tolerance=1.00D-03
+ Shell    87     absolute error=1.68D-06              Tolerance=1.20D-02
+ Shell    87       signed error=1.68D-06              Tolerance=1.00D-01
+ E= -1626.83743248336     Delta-E=       -0.009542099647 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    29
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+Device MULLER iterations:     4 charge evaluations:     8
+Device MULLER charge residual:   -8.6203045E-11 charge tolerance:    1.1400000E-03 last step (eV):    8.9209080E-07
+Device MULLER wall seconds:     1.002304
+ Fermi energy=    -9.578023 bracket width (eV)=   8.9209E-07
+ Number of alpha electrons:     57.0000000
+ Number of beta electrons:     57.0000000
+ Total number of electrons:    114.0000000
+ RMSDP=4.37D-05 MaxDP=1.45D-03 DE=-9.54D-03 OVMax= 7.53D-01
+
+ Cycle  30  Pass 1  IDiag  1:
+ Spurious integrated density or basis function:
+ NE=  228 NElCor=    0 El error=1.01D+00 rel=1.07D-03 Tolerance=1.00D-03
+ Shell    15     absolute error=1.68D-06              Tolerance=1.20D-02
+ Shell    15       signed error=1.68D-06              Tolerance=1.00D-01
+ E= -1626.84671495221     Delta-E=       -0.009282468847 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    30
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+Device MULLER iterations:     4 charge evaluations:     8
+Device MULLER charge residual:   -6.9320549E-11 charge tolerance:    1.1400000E-03 last step (eV):    7.9655220E-07
+Device MULLER wall seconds:     1.011669
+ Fermi energy=    -9.544355 bracket width (eV)=   7.9655E-07
+ Number of alpha electrons:     57.0000000
+ Number of beta electrons:     57.0000000
+ Total number of electrons:    114.0000000
+ RMSDP=4.32D-05 MaxDP=1.43D-03 DE=-9.28D-03 OVMax= 7.53D-01
+
+ Cycle  31  Pass 1  IDiag  1:
+ Spurious integrated density or basis function:
+ NE=  228 NElCor=    0 El error=1.00D+00 rel=1.06D-03 Tolerance=1.00D-03
+ Shell    87     absolute error=1.68D-06              Tolerance=1.20D-02
+ Shell    87       signed error=1.68D-06              Tolerance=1.00D-01
+ E= -1626.85575360322     Delta-E=       -0.009038651012 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    31
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+Device MULLER iterations:     4 charge evaluations:     8
+Device MULLER charge residual:   -5.5905502E-11 charge tolerance:    1.1400000E-03 last step (eV):    7.0805383E-07
+Device MULLER wall seconds:     1.062138
+ Fermi energy=    -9.511260 bracket width (eV)=   7.0805E-07
+ Number of alpha electrons:     57.0000000
+ Number of beta electrons:     57.0000000
+ Total number of electrons:    114.0000000
+ RMSDP=4.28D-05 MaxDP=1.41D-03 DE=-9.04D-03 OVMax= 7.53D-01
+
+ Cycle  32  Pass 1  IDiag  1:
+ Spurious integrated density or basis function:
+ NE=  228 NElCor=    0 El error=9.88D-01 rel=1.04D-03 Tolerance=1.00D-03
+ Shell    15     absolute error=1.68D-06              Tolerance=1.20D-02
+ Shell    15       signed error=1.68D-06              Tolerance=1.00D-01
+ E= -1626.86456303527     Delta-E=       -0.008809432048 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    32
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+Device MULLER iterations:     4 charge evaluations:     8
+Device MULLER charge residual:   -4.6242121E-11 charge tolerance:    1.1400000E-03 last step (eV):    6.4398677E-07
+Device MULLER wall seconds:     1.126259
+ Fermi energy=    -9.478720 bracket width (eV)=   6.4399E-07
+ Number of alpha electrons:     57.0000000
+ Number of beta electrons:     57.0000000
+ Total number of electrons:    114.0000000
+ Pulay kick .............
+ RMSDP=3.39D-03 MaxDP=1.60D-01 DE=-8.81D-03 OVMax= 7.53D-01
+
+ Cycle  33  Pass 1  IDiag  1:
+ E= -1627.41380977648     Delta-E=       -0.549246741212 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    33
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed    63 points
+Device MULLER iterations:     8 charge evaluations:    12
+Device MULLER charge residual:    6.2961027E-07 charge tolerance:    1.1400000E-01 last step (eV):    7.0068271E-05
+Device MULLER wall seconds:     0.812322
+ Fermi energy=    -7.173211 bracket width (eV)=   7.0068E-05
+ Number of alpha electrons:     57.0000003
+ Number of beta electrons:     57.0000003
+ Total number of electrons:    114.0000006
+ RMSDP=1.32D-05 MaxDP=5.38D-04 DE=-5.49D-01 OVMax= 7.53D-01
+
+ Cycle  34  Pass 1  IDiag  1:
+ E= -1627.41606334422     Delta-E=       -0.002253567745 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    34
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+Device MULLER iterations:     3 charge evaluations:     7
+Device MULLER charge residual:    1.4773420E-08 charge tolerance:    1.1400000E-03 last step (eV):    7.1044481E-05
+Device MULLER wall seconds:     0.993802
+ Fermi energy=    -7.164928 bracket width (eV)=   7.1044E-05
+ Number of alpha electrons:     57.0000000
+ Number of beta electrons:     57.0000000
+ Total number of electrons:    114.0000000
+ RMSDP=1.29D-05 MaxDP=5.39D-04 DE=-2.25D-03 OVMax= 7.53D-01
+
+ Cycle  35  Pass 1  IDiag  1:
+ E= -1627.41821104543     Delta-E=       -0.002147701211 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    35
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+Device MULLER iterations:     3 charge evaluations:     7
+Device MULLER charge residual:    9.9257136E-09 charge tolerance:    1.1400000E-03 last step (eV):    6.2979990E-05
+Device MULLER wall seconds:     1.005618
+ Fermi energy=    -7.157028 bracket width (eV)=   6.2980E-05
+ Number of alpha electrons:     57.0000000
+ Number of beta electrons:     57.0000000
+ Total number of electrons:    114.0000000
+ RMSDP=1.26D-05 MaxDP=5.39D-04 DE=-2.15D-03 OVMax= 7.53D-01
+
+ Cycle  36  Pass 1  IDiag  1:
+ E= -1627.42026074872     Delta-E=       -0.002049703289 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    36
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+Device MULLER iterations:     3 charge evaluations:     7
+Device MULLER charge residual:    6.6536501E-09 charge tolerance:    1.1400000E-03 last step (eV):    5.5989024E-05
+Device MULLER wall seconds:     1.011351
+ Fermi energy=    -7.149486 bracket width (eV)=   5.5989E-05
+ Number of alpha electrons:     57.0000000
+ Number of beta electrons:     57.0000000
+ Total number of electrons:    114.0000000
+ RMSDP=1.23D-05 MaxDP=5.38D-04 DE=-2.05D-03 OVMax= 7.53D-01
+
+ Cycle  37  Pass 1  IDiag  1:
+ E= -1627.42221970747     Delta-E=       -0.001958958749 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    37
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+Device MULLER iterations:     3 charge evaluations:     7
+Device MULLER charge residual:    4.4474007E-09 charge tolerance:    1.1400000E-03 last step (eV):    4.9928328E-05
+Device MULLER wall seconds:     1.008561
+ Fermi energy=    -7.142280 bracket width (eV)=   4.9928E-05
+ Number of alpha electrons:     57.0000000
+ Number of beta electrons:     57.0000000
+ Total number of electrons:    114.0000000
+ RMSDP=1.21D-05 MaxDP=5.36D-04 DE=-1.96D-03 OVMax= 7.53D-01
+
+ Cycle  38  Pass 1  IDiag  1:
+ E= -1627.42409461390     Delta-E=       -0.001874906431 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    38
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+Device MULLER iterations:     3 charge evaluations:     7
+Device MULLER charge residual:    2.9582878E-09 charge tolerance:    1.1400000E-03 last step (eV):    4.4669272E-05
+Device MULLER wall seconds:     1.008605
+ Fermi energy=    -7.135386 bracket width (eV)=   4.4669E-05
+ Number of alpha electrons:     57.0000000
+ Number of beta electrons:     57.0000000
+ Total number of electrons:    114.0000000
+ Pulay kick .............
+ RMSDP=8.80D-04 MaxDP=4.48D-02 DE=-1.87D-03 OVMax= 7.53D-01
+
+ Cycle  39  Pass 1  IDiag  1:
+ E= -1627.51736087431     Delta-E=       -0.093266260405 Rises=F Damp=F
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                    39
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   255 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+Device MULLER iterations:     5 charge evaluations:     9
+Device MULLER charge residual:    1.5833635E-08 charge tolerance:    1.1400000E-02 last step (eV):    8.4714071E-05
+Device MULLER wall seconds:     1.202470
+ Fermi energy=    -6.792805 bracket width (eV)=   8.4714E-05
+ Number of alpha electrons:     57.0000000
+ Number of beta electrons:     57.0000000
+ Total number of electrons:    114.0000000
+ RMSDP=2.09D-06 MaxDP=9.03D-05 DE=-9.33D-02 OVMax= 7.53D-01
+
+ Density matrix is not changing but DIIS error= 4.49D-02 CofLast= 1.30D-01.
+ SCF Done:  E(RS-VWN) =  -1627.51736087     A.U. after   39 cycles
+            NFock= 39  Conv=0.21D-05     -V/T= 4.1627
+ KE= 5.146015968251D+02 PE=-6.583796665122D+03 EE= 2.834547358488D+03
+ -------------------------------------------------------------------------
+ Computing the density matrix at cycle:                  1000
+ -------------------------------------------------------------------------
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+Device MULLER iterations:     2 charge evaluations:     6
+Device MULLER charge residual:   -1.8047785E-12 charge tolerance:    1.1400000E-02 last step (eV):    3.4257129E-09
+Device MULLER wall seconds:     0.703958
+ Fermi energy=    -6.792805 bracket width (eV)=   3.4257E-09
+ Number of alpha electrons:     57.0000000
+ Number of beta electrons:     57.0000000
+ Total number of electrons:    114.0000000
+ 
+ ****************************************** 
+ *                                        * 
+ *        ANT.G09 final analysis          * 
+ *                                        * 
+ ****************************************** 
+ 
+ -------------------------------------
+ ---  Self-consistent Hamiltonian  ---
+ -------------------------------------
+ ---------
+ Left lead
+ ---------
+ Atom:   1  -15.879155
+ Atom:   2  -16.058170
+ Atom:   3  -16.016046
+ Atom:   4  -16.018875
+ Atom:   5  -15.999056
+ Atom:   6  -15.997086
+ ----------
+ Right lead
+ ----------
+ Atom:   7  -15.997086
+ Atom:   8  -15.999056
+ Atom:   9  -16.018875
+ Atom:  10  -16.016046
+ Atom:  11  -16.058170
+ Atom:  12  -15.879156
+ ANT OpenMP maximum threads:      8
+ 
+ --------------------------------
+ --- Calculating Transmission ---
+ ---  (and DOS if required)   ---
+ --------------------------------
+ 
+ *******************************
+ *    Initializing Lead No.                      1
+ *******************************
+ 1D lead 1: blocks from primitive cell  1 from the end, NPCSKIP =  0
+Band Fermi lead  1 k points      256 EF (eV)      -7.03338072 charge residual  -3.5992E-05 previous-EF charge residual   1.7977+308
+Band Fermi lead  1 k points      512 EF (eV)      -7.03346769 charge residual  -3.0353E-05 previous-EF charge residual   2.0435E-05
+EFermi in bulk electrode   1 =    -7.033468
+Band Fermi wall seconds:     0.010384
+ ALIGN1D: lead 1 shifted by the device E_F   -6.792805 eV instead of its own   -7.033468 eV (difference   0.2407 eV)
+ Lead Hamiltonian shifted by -EFermi =    6.79280485336813     
+Printing bands of Lead 1 to file Lead1Bands.dat
+ *******************************
+ *    Initializing Lead No.                      2
+ *******************************
+ 1D lead 2: blocks from primitive cell  1 from the end, NPCSKIP =  0
+Band Fermi lead  2 k points      256 EF (eV)      -7.03338069 charge residual  -3.5960E-05 previous-EF charge residual   1.7977+308
+Band Fermi lead  2 k points      512 EF (eV)      -7.03346766 charge residual  -3.0322E-05 previous-EF charge residual   2.0467E-05
+EFermi in bulk electrode   2 =    -7.033468
+Band Fermi wall seconds:     0.010286
+ ALIGN1D: lead 2 shifted by the device E_F   -6.792805 eV instead of its own   -7.033468 eV (difference   0.2407 eV)
+ Lead Hamiltonian shifted by -EFermi =    6.79280485336813     
+Printing bands of Lead 2 to file Lead2Bands.dat
+ ------------------------
+ Integrating density matrix to find device Fermi energy
+ ------------------------
+ Integration of the density matrix has needed    63 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+ Integration of the density matrix has needed   127 points
+Device MULLER iterations:     3 charge evaluations:     7
+Device MULLER charge residual:    2.1884716E-12 charge tolerance:    1.1400000E-02 last step (eV):    6.2813551E-07
+Device MULLER wall seconds:     0.902663
+ Fermi energy=    -6.791676 bracket width (eV)=   6.2814E-07
+ Number of alpha electrons:     57.0000000
+ Number of beta electrons:     57.0000000
+ Total number of electrons:    114.0000000
+ ANT transport analysis wall seconds:      22.0360
+ -------------------------------------
+ ---  Mulliken population analysis ---
+ -------------------------------------
+ ----------------------
+ Charges in electrode 1
+ ----------------------
+ Atom:   1  El.dens: 19.0367
+ Atom:   2  El.dens: 19.0412
+ Atom:   3  El.dens: 18.9733
+ Atom:   4  El.dens: 19.0112
+ Atom:   5  El.dens: 19.0029
+ Atom:   6  El.dens: 18.9859
+ ---------------------------------------------------------
+ Total num. of electrons in electrode 1:   114.051067471544     
+ ---------------------------------------------------------
+ ----------------------------------------------------
+ Total num. of electrons in molecule:  0.000000000000000E+000
+ ----------------------------------------------------
+ ----------------------
+ Charges in electrode 2
+ ----------------------
+ Atom:   7  El.dens: 18.9859
+ Atom:   8  El.dens: 19.0029
+ Atom:   9  El.dens: 19.0112
+ Atom:  10  El.dens: 18.9733
+ Atom:  11  El.dens: 19.0412
+ Atom:  12  El.dens: 19.0367
+ ---------------------------------------------------------
+ Total num. of electrons in electrode 2:   114.051067528688     
+ ---------------------------------------------------------
+  ----------------- End of ANT.G09 ------------------- 
+ Leave Link  502 at Tue Dec  8 19:07:06 2026, MaxMem=   268435456 cpu:      1254.3
+ (Enter /home/palacios/Gaussian/Gaussian09/Rev.D01/intel/g09/l601.exe)
+ Copying SCF densities to generalized density rwf, IOpCl= 0 IROHF=0.
+
+ **********************************************************************
+
+            Population analysis using the SCF density.
+
+ **********************************************************************
+
+ Alpha  occ. eigenvalues --   -4.08184  -4.08178  -4.06949  -4.06949  -3.98690
+ Alpha  occ. eigenvalues --   -3.98689  -3.98146  -3.98146  -3.96887  -3.96887
+ Alpha  occ. eigenvalues --   -3.96420  -3.96420  -2.25818  -2.25676  -2.24606
+ Alpha  occ. eigenvalues --   -2.24606  -2.24595  -2.24595  -2.24496  -2.24496
+ Alpha  occ. eigenvalues --   -2.23813  -2.23813  -2.23813  -2.23813  -2.16539
+ Alpha  occ. eigenvalues --   -2.16539  -2.16009  -2.16009  -2.15626  -2.15626
+ Alpha  occ. eigenvalues --   -2.15626  -2.15626  -2.15045  -2.15045  -2.15045
+ Alpha  occ. eigenvalues --   -2.15045  -2.14649  -2.14649  -2.14261  -2.14261
+ Alpha  occ. eigenvalues --   -2.13743  -2.13743  -2.13743  -2.13743  -2.13231
+ Alpha  occ. eigenvalues --   -2.13231  -2.13231  -2.13231  -0.38864  -0.35730
+ Alpha  occ. eigenvalues --   -0.35694  -0.35256  -0.35256  -0.34069  -0.33826
+ Alpha  occ. eigenvalues --   -0.33826  -0.33826  -0.33826  -0.33310  -0.33309
+ Alpha  occ. eigenvalues --   -0.33217  -0.33217  -0.33217  -0.33217  -0.33011
+ Alpha  occ. eigenvalues --   -0.33011  -0.32909  -0.32909  -0.31551  -0.31538
+ Alpha  occ. eigenvalues --   -0.31161  -0.30579  -0.29938  -0.28560  -0.27296
+ Alpha  occ. eigenvalues --   -0.27109  -0.27109  -0.27102  -0.27102  -0.26502
+ Alpha  occ. eigenvalues --   -0.26502  -0.26421  -0.26421  -0.25906  -0.25683
+ Alpha  occ. eigenvalues --   -0.25683  -0.25682  -0.25682  -0.25311  -0.25036
+ Alpha  occ. eigenvalues --   -0.25036  -0.25035  -0.25035  -0.24837  -0.24684
+ Alpha  occ. eigenvalues --   -0.24684  -0.24659  -0.24659  -0.24044  -0.23759
+ Alpha  occ. eigenvalues --   -0.23626  -0.23626  -0.23625  -0.23625  -0.23402
+ Alpha  occ. eigenvalues --   -0.23147  -0.22941  -0.22941  -0.22940  -0.22940
+ Alpha  occ. eigenvalues --   -0.22568  -0.22568  -0.22556  -0.22556
+ Alpha virt. eigenvalues --   -0.22407  -0.21999  -0.20873  -0.18797  -0.15431
+ Alpha virt. eigenvalues --   -0.12742  -0.09324  -0.09324  -0.08340  -0.08340
+ Alpha virt. eigenvalues --   -0.08332  -0.08332  -0.08270  -0.06128  -0.06128
+ Alpha virt. eigenvalues --   -0.05755  -0.04809  -0.04809  -0.04014  -0.04014
+ Alpha virt. eigenvalues --   -0.02718  -0.02597  -0.02597  -0.01246  -0.01246
+ Alpha virt. eigenvalues --   -0.00108   0.00687   0.00687   0.00946   0.01745
+ Alpha virt. eigenvalues --    0.02068   0.02068   0.02329   0.02818   0.03984
+ Alpha virt. eigenvalues --    0.04202   0.04932   0.04932   0.05429   0.05879
+ Alpha virt. eigenvalues --    0.05882   0.05882   0.07087   0.07087   0.07192
+ Alpha virt. eigenvalues --    0.07192   0.07195   0.07195   0.08738   0.08915
+ Alpha virt. eigenvalues --    0.09303   0.09303   0.10056   0.10056   0.10640
+ Alpha virt. eigenvalues --    0.10732   0.10732   0.11777   0.11931   0.11931
+ Alpha virt. eigenvalues --    0.13214   0.13214   0.13665   0.14796   0.14796
+ Alpha virt. eigenvalues --    0.15354   0.16038   0.16038   0.16382   0.18079
+ Alpha virt. eigenvalues --    0.18079   0.19962   0.19962   0.20307   0.24944
+ Alpha virt. eigenvalues --    0.24944   0.25154   0.26512   0.26512   0.26513
+ Alpha virt. eigenvalues --    0.26513   0.26834   0.26834   0.28825   0.28825
+ Alpha virt. eigenvalues --    0.29380   0.29380   0.29588   0.29689   0.29689
+ Alpha virt. eigenvalues --    0.30451   0.30451   0.31133   0.31133   0.32841
+ Alpha virt. eigenvalues --    0.32841   0.33426   0.33426   0.34095   0.34095
+ Alpha virt. eigenvalues --    0.35189   0.35801   0.35801   0.36649   0.36649
+ Alpha virt. eigenvalues --    0.37582   0.37583   0.38376   0.38868   0.38868
+ Alpha virt. eigenvalues --    0.39147   0.41083   0.41083   0.41381   0.41382
+ Alpha virt. eigenvalues --    0.42803   0.42803   0.45379   0.47146   0.47146
+ Alpha virt. eigenvalues --    0.47597   0.52852   0.52852   0.53016   0.53035
+ Alpha virt. eigenvalues --    0.55160   0.56654   0.57901   0.58286   0.58286
+ Alpha virt. eigenvalues --    0.60489   0.62425   0.66114   0.66114   0.66543
+ Alpha virt. eigenvalues --    0.66846   0.69779   0.69779   3.11071   4.16914
+ Alpha virt. eigenvalues --    4.46118   4.95587   5.52356   6.22414   6.95873
+ Alpha virt. eigenvalues --    7.64106   8.22916   8.37016   8.82593   8.86939
+          Condensed to atoms (all electrons):
+               1          2          3          4          5          6
+     1  Au  19.164806   0.047418  -0.110298  -0.010385  -0.000558  -0.000015
+     2  Au   0.047418  19.082303  -0.001143  -0.110040  -0.013289  -0.000913
+     3  Au  -0.110298  -0.001143  19.166747   0.051871  -0.106954  -0.013927
+     4  Au  -0.010385  -0.110040   0.051871  19.156168   0.055085  -0.117605
+     5  Au  -0.000558  -0.013289  -0.106954   0.055085  19.152965   0.046285
+     6  Au  -0.000015  -0.000913  -0.013927  -0.117605   0.046285  19.168656
+     7  Au  -0.000000  -0.000022  -0.000938  -0.015301  -0.121597   0.043278
+     8  Au  -0.000000  -0.000000  -0.000023  -0.000985  -0.015499  -0.121597
+     9  Au  -0.000000  -0.000000  -0.000000  -0.000024  -0.000985  -0.015301
+    10  Au  -0.000000  -0.000000  -0.000000  -0.000000  -0.000023  -0.000938
+    11  Au   0.000000  -0.000000  -0.000000  -0.000000  -0.000000  -0.000022
+    12  Au   0.000000   0.000000  -0.000000  -0.000000  -0.000000  -0.000000
+               7          8          9         10         11         12
+     1  Au  -0.000000  -0.000000  -0.000000  -0.000000   0.000000   0.000000
+     2  Au  -0.000022  -0.000000  -0.000000  -0.000000  -0.000000   0.000000
+     3  Au  -0.000938  -0.000023  -0.000000  -0.000000  -0.000000  -0.000000
+     4  Au  -0.015301  -0.000985  -0.000024  -0.000000  -0.000000  -0.000000
+     5  Au  -0.121597  -0.015499  -0.000985  -0.000023  -0.000000  -0.000000
+     6  Au   0.043278  -0.121597  -0.015301  -0.000938  -0.000022  -0.000000
+     7  Au  19.168656   0.046285  -0.117605  -0.013927  -0.000913  -0.000015
+     8  Au   0.046285  19.152965   0.055085  -0.106954  -0.013289  -0.000558
+     9  Au  -0.117605   0.055085  19.156168   0.051871  -0.110040  -0.010385
+    10  Au  -0.013927  -0.106954   0.051871  19.166747  -0.001143  -0.110298
+    11  Au  -0.000913  -0.013289  -0.110040  -0.001143  19.082303   0.047418
+    12  Au  -0.000015  -0.000558  -0.010385  -0.110298   0.047418  19.164806
+ Mulliken charges:
+               1
+     1  Au  -0.090968
+     2  Au  -0.004314
+     3  Au   0.014665
+     4  Au  -0.008784
+     5  Au   0.004569
+     6  Au   0.012098
+     7  Au   0.012098
+     8  Au   0.004569
+     9  Au  -0.008784
+    10  Au   0.014665
+    11  Au  -0.004314
+    12  Au  -0.090968
+ Sum of Mulliken charges =  -0.14547
+ Mulliken charges with hydrogens summed into heavy atoms:
+               1
+     1  Au  -0.090968
+     2  Au  -0.004314
+     3  Au   0.014665
+     4  Au  -0.008784
+     5  Au   0.004569
+     6  Au   0.012098
+     7  Au   0.012098
+     8  Au   0.004569
+     9  Au  -0.008784
+    10  Au   0.014665
+    11  Au  -0.004314
+    12  Au  -0.090968
+ Electronic spatial extent (au):  <R**2>=         309664.6849
+ Charge=             -0.1455 electrons
+ Dipole moment (field-independent basis, Debye):
+    X=             -0.0000    Y=             -0.0000    Z=            -11.5288  Tot=             11.5288
+ Quadrupole moment (field-independent basis, Debye-Ang):
+   XX=           -286.7525   YY=           -286.7525   ZZ=           -334.0260
+   XY=             -0.0000   XZ=              0.0000   YZ=             -0.0000
+ Traceless Quadrupole moment (field-independent basis, Debye-Ang):
+   XX=             15.7578   YY=             15.7578   ZZ=            -31.5157
+   XY=             -0.0000   XZ=              0.0000   YZ=             -0.0000
+ Octapole moment (field-independent basis, Debye-Ang**2):
+  XXX=             -0.0000  YYY=             -0.0000  ZZZ=         -10256.8783  XYY=             -0.0000
+  XXY=             -0.0000  XXZ=          -4731.4158  XZZ=              0.0000  YZZ=             -0.0000
+  YYZ=          -4731.4158  XYZ=             -0.0000
+ Hexadecapole moment (field-independent basis, Debye-Ang**3):
+ XXXX=           -377.8358 YYYY=           -377.8358 ZZZZ=        -387188.7263 XXXY=             -0.0000
+ XXXZ=              0.0000 YYYX=             -0.0000 YYYZ=             -0.0000 ZZZX=              0.0007
+ ZZZY=             -0.0013 XXYY=           -125.9459 XXZZ=        -109115.1494 YYZZ=        -109115.1494
+ XXYZ=             -0.0000 YYXZ=              0.0000 ZZXY=             -0.0000
+ N-N= 1.607130348935D+03 E-N=-6.583824794095D+03  KE= 5.146015968251D+02
+ No NMR shielding tensors so no spin-rotation constants.
+ Leave Link  601 at Tue Dec  8 19:07:06 2026, MaxMem=   268435456 cpu:         0.2
+ (Enter /home/palacios/Gaussian/Gaussian09/Rev.D01/intel/g09/l9999.exe)
+ 1\1\GINC-LIAN\SP\RSVWN\LANL2DZ\Au12\PALACIOS\08-Dec-2026\0\\#p lsda/la
+ nl2dz nosymm guess=read pop=min scf=(conver=5,maxcycle=200,nodamp)\\Au
+ 12-chain\\0,1\Au,0,0.,0.,0.\Au,0,0.,0.,3.\Au,0,0.,0.,6.\Au,0,0.,0.,9.\
+ Au,0,0.,0.,12.\Au,0,0.,0.,15.\Au,0,0.,0.,18.\Au,0,0.,0.,21.\Au,0,0.,0.
+ ,24.\Au,0,0.,0.,27.\Au,0,0.,0.,30.\Au,0,0.,0.,33.\\Version=ES64L-G09Re
+ vD.01\HF=-1627.5173609\RMSD=2.094e-06\Dipole=0.,0.,-4.5357614\Quadrupo
+ le=11.7155596,11.7155596,-23.4311193,0.,0.0000005,-0.0000011\PG=D*H [C
+ *(Au1Au1Au1Au1Au1Au1.Au1Au1Au1Au1Au1Au1)]\\@
+
+
+ EXPERIMENTALISTS THINK SILICON IS REALLY FUN TO USE
+     ITS PLACE IN NOVEL COMPOUNDS IS CERTAIN TO AMUSE
+ THEY SIT ALL DAY IN LABORATORIES MAKING ALL THIS SLUDGE
+     "LOADED WITH THE SILICON THEY SAY", TO ME IT LOOKS LIKE FUDGE.
+ FOR HAPPY THOUGH THEY BE WITH CRUD, I'D LIKE TO KNOW A LITTLE
+      ABOUT THE PI BONDS ON THE EDGE AND SIGMAS IN THE MIDDLE.
+
+ SO LETS DERIVE A WAVEFUNCTION.....6-31G*
+     USE AN OPTIMAL GEOMETRY AND SEE WHERE ELECTRONS ARE.
+ BUT WHAT OF CORRELATION?  ASKS THE WIRY LITTLE SKEPTIC.
+     WE'LL THROW IN PERTURBATION AS AN ELECTRON ANTISEPTIC.
+ AND WHEN THE PROGRAM GIVES US ANSWERS IN THEM WE CAN TRUST
+     SINCE NOBODY CAN MAKE THE STUFF, WE HAVE NO CHOICE, WE MUST.
+
+ SO THEORY GUYS HAVE GOT IT MADE, IN ROOMS FREE OF POLLUTION.
+     INSTEAD OF PROBLEMS WITH THE REFLUX, THEY HAVE ONLY SOLUTIONS.
+ AND WHEN THE FEDS ANNOUNCE THE LIST OF CARCINOGENIC TERRORS,
+     THE THEORISTS SIT SAFELY AT THEIR TERMINALS FIXING ERRORS.
+ IN OTHER WORDS, EXPERIMENTALISTS WILL LIKELY DIE OF CANCER
+     FROM WORKING HARD YET FRUITLESSLY...TILL THEORY GIVES THE ANSWER.
+          -- THOMAS A. HOLME, 1983
+ Job cpu time:       0 days  0 hours 20 minutes 55.5 seconds.
+ File lengths (MBytes):  RWF=     38 Int=      0 D2E=      0 Chk=      4 Scr=      1
+ Normal termination of Gaussian 09 at Tue Dec  8 19:07:06 2026.

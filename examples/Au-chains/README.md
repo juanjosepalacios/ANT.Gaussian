@@ -22,6 +22,8 @@ README. The files keep the name of the system.
   - [spd-1DLEAD/](Au9-chain/spd-1DLEAD/README.md)
 - [Au10-chain/](Au10-chain/README.md): 10 atoms
   - [LANL2DZ-1DLEAD/](Au10-chain/LANL2DZ-1DLEAD/README.md)
+- [Au12-chain/](Au12-chain/README.md): 12 atoms
+  - [LANL2DZ-1DLEAD-ALIGN1D/](Au12-chain/LANL2DZ-1DLEAD-ALIGN1D/README.md)
 
 The `.gjf` files substitute links from `../../../../bin`; change this and `%NProcShared` to your
 installation. ANT takes the job name from the title line of the `.gjf`, which matches the file
@@ -40,6 +42,18 @@ Au8-chain, 16 November 2026: the minimal spd basis, LANL2DZ and one s orbital pe
 | [Au8-chain/s-1DLEAD-NATPC2-NPC1](Au8-chain/s-1DLEAD-NATPC2-NPC1/README.md) | -2.9269 | 0.143 |
 
 A 2-atom lead unit (`NATPC = 2`) opens a gap at E_F in a one-orbital chain; use a 1-atom unit.
+
+## Au12-chain with LANL2DZ
+
+Au12-chain, 8 December 2026, at commit 4e08e66 with the Intel oneAPI build:
+
+| System / variation | E_F (eV) | T(E_F) (e^2/h) |
+|---|---|---|
+| [Au12-chain/LANL2DZ-1DLEAD-ALIGN1D](Au12-chain/LANL2DZ-1DLEAD-ALIGN1D/README.md) | -6.7917 | 1.993 |
+
+These settings came out best in a scan of the 1D lead keywords on this chain: T stays within 0.04
+of 2 e^2/h from E_F to E_F + 2 eV. With LANL2DZ only `NATPC = 1`, `NPC = 3` gives a usable lead, and
+on 12 atoms `NPCSKIP` and `DROPSKIP` make the plateau worse. The variation's README has the details.
 
 ## Stored outputs
 
