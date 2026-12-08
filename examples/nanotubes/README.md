@@ -14,6 +14,10 @@ README. The files keep the name of the system.
     coupled over 2 cells
   - [sp-1DLEAD-NATPC24-NPC1/](CNT33-10cells/sp-1DLEAD-NATPC24-NPC1/README.md): 2-cell lead unit
     coupled to the next unit only
+  - [sp-1DLEAD-NATPC12-NPC2-NPCSKIP1/](CNT33-10cells/sp-1DLEAD-NATPC12-NPC2-NPCSKIP1/README.md):
+    1-cell lead unit coupled over 2 cells, lead blocks read one cell in from each end
+  - [sp-1DLEAD-NATPC12-NPC2-NPCSKIP1-DROPSKIP/](CNT33-10cells/sp-1DLEAD-NATPC12-NPC2-NPCSKIP1-DROPSKIP/README.md):
+    the same, with the end cells left out of the transmission
 
 The `.gjf` files substitute links from `../../../../bin`; change this and `%NProcShared` to your
 installation. ANT takes the job name from the title line of the `.gjf`, which matches the file
@@ -40,6 +44,11 @@ ANT.Gaussian 3.3.3, Gaussian 09 D.01 (Intel ifx build with `-fp-speculation=safe
 | [6 cells, `NPC = 2`](CNT33-6cells/sp-1DLEAD-NATPC12-NPC2/README.md) | -8.712 / -8.733 | -8.840 | -0.12 eV | 3.93 | 38 | 31 min |
 | [10 cells, `NPC = 2`](CNT33-10cells/sp-1DLEAD-NATPC12-NPC2/README.md) | -9.884 / -9.884 | -9.403 | +0.48 eV | 3.35 | 32 | 44 min |
 | [10 cells, `NATPC = 24`, `NPC = 1`](CNT33-10cells/sp-1DLEAD-NATPC24-NPC1/README.md) | -9.489 / -9.491 | -9.199 | +0.29 eV | 0.74 | 37 | 38 min |
+| [10 cells, `NPC = 2`, `NPCSKIP = 1`](CNT33-10cells/sp-1DLEAD-NATPC12-NPC2-NPCSKIP1/README.md) (*) | -9.185 / -9.185 | -9.051 | +0.13 eV | 3.01 | 4 (restart) | 6 min |
+| [10 cells, `NPC = 2`, `NPCSKIP = 1`, `DROPSKIP`](CNT33-10cells/sp-1DLEAD-NATPC12-NPC2-NPCSKIP1-DROPSKIP/README.md) (*) | -9.285 / -9.285 | -9.107 | +0.18 eV | 3.89 | 37 | 29 min |
+
+(*) NVIDIA HPC SDK build, 8 December 2026; the run without `DROPSKIP` restarted from the density of
+the one with it.
 
 The 12-atom leads have the two pi bands of an armchair tube crossing at E_F near k = 0.55 pi/a, so at most
 4 e^2/h at E_F. Only the 6-cell `NPC = 2` run reaches it, with a clean staircase that follows the
@@ -54,8 +63,10 @@ cells the device (cells 3-8) is no longer part of the lead blocks, and the misma
 
 The likely cause of the mismatch is H_0: the end cells carry a Mulliken charge of +0.6 e (0.00 to
 +0.03 e in the middle cells), so the lead's on-site energies are shifted relative to the device.
-Hydrogen-terminated or longer buffered ends, or reading the lead blocks from cells further in,
-should be tried before drawing conclusions about `NPC`.
+Reading the lead blocks one cell further in (`NPCSKIP = 1`) brings the device Fermi level to
+within 0.2 eV of the leads'. The end cells still carry +0.6 e and keep the transmission through
+the whole tube ragged; leaving them out of the transmission as well (`DROPSKIP`) gives flat steps
+at 4 and 2 e^2/h, with T(E_F) = 3.89 (see [CNT33-10cells](CNT33-10cells/README.md)).
 
 A 2-cell lead unit (`NATPC = 24`, `NPC = 1`) on the 10-cell tube does not help: H_0 then holds the
 end cell and its neighbour, which are not equal, so the extracted lead is not periodic with the
