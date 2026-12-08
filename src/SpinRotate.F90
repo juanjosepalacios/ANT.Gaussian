@@ -1,6 +1,6 @@
 !***************************************
 !*                                     *
-!*  ANT.G-2.5.2  - SpinRotate.F90      *
+!*  ANT.G-3.0.0  - SpinRotate.F90      *
 !*                                     *
 !*  Calculation of Spin rotations      *
 !*                                     *

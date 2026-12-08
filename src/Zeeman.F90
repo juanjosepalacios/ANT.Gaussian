@@ -1,6 +1,6 @@
 !***************************************
 !*                                     *
-!*  ANT.G-2.6.2  - Zeeman.f90          *
+!*  ANT.G-3.0.0  - Zeeman.f90          *
 !*                                     *
 !*  Calculation of Zeeman energy       *
 !*                                     *
