@@ -1,6 +1,53 @@
 # Changelog
 
-## Unreleased
+## 3.4.0 - 2026-12-08
+
+- New keyword `NPCSKIP` (default 0): the on-site and hopping blocks of the 1D
+  leads are read from the repeated unit `NPCSKIP` units in from each end of
+  the cluster, away from the surface of the cluster. For the Ag12 and Ag18
+  chains with `NPCSKIP = 1` the lead Fermi level lands within 5-6 meV of the
+  device one, against 48-70 meV with the outermost units. The cluster needs
+  `NPCSKIP + NPC + 1` repeated units at each end.
+
+- The 1D lead band filling interpolates each band linearly between
+  neighbouring k points and averages the ETA-broadened occupation exactly
+  over each segment. Sampling the occupation only at the k points made the
+  electron count a staircase for small ETA, so the k-mesh check failed at
+  random; the search now converges at 512-1024 k points instead of up to
+  65536.
+
+- New keyword `DROPSKIP` (transmission only): the `NPCSKIP` units skipped at
+  each 1D-lead end are left out of the transmission, and the 1D lead
+  self-energies are attached to the units the leads were read from. The SCF
+  and the density matrix are unchanged.
+
+- `TYPE1` and `TYPE2` can combine `BETHE` and `1DLEAD`, one on each side, for
+  instance a tip on a Bethe lattice and a chain on a periodic lead. The 1D
+  lead is rebuilt from the Hamiltonian as in the 1D-1D case, the Bethe
+  lattice is built once, and `DROPSKIP` drops only the 1D-lead end.
+  `NATOMEL` no longer needs a value on a `1DLEAD` side.
+
+- New keyword `ALIGN1D`: the 1D leads are shifted by the device Fermi level
+  (that of the previous cycle during the SCF, the converged one for the
+  transmission) instead of their own band-filling Fermi level, so lead and
+  device keep the same energy reference. For an Au pyramid with an Au chain
+  lead, T from -0.6 to +1 eV spans 1.36-1.94 with neither keyword, 1.66-1.86
+  with `NPCSKIP = 2` and `DROPSKIP`, and 1.70-1.86 with `ALIGN1D` as well; for
+  a 12-atom Au chain with LANL2DZ, `ALIGN1D` with `ETA = 1.0D-4` and `NIP = 7`
+  keeps T within 0.04 of 2 e^2/h from E_F to E_F + 2 eV.
+
+- Warnings when `NPCSKIP`, `DROPSKIP` or `ALIGN1D` is set without any 1D lead.
+
+- A STOP inside an OpenMP parallel region (for example after a 1D Dyson
+  failure in the transmission loop) hung the program at full CPU. The new
+  `AntStop` flushes the open units and exits with status 1 inside a
+  parallel region, and does a plain STOP otherwise.
+
+- New examples: the (3,3) carbon nanotube with 1D leads
+  (`examples/nanotubes`, including 10-cell runs with `NPCSKIP = 1` with and
+  without `DROPSKIP`), and the Au12 chain with LANL2DZ, `ALIGN1D`,
+  `ETA = 1.0D-4` and `NIP = 7` (`examples/Au-chains/Au12-chain`). The Ag
+  chain examples are rerun with `ETA = 0.001`.
 
 - `doc/website/start.html` opens the bundled ANT website at the
   ANT.Gaussian09 documentation. `tools/sync-website.sh [ref]` refreshes
