@@ -2,8 +2,8 @@
  Input=Ag12-chain.qc.gjf
  Output=Ag12-chain.qc.log
  Initial command:
- /home/palacios/Gaussian/Gaussian09/Rev.D01/nvidia/g09/l1.exe "/home/palacios/scratch/Gau-1479220.inp" -scrdir="/home/palacios/scratch/"
- Entering Link 1 = /home/palacios/Gaussian/Gaussian09/Rev.D01/nvidia/g09/l1.exe PID=   1479221.
+ /home/palacios/Gaussian/Gaussian09/Rev.D01/nvidia/g09/l1.exe "/home/palacios/scratch/Gau-474734.inp" -scrdir="/home/palacios/scratch/"
+ Entering Link 1 = /home/palacios/Gaussian/Gaussian09/Rev.D01/nvidia/g09/l1.exe PID=    474735.
   
  Copyright (c) 1988,1990,1992,1993,1995,1998,2003,2009,2013,
             Gaussian, Inc.  All Rights Reserved.
@@ -76,7 +76,7 @@
  
  ******************************************
  Gaussian 09:  AM64L-G09RevD.01 24-Apr-2013
-                14-Nov-2026 
+                 8-Dec-2026 
  ******************************************
  %mem=1000MB
  %chk=Ag12-chain.chk
@@ -92,7 +92,7 @@
  5/5=2,6=3,7=512,8=3,38=5/8;
  6/7=2,8=2,9=2,10=2,28=1/1;
  99/5=1,9=1/99;
- Leave Link    1 at Sat Nov 14 21:28:51 2026, MaxMem=   131072000 cpu:         0.0
+ Leave Link    1 at Tue Dec  8 11:23:12 2026, MaxMem=   131072000 cpu:         0.0
  (Enter /home/palacios/Gaussian/Gaussian09/Rev.D01/nvidia/g09/l101.exe)
  ----------
  Ag12-chain
@@ -135,7 +135,7 @@
  NQMom=    0.0000000   0.0000000
  NMagM=   -0.1135700  -0.1135700
  AtZNuc=  47.0000000  47.0000000
- Leave Link  101 at Sat Nov 14 21:28:51 2026, MaxMem=   131072000 cpu:         0.0
+ Leave Link  101 at Tue Dec  8 11:23:12 2026, MaxMem=   131072000 cpu:         0.0
  (Enter /home/palacios/Gaussian/Gaussian09/Rev.D01/nvidia/g09/l202.exe)
                           Input orientation:                          
  ---------------------------------------------------------------------
@@ -186,7 +186,7 @@
  Deg. of freedom     6
  Full point group                 D*H     NOp   8
  Rotational constants (GHZ):      0.0000000      0.0036732      0.0036732
- Leave Link  202 at Sat Nov 14 21:28:51 2026, MaxMem=   131072000 cpu:         0.0
+ Leave Link  202 at Tue Dec  8 11:23:12 2026, MaxMem=   131072000 cpu:         0.0
  (Enter /home/palacios/Gaussian/Gaussian09/Rev.D01/nvidia/g09/l301.exe)
  General basis read from cards:  (5D, 7F)
  Centers:       1      2      3      4      5      6      7      8      9     10
@@ -547,7 +547,7 @@
  Integral buffers will be    131072 words long.
  Raffenetti 2 integral format.
  Two-electron integral symmetry is turned off.
- Leave Link  301 at Sat Nov 14 21:28:51 2026, MaxMem=   131072000 cpu:         0.0
+ Leave Link  301 at Tue Dec  8 11:23:12 2026, MaxMem=   131072000 cpu:         0.0
  (Enter /home/palacios/Gaussian/Gaussian09/Rev.D01/nvidia/g09/l302.exe)
  NPDir=0 NMtPBC=     1 NCelOv=     1 NCel=       1 NClECP=     1 NCelD=      1
          NCelK=      1 NCelE2=     1 NClLst=     1 CellRange=     0.0.
@@ -567,10 +567,10 @@
  Defaulting to unpruned grid for atomic number  47.
  Generated NRdTot=       0 NPtTot=           0 NUsed=           0 NTot=          32
  NSgBfM=   108   114   114   114   114 MxSgAt=    12 MxSgA2=    12.
- Leave Link  302 at Sat Nov 14 21:28:52 2026, MaxMem=   131072000 cpu:         1.8
+ Leave Link  302 at Tue Dec  8 11:23:13 2026, MaxMem=   131072000 cpu:         1.0
  (Enter /home/palacios/Gaussian/Gaussian09/Rev.D01/nvidia/g09/l303.exe)
  DipDrv:  MaxL=1.
- Leave Link  303 at Sat Nov 14 21:28:52 2026, MaxMem=   131072000 cpu:         0.0
+ Leave Link  303 at Tue Dec  8 11:23:13 2026, MaxMem=   131072000 cpu:         0.0
  (Enter /home/palacios/Gaussian/Gaussian09/Rev.D01/nvidia/g09/l401.exe)
  ExpMin= 2.83D-02 ExpMax= 2.41D+00 ExpMxC= 2.41D+00 IAcc=3 IRadAn=         5 AccDes= 0.00D+00
  Harris functional with IExCor=  205 and IRadAn=       5 diagonalized for initial guess.
@@ -591,7 +591,7 @@
  Symmetry not used in FoFCou.
  Harris En= -467.043477641009    
  JPrj=0 DoOrth=F DoCkMO=F.
- Leave Link  401 at Sat Nov 14 21:28:52 2026, MaxMem=   131072000 cpu:         1.5
+ Leave Link  401 at Tue Dec  8 11:23:13 2026, MaxMem=   131072000 cpu:         0.8
  (Enter /home/palacios/Gaussian/Gaussian09/Rev.D01/nvidia/g09/l508.exe)
  Direct SCF.
  Tight linear equation convergence will be used.
@@ -619,7 +619,7 @@
  SCF Done:  E(RS-VWN) =  -467.343707332     a.u. after    1 cycles
             Convg  =    0.6428D-01                     1 Fock formations.
               S**2 =  0.0000                  -V/T =  2.1498
- Leave Link  508 at Sat Nov 14 21:28:52 2026, MaxMem=   131072000 cpu:         1.4
+ Leave Link  508 at Tue Dec  8 11:23:13 2026, MaxMem=   131072000 cpu:         0.8
  (Enter /home/palacios/Gaussian/Gaussian09/Rev.D01/nvidia/g09/l601.exe)
  Copying SCF densities to generalized density rwf, IOpCl= 0 IROHF=0.
 
@@ -693,7 +693,7 @@
     10  Ag   0.108691
     11  Ag  -0.221082
     12  Ag   0.128420
- Sum of Mulliken charges =   0.00000
+ Sum of Mulliken charges =  -0.00000
  Mulliken charges with hydrogens summed into heavy atoms:
                1
      1  Ag   0.128420
@@ -711,27 +711,27 @@
  Electronic spatial extent (au):  <R**2>=         178943.1565
  Charge=              0.0000 electrons
  Dipole moment (field-independent basis, Debye):
-    X=              0.0000    Y=              0.0000    Z=              0.0000  Tot=              0.0000
+    X=              0.0000    Y=             -0.0000    Z=              0.0000  Tot=              0.0000
  Quadrupole moment (field-independent basis, Debye-Ang):
    XX=           -197.8520   YY=           -197.8520   ZZ=            322.7581
-   XY=              0.0000   XZ=              0.0000   YZ=              0.0000
+   XY=              0.0000   XZ=              0.0000   YZ=             -0.0000
  Traceless Quadrupole moment (field-independent basis, Debye-Ang):
    XX=           -173.5367   YY=           -173.5367   ZZ=            347.0734
-   XY=              0.0000   XZ=              0.0000   YZ=              0.0000
+   XY=              0.0000   XZ=              0.0000   YZ=             -0.0000
  Octapole moment (field-independent basis, Debye-Ang**2):
-  XXX=              0.0000  YYY=              0.0000  ZZZ=          15976.5267  XYY=              0.0000
-  XXY=              0.0000  XXZ=          -3264.5585  XZZ=              0.0000  YZZ=              0.0000
+  XXX=              0.0000  YYY=             -0.0000  ZZZ=          15976.5267  XYY=              0.0000
+  XXY=             -0.0000  XXZ=          -3264.5585  XZZ=              0.0000  YZZ=             -0.0000
   YYZ=          -3264.5585  XYZ=              0.0000
  Hexadecapole moment (field-independent basis, Debye-Ang**3):
  XXXX=           -353.8902 YYYY=           -353.8902 ZZZZ=         597661.2624 XXXY=              0.0000
- XXXZ=              0.0000 YYYX=              0.0000 YYYZ=              0.0000 ZZZX=              0.0000
- ZZZY=              0.0000 XXYY=           -117.9634 XXZZ=         -74606.8566 YYZZ=         -74606.8566
- XXYZ=              0.0000 YYXZ=              0.0000 ZZXY=              0.0000
+ XXXZ=              0.0000 YYYX=              0.0000 YYYZ=             -0.0000 ZZZX=              0.0000
+ ZZZY=             -0.0000 XXYY=           -117.9634 XXZZ=         -74606.8566 YYZZ=         -74606.8566
+ XXYZ=             -0.0000 YYXZ=              0.0000 ZZXY=              0.0000
  N-N= 5.386780393937D+02 E-N=-2.315636235046D+03  KE= 4.064425368498D+02
  No NMR shielding tensors so no spin-rotation constants.
- Leave Link  601 at Sat Nov 14 21:28:52 2026, MaxMem=   131072000 cpu:         0.3
+ Leave Link  601 at Tue Dec  8 11:23:13 2026, MaxMem=   131072000 cpu:         0.2
  (Enter /home/palacios/Gaussian/Gaussian09/Rev.D01/nvidia/g09/l9999.exe)
- 1\1\GINC-LIAN\SP\RSVWN\Gen\Ag12\PALACIOS\14-Nov-2026\0\\#p lsda/gen ps
+ 1\1\GINC-LIAN\SP\RSVWN\Gen\Ag12\PALACIOS\08-Dec-2026\0\\#p lsda/gen ps
  eudo=read scf=(qc,maxcycle=512,conver=3) nosymm\\Ag12-chain\\0,1\Ag,0,
  0.,0.,0.\Ag,0,0.,0.,3.\Ag,0,0.,0.,6.\Ag,0,0.,0.,9.\Ag,0,0.,0.,12.\Ag,0
  ,0.,0.,15.\Ag,0,0.,0.,18.\Ag,0,0.,0.,21.\Ag,0,0.,0.,24.\Ag,0,0.,0.,27.
@@ -741,8 +741,9 @@
  )]\\@
 
 
- SI MONUMENTUM REQUIRIS, CIRCUMSPICE
-     -- FROM SIR CHRISTOPHER WREN'S TOMBSTONE
- Job cpu time:       0 days  0 hours  0 minutes  5.3 seconds.
+ WHAT, THEN, IS TIME?  IF NO ONE ASKS ME, I KNOW WHAT IT IS.
+ IF I WISH TO EXPLAIN WHAT IT IS TO HIM WHO ASKS ME, I DO NOT KNOW.
+                                   -- ST. AUGUSTINE (FIFTH CENTURY)
+ Job cpu time:       0 days  0 hours  0 minutes  3.0 seconds.
  File lengths (MBytes):  RWF=      5 Int=      0 D2E=      0 Chk=      1 Scr=      1
- Normal termination of Gaussian 09 at Sat Nov 14 21:28:52 2026.
+ Normal termination of Gaussian 09 at Tue Dec  8 11:23:13 2026.

@@ -2,8 +2,8 @@
  Input=Ag12-chain-gap.qc.gjf
  Output=Ag12-chain-gap.qc.log
  Initial command:
- /home/palacios/Gaussian/Gaussian09/Rev.D01/nvidia/g09/l1.exe "/home/palacios/scratch/Gau-1478951.inp" -scrdir="/home/palacios/scratch/"
- Entering Link 1 = /home/palacios/Gaussian/Gaussian09/Rev.D01/nvidia/g09/l1.exe PID=   1478952.
+ /home/palacios/Gaussian/Gaussian09/Rev.D01/nvidia/g09/l1.exe "/home/palacios/scratch/Gau-474884.inp" -scrdir="/home/palacios/scratch/"
+ Entering Link 1 = /home/palacios/Gaussian/Gaussian09/Rev.D01/nvidia/g09/l1.exe PID=    474885.
   
  Copyright (c) 1988,1990,1992,1993,1995,1998,2003,2009,2013,
             Gaussian, Inc.  All Rights Reserved.
@@ -76,7 +76,7 @@
  
  ******************************************
  Gaussian 09:  AM64L-G09RevD.01 24-Apr-2013
-                14-Nov-2026 
+                 8-Dec-2026 
  ******************************************
  %mem=1000MB
  %chk=Ag12-chain-gap.chk
@@ -92,7 +92,7 @@
  5/5=2,6=3,7=512,8=3,38=5/8;
  6/7=2,8=2,9=2,10=2,28=1/1;
  99/5=1,9=1/99;
- Leave Link    1 at Sat Nov 14 21:28:41 2026, MaxMem=   131072000 cpu:         0.0
+ Leave Link    1 at Tue Dec  8 11:23:17 2026, MaxMem=   131072000 cpu:         0.0
  (Enter /home/palacios/Gaussian/Gaussian09/Rev.D01/nvidia/g09/l101.exe)
  --------------
  Ag12-chain-gap
@@ -135,7 +135,7 @@
  NQMom=    0.0000000   0.0000000
  NMagM=   -0.1135700  -0.1135700
  AtZNuc=  47.0000000  47.0000000
- Leave Link  101 at Sat Nov 14 21:28:41 2026, MaxMem=   131072000 cpu:         0.0
+ Leave Link  101 at Tue Dec  8 11:23:17 2026, MaxMem=   131072000 cpu:         0.0
  (Enter /home/palacios/Gaussian/Gaussian09/Rev.D01/nvidia/g09/l202.exe)
                           Input orientation:                          
  ---------------------------------------------------------------------
@@ -186,7 +186,7 @@
  Deg. of freedom     6
  Full point group                 D*H     NOp   8
  Rotational constants (GHZ):      0.0000000      0.0028861      0.0028861
- Leave Link  202 at Sat Nov 14 21:28:41 2026, MaxMem=   131072000 cpu:         0.0
+ Leave Link  202 at Tue Dec  8 11:23:17 2026, MaxMem=   131072000 cpu:         0.0
  (Enter /home/palacios/Gaussian/Gaussian09/Rev.D01/nvidia/g09/l301.exe)
  General basis read from cards:  (5D, 7F)
  Centers:       1      2      3      4      5      6      7      8      9     10
@@ -547,7 +547,7 @@
  Integral buffers will be    131072 words long.
  Raffenetti 2 integral format.
  Two-electron integral symmetry is turned off.
- Leave Link  301 at Sat Nov 14 21:28:41 2026, MaxMem=   131072000 cpu:         0.0
+ Leave Link  301 at Tue Dec  8 11:23:17 2026, MaxMem=   131072000 cpu:         0.0
  (Enter /home/palacios/Gaussian/Gaussian09/Rev.D01/nvidia/g09/l302.exe)
  NPDir=0 NMtPBC=     1 NCelOv=     1 NCel=       1 NClECP=     1 NCelD=      1
          NCelK=      1 NCelE2=     1 NClLst=     1 CellRange=     0.0.
@@ -567,10 +567,10 @@
  Defaulting to unpruned grid for atomic number  47.
  Generated NRdTot=       0 NPtTot=           0 NUsed=           0 NTot=          32
  NSgBfM=   102   107   107   107   107 MxSgAt=    12 MxSgA2=    12.
- Leave Link  302 at Sat Nov 14 21:28:41 2026, MaxMem=   131072000 cpu:         1.7
+ Leave Link  302 at Tue Dec  8 11:23:18 2026, MaxMem=   131072000 cpu:         0.9
  (Enter /home/palacios/Gaussian/Gaussian09/Rev.D01/nvidia/g09/l303.exe)
  DipDrv:  MaxL=1.
- Leave Link  303 at Sat Nov 14 21:28:41 2026, MaxMem=   131072000 cpu:         0.0
+ Leave Link  303 at Tue Dec  8 11:23:18 2026, MaxMem=   131072000 cpu:         0.0
  (Enter /home/palacios/Gaussian/Gaussian09/Rev.D01/nvidia/g09/l401.exe)
  ExpMin= 2.83D-02 ExpMax= 2.41D+00 ExpMxC= 2.41D+00 IAcc=3 IRadAn=         5 AccDes= 0.00D+00
  Harris functional with IExCor=  205 and IRadAn=       5 diagonalized for initial guess.
@@ -591,7 +591,7 @@
  Symmetry not used in FoFCou.
  Harris En= -467.012340189931    
  JPrj=0 DoOrth=F DoCkMO=F.
- Leave Link  401 at Sat Nov 14 21:28:41 2026, MaxMem=   131072000 cpu:         1.6
+ Leave Link  401 at Tue Dec  8 11:23:18 2026, MaxMem=   131072000 cpu:         0.8
  (Enter /home/palacios/Gaussian/Gaussian09/Rev.D01/nvidia/g09/l508.exe)
  Direct SCF.
  Tight linear equation convergence will be used.
@@ -616,18 +616,18 @@
  Defaulting to unpruned grid for atomic number  47.
  Iteration   1 EE= -467.304678960627                                    Grad=7.769D-02 Max rot=    1.3297 deg.
  Gradient too large for Newton-Raphson -- use scaled steepest descent instead.
- Alpha Gap=     0.023 HL deriv= 3.15D-13
+ Alpha Gap=     0.023 HL deriv= 3.18D-13
      ILin= 1 X=0.000D+00 Y=-4.673046789606D+02 DE= 0.00D+00 F= -8.62D-02
      ILin= 2 X=3.000D-01 Y=-4.673220746064D+02 DE=-1.74D-02 F= -2.92D-02
      ILin= 3 X=4.000D-01 Y=-4.673240169022D+02 DE=-1.93D-02 F= -9.61D-03
      ILin= 4 X=6.000D-01 Y=-4.673219960401D+02 DE=-1.73D-02 F=  2.98D-02
      An  expanding polynomial of degree  4 produced  0.4491
- Iteration   2 EE= -467.324251418387     Delta-E=       -0.019572457760 Grad=2.140D-02 Max rot=    0.1868 deg.
+ Iteration   2 EE= -467.324251418385     Delta-E=       -0.019572457758 Grad=2.140D-02 Max rot=    0.1868 deg.
  Rotation gradient small -- convergence achieved.
  SCF Done:  E(RS-VWN) =  -467.324251418     a.u. after    2 cycles
             Convg  =    0.2140D-01                     5 Fock formations.
               S**2 =  0.0000                  -V/T =  2.1496
- Leave Link  508 at Sat Nov 14 21:28:42 2026, MaxMem=   131072000 cpu:         4.6
+ Leave Link  508 at Tue Dec  8 11:23:18 2026, MaxMem=   131072000 cpu:         2.1
  (Enter /home/palacios/Gaussian/Gaussian09/Rev.D01/nvidia/g09/l601.exe)
  Copying SCF densities to generalized density rwf, IOpCl= 0 IROHF=0.
 
@@ -737,9 +737,9 @@
  XXYZ=              0.0000 YYXZ=              0.0000 ZZXY=              0.0000
  N-N= 5.003283010987D+02 E-N=-2.237872928982D+03  KE= 4.064985108026D+02
  No NMR shielding tensors so no spin-rotation constants.
- Leave Link  601 at Sat Nov 14 21:28:42 2026, MaxMem=   131072000 cpu:         0.3
+ Leave Link  601 at Tue Dec  8 11:23:18 2026, MaxMem=   131072000 cpu:         0.2
  (Enter /home/palacios/Gaussian/Gaussian09/Rev.D01/nvidia/g09/l9999.exe)
- 1\1\GINC-LIAN\SP\RSVWN\Gen\Ag12\PALACIOS\14-Nov-2026\0\\#p lsda/gen ps
+ 1\1\GINC-LIAN\SP\RSVWN\Gen\Ag12\PALACIOS\08-Dec-2026\0\\#p lsda/gen ps
  eudo=read scf=(qc,maxcycle=512,conver=3) nosymm\\Ag12-chain-gap\\0,1\A
  g,0,0.,0.,0.\Ag,0,0.,0.,3.\Ag,0,0.,0.,6.\Ag,0,0.,0.,9.\Ag,0,0.,0.,12.\
  Ag,0,0.,0.,15.\Ag,0,0.,0.,21.\Ag,0,0.,0.,24.\Ag,0,0.,0.,27.\Ag,0,0.,0.
@@ -749,11 +749,8 @@
  1)]\\@
 
 
-      LET US REMEMBER, PLEASE, THAT THE SEARCH FOR THE CONSTITUTION
-      OF THE WORLD IS ONE OF THE GREATEST AND NOBLEST PROBLEMS PRESENTED 
-      BY NATURE.
-
-                                                  -- GALILEO
- Job cpu time:       0 days  0 hours  0 minutes  8.5 seconds.
+ THE MOLECULE ALSO HAS A BODY.  WHEN THIS BODY IS HIT, THE MOLECULE
+ FEELS HURT ALL OVER -- A. KITAIGORODSKI
+ Job cpu time:       0 days  0 hours  0 minutes  4.1 seconds.
  File lengths (MBytes):  RWF=      5 Int=      0 D2E=      0 Chk=      1 Scr=      1
- Normal termination of Gaussian 09 at Sat Nov 14 21:28:42 2026.
+ Normal termination of Gaussian 09 at Tue Dec  8 11:23:18 2026.
