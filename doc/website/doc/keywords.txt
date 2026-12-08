@@ -264,6 +264,21 @@ of that larger unit at each end for parameter extraction.
 Use the same geometry and atom ordering for corresponding cells. L1DALPHA
 and SELFACC control the Dyson solution; ETA may need to exceed its default.
 
+BETHE and 1DLEAD can be combined, one on each side (TYPE1 = BETHE with
+TYPE2 = 1DLEAD, or the reverse), for instance a tip attached to a Bethe
+lattice on one side and a wire ending in a 1D lead on the other. List the
+Bethe-lattice electrode first (TYPE1 = BETHE) or last (TYPE2 = BETHE) as
+usual, and the 1D lead repeated units at the other end. When the whole
+cluster is one element, set NATOMEL1 (or NATOMEL2) to the number of atoms
+of the Bethe-lattice electrode; the 1D side needs no NATOMEL. The Bethe
+lattice is built once at start-up; the 1D lead is rebuilt from the cluster
+at every charge-control step, as with two 1D leads. Each side follows its
+own rule for the reduced device: the NPC x NATPC buffer atoms of the 1D
+lead are excluded, and on the Bethe side NEMBED atoms only when OVERLAP >=
+0. Each electrode is shifted so that its own Fermi level is zero; see
+ALIGN1D to line the 1D lead up with the device instead. Other combinations
+with 1DLEAD (1DLEAD with GHOST) are not implemented.
+
 GHOST: Attach no electrode self-energy on the selected side. When both
 electrodes are GHOST, the input cluster is treated as an isolated system,
 similarly to the original Gaussian09 calculation, with ANT.G convergence
@@ -335,15 +350,44 @@ mismatched cluster ends. The SCF and the density matrix are unchanged;
 only the transmission, and the DOS written with it, use the reduced
 system. The dropped orbitals are decoupled and kept at H = 1.0D4 eV, so
 their DOS is zero.
-Only works with 1DLEAD electrodes on both sides (TYPE1 = TYPE2 = 1DLEAD)
-and NPCSKIP > 0; otherwise, or with SOC, ROT, a Zeeman field or SCFSOC, it
-is ignored with a warning. The eigenchannel analysis (RTM_BEG/RTM_END)
+Only works with 1DLEAD electrodes and NPCSKIP > 0; without any 1DLEAD
+electrode, or with SOC, ROT, a Zeeman field or SCFSOC, it is ignored with
+a warning. With a Bethe lattice on the other side (TYPE1 = BETHE or TYPE2
+= BETHE) only the 1D-lead end is dropped. The eigenchannel analysis (RTM_BEG/RTM_END)
 still uses the full cluster.
 Example: in an 18-atom Ag chain with NATPC1 = NATPC2 = 1, NPC = 3, NPCSKIP
 = 2 and ETA = 1.0D-3, the transmission between E_F - 0.5 and E_F + 3 eV
 varied between 1.90 and 1.98 e^2/h with ripples; with DROPSKIP it is
 smooth, between 1.95 and 1.98, and with ETA = 1.0D-4 between 1.991 and
 1.998.
+Default: .false. (off)
+
+* ALIGN1D (logical)
+Shift every 1DLEAD electrode by the Fermi level of the device instead of
+its own Fermi level. By default each 1D lead is shifted so that the Fermi
+level of the periodic lead, found from its own band filling, is zero, and
+the device so that its own Fermi level, found from charge neutrality of
+the reduced device, is zero. When the two differ, the on-site energies of
+the lead and of the atoms it joins are offset by the difference, a
+potential step that scatters electrons at the junction. With ALIGN1D the
+lead and the device keep the same absolute energy reference, as in the
+cluster they were both read from; the lead is then no longer exactly
+neutral at the common Fermi level.
+During the SCF each 1D lead uses the device Fermi level of the previous
+cycle (the first cycle uses its own), and the transmission uses the
+converged one. The log prints the shift used and its difference from the
+lead's own Fermi level. A Bethe-lattice electrode is not affected. Only
+works with 1DLEAD electrodes; without any, it is ignored with a warning.
+Example: an Au9-Au4-Au pyramid on a Bethe lattice joined to a 10-atom Au
+chain with a 1D lead (NATPC2 = 1, NPC = 3, NPCSKIP = 2, DROPSKIP, ETA =
+1.0D-3) has its lead Fermi level 0.10 eV above the device's. Between E_F -
+0.6 and E_F + 1 eV the transmission varied between 1.66 and 1.86 e^2/h
+with Fabry-Perot ripples; with ALIGN1D between 1.70 and 1.86, and smooth
+above E_F - 0.3 eV. In an 18-atom Ag chain with NATPC1 = NATPC2 = 3, NPC =
+1 and NPCSKIP = 1, where lead and device Fermi levels differ by 5 meV, it
+changes the transmission by less than 0.003 e^2/h between E_F - 0.6 and
+E_F + 3 eV, except that it removes two one-point dips to 1.0 e^2/h at
+E_F - 0.65 and E_F + 0.92 eV.
 Default: .false. (off)
 
 * NEMBED1 and NEMBED2 (integer)
@@ -356,6 +400,8 @@ according to the specific calculation.
 * NATOMEL1 and NATOMEL2 (integer)
 Number of atoms in first and second electrode. Only useful when the system is composed of a single 
 element or when one wants to select especific regions for analysis.
+With TYPE1 = BETHE and TYPE2 = 1DLEAD (or the reverse) on a one-element
+cluster, set only the NATOMEL of the Bethe-lattice side.
 Default: 
 NATOMEL1 = Number of atoms in first metallic electrode and
 NATOMEL2 = Number of atoms in second metallic electrode.
