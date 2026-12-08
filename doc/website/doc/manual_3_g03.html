@@ -215,8 +215,17 @@ P.job_name;.dat.</p>
 <p>Number of repeated units at each end of the input cluster that are skipped when the periodic <a href="#type1-and-type2">1DLEAD</a> electrodes are extracted. With NPCSKIP = 0 the on-site and coupling blocks of each lead are read from the outermost repeated units; with NPCSKIP = 1 they are read from the next units inward, which are less affected by the end of the cluster and usually give a lead closer to the bulk wire. The same value applies to both leads.</p>
 <p>Include at least NPCSKIP + <a href="#npc">NPC</a> + 1 identical translated repeated units at each end; check that the skipped units and the units read do not reach the device region or a defect. NPCSKIP changes only where the lead blocks are read: the self-energy is still attached to the outermost NPC repeated units, and the buffers excluded from reduced-device charge counting are unchanged.</p>
 <p>Example: in an 18-atom Ag chain with NATPC1 = NATPC2 = 3 and NPC = 1, NPCSKIP = 1 brought the lead Fermi level to within 5 meV of the device Fermi level, against 70 meV with NPCSKIP = 0.</p>
+<p>See <a href="#dropskip">DROPSKIP</a> to leave the skipped units out of the transmission.</p>
 <pre><code>NPCSKIP = 1</code></pre>
 <p>Default: NPCSKIP = 0</p>
+</details>
+<details id="dropskip">
+<summary><em>DROPSKIP</em> (logical)</summary>
+<p>Transmission only: drop the <a href="#npcskip">NPCSKIP</a> repeated units skipped at each end of the input cluster, and attach the 1D lead self-energies to the next <a href="#npc">NPC</a> units, the units the lead blocks were read from. The lead then joins atoms whose Hamiltonian matches its own, which removes the scattering at the mismatched cluster ends. The SCF and the density matrix are unchanged; only the transmission, and the DOS written with it, use the reduced system. The dropped orbitals are decoupled and kept at H = 1.0D4 eV, so their DOS is zero.</p>
+<p>Requires TYPE1 = TYPE2 = 1DLEAD and NPCSKIP > 0; it is ignored, with a warning, with SOC, ROT, a Zeeman field or SCFSOC. The eigenchannel analysis (<a href="#rtm-beg-and-rtm-end">RTM_BEG/RTM_END</a>) still uses the full cluster.</p>
+<p>Example: in an 18-atom Ag chain with NATPC1 = NATPC2 = 1, NPC = 3, NPCSKIP = 2 and ETA = 1.0D-3, the transmission between E_F - 0.5 and E_F + 3 eV varied between 1.90 and 1.98 e^2/h with ripples; with DROPSKIP it is smooth, between 1.95 and 1.98, and with ETA = 1.0D-4 between 1.991 and 1.998.</p>
+<pre><code>DROPSKIP</code></pre>
+<p>Default: .false. (off)</p>
 </details>
 <details id="natpc1-and-natpc2">
 <summary><em>NATPC1 and NATPC2</em> (integer)</summary>
