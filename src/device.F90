@@ -3215,9 +3215,9 @@
     !*************************************************************************
     dropping = DropSkip .and. NPCSkip > 0 .and. ElType(1) == "1DLEAD" .and. ElType(2) == "1DLEAD" &
                .and. .not.(SOC .or. ROT .or. ZM .or. SCFSOC)
-    if (DropSkip .and. .not. dropping) then
-       write(ifu_log,*) 'WARNING: DROPSKIP ignored; it needs TYPE1 = TYPE2 = 1DLEAD, NPCSKIP > 0', &
-                        ' and no SOC, ROT, Zeeman or SCFSOC'
+    ! (DROPSKIP without 1D leads on both sides is already reported by the parameter checks)
+    if (DropSkip .and. .not. dropping .and. ElType(1) == "1DLEAD" .and. ElType(2) == "1DLEAD") then
+       write(ifu_log,'(A)') ' WARNING: DROPSKIP ignored; it needs NPCSKIP > 0 and no SOC, ROT, Zeeman or SCFSOC'
     end if
     if (dropping) then
        ndrop1 = NPCSkip*Lead1D(1)%NPCAO

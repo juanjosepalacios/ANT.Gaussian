@@ -1009,6 +1009,15 @@ CONTAINS
           STOP 1
        END IF
     END DO
+    ! NPCSKIP and DROPSKIP only act on periodic 1D leads
+    IF (NPCSkip /= 0 .and. ElType(1) /= '1DLEAD' .and. ElType(2) /= '1DLEAD') THEN
+       WRITE(logfile,'(3A)') ' WARNING: ',trim(NPCSkip_keyw), &
+            ' only works with 1DLEAD electrodes (TYPE1 or TYPE2 = 1DLEAD); it is ignored'
+    END IF
+    IF (DropSkip .and. (ElType(1) /= '1DLEAD' .or. ElType(2) /= '1DLEAD')) THEN
+       WRITE(logfile,'(3A)') ' WARNING: ',trim(DropSkip_keyw), &
+            ' only works with 1DLEAD electrodes on both sides (TYPE1 = TYPE2 = 1DLEAD); it is ignored'
+    END IF
   END SUBROUTINE resolve_lead_cells
 
   ! **************************************
