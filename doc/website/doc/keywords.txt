@@ -21,13 +21,13 @@ ANT.Gaussian16 reads the same keywords, with these differences:
   accuracy is the factor times the RMS change of the density, limited to
   PACCMIN-PACCMAX (default 1.0D-7 to 1.0D-3), CHARGEACCMIN-CHARGEACCMAX (1.0D-9
   to 1.0D-6) and FERMIACCMIN-FERMIACCMAX (1.0D-8 to 1.0D-5). Default factors:
-  PACC = 0.1, CHARGEACC = FERMIACC = 0.01. An ANT.Gaussian input such as PACC =
+  PACC = 0.1, CHARGEACC = FERMIACC = 0.01. An ANT.Gaussian09 input such as PACC =
   1.0D-7 runs at the lower limits. FULLACC and FMIXING are read but have no
   effect.
 
 - The SCF stops on the command-line option -t, the RMS change between the
   density ANT computes and the density it was computed from. The RMSDP of
-  GAUSSIAN 09, on which ANT.Gaussian stops, is ALPHA times that change.
+  GAUSSIAN 09, on which ANT.Gaussian09 stops, is ALPHA times that change.
 
 - PRTATOM is called PRTHATOM, with default 1.
 
