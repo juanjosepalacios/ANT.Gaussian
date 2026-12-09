@@ -31,9 +31,13 @@ ANT.Gaussian16 reads the same keywords, with these differences:
 
 - PRTATOM is called PRTHATOM, with default 1.
 
-- With 1D leads the copy of the density passed to GAUSSIAN has its lead-cell
-  block scaled to the electron count, and the Pulay history is limited to NPULAY
-  densities, because the leads are rebuilt every 10 cycles.
+- With 1D leads the copy of the density passed to GAUSSIAN is scaled as a
+  whole to the electron count, by a factor close to 1, and the Pulay history is
+  limited to NPULAY densities, because the leads are rebuilt every 10 cycles.
+  Up to v2.2.0 only the lead-cell block was scaled; that shifted the
+  Hamiltonian the leads are read from (by 0.8 eV in the lead Fermi level of a
+  12-atom Au chain with LANL2DZ) and made the SCF run away with a Bethe lattice
+  on the other side.
 
 - With SOC, SCFSOC, SPINROTATOM or ZM the transmission is always written to
   T.<job_name>.SOC.dat, also with ZM alone. SPINROTATOM and ZM stop unless the
